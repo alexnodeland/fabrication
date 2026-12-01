@@ -8,7 +8,7 @@ A Claude Code plugin marketplace with one plugin, `fabrication`, for 3D modeling
 | --- | --- |
 | `.claude-plugin/marketplace.json` | The marketplace: lists the plugins under `plugins/` and their versions. |
 | `plugins/fabrication/.claude-plugin/plugin.json` | The plugin's manifest and its options (`userConfig`). |
-| `plugins/fabrication/.mcp.json` | Its MCP servers: `bambu-studio`, `freecad`, `cadcraft`. |
+| `plugins/fabrication/.mcp.json` | Its MCP servers: `bambu-studio`, `freecad`, `cadcraft`, `blender`. |
 | `plugins/fabrication/scripts/` | The MCP launchers (`run-*.sh`) and the helper scripts the skills run. |
 | `plugins/fabrication/hooks/` | `guard-print.sh`: refuses agent commands that skip a person's confirmation of a print. |
 | `plugins/fabrication/skills/<name>/` | One skill each: `SKILL.md`, optional `references/` and `templates/`. |

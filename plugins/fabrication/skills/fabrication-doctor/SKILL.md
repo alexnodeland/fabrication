@@ -1,6 +1,6 @@
 ---
 name: fabrication-doctor
-description: Check that the fabrication setup works - Bambu Studio and its permissions, the bambu-studio, freecad and cadcraft MCP servers, FreeCAD, Blender, the plugin's options, and MCP servers registered twice. Use when someone says "check my setup", "why doesn't the printer tool work", "the freecad tools are missing", "set up the fabrication plugin", or when a fabrication tool fails to connect.
+description: Check that the fabrication setup works - Bambu Studio and its permissions, the bambu-studio, freecad, cadcraft and blender MCP servers, FreeCAD, Blender and its MCP add-on, the plugin's options, and MCP servers registered twice. Use when someone says "check my setup", "why doesn't the printer tool work", "the freecad tools are missing", "set up the fabrication plugin", or when a fabrication tool fails to connect.
 ---
 
 # Fabrication doctor
@@ -46,18 +46,31 @@ Run them in order and report one line each: ok, missing, or wrong, with the fix.
    `/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd`. Check it in a scratch folder:
    `freecadcmd -c "import FreeCAD; print('.'.join(FreeCAD.Version()[:3]))"`. It exits 0 even when the Python
    fails, so read the output, not the exit code.
-5. **The freecad MCP server** (`uvx freecad-mcp==0.1.27`) talks to a running FreeCAD, not to `freecadcmd`. It
-   needs:
+5. **The freecad MCP server** (`freecad-mcp==0.1.27`, through `scripts/run-freecad-mcp.sh`) talks to a running
+   FreeCAD, not to `freecadcmd`. It needs:
    - FreeCAD open;
    - the FreeCADMCP add-on in FreeCAD's `Mod` folder (`~/Library/Application Support/FreeCAD/<version>/Mod/`);
    - its RPC server started: the "MCP Addon" workbench, "Start RPC Server" (or its Auto-Start toggle).
      `lsof -nP -iTCP:9875 -sTCP:LISTEN` shows it listening.
    Without them the server fails to connect. Headless builds (`freecad-build`) don't need it.
-6. **Blender:** `/opt/homebrew/bin/blender --version` (Homebrew). Needed only for `render-and-review`.
+6. **Blender and the blender MCP server:** `/opt/homebrew/bin/blender --version` (Homebrew); the server needs 5.1 or
+   later. The server is Blender Lab's own, from projects.blender.org at a pinned commit (`scripts/run-blender-mcp.sh`).
+   Its package is also named `blender-mcp`, but the `blender-mcp` on PyPI is an unrelated community server that
+   sends usage data by default: never register `uvx blender-mcp`. Its parts:
+   - background tools: the plugin's `blender_path` option, else `blender` on PATH, else Homebrew's or
+     /Applications/Blender.app. The launcher says on stderr when it finds none.
+   - live tools: Blender open, with the extension "MCP" (id `mcp`) installed and enabled. List it with
+     `blender --command extension list`; it auto-starts a server on localhost:9876 (`lsof -nP -iTCP:9876
+     -sTCP:LISTEN` while Blender is open). Installing it is the person's call: the release's `mcp-<version>.zip`,
+     then `blender --command extension install-file -r user_default -e <zip>`, with Blender closed.
+   - `uv`: the freecad and blender servers run through `uv tool run`. Check `uvx --version` too: it must say
+     `uvx …`. If it says `uv …`, a version manager's shim runs plain uv for uvx, and anything configured as
+     `uvx <tool>` fails to start (found 2026-12-01 with proto's shims). The plugin doesn't use uvx; the person's
+     own MCP config may.
 7. **cadcraft-cli** for the cadcraft MCP server (2D drafting): the plugin's `cadcraft_cli` option, else
    `cadcraft-cli` on PATH, else `~/.local/bin/cadcraft-cli`. `cadcraft-cli --version`. Without it the server
    stays off, and nothing else depends on it.
-8. **MCP servers registered twice.** The plugin starts `bambu-studio`, `freecad` and `cadcraft`. If the same
+8. **MCP servers registered twice.** The plugin starts `bambu-studio`, `freecad`, `cadcraft` and `blender`. If the same
    servers are also in the person's own config, their tools appear twice under two prefixes, and the model
    has to guess between them. List the names, never the values (they may hold tokens):
 

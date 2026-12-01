@@ -24,14 +24,17 @@ Or from inside Claude Code: `/plugin marketplace add …`, then `/plugin install
 | Server | What it does | Needs |
 |--------|--------------|-------|
 | `bambu-studio` | Drives Bambu Studio on macOS ([bambu-studio-mcp](https://github.com/alexnodeland/bambu-studio-mcp)). It opens, slices, previews and sends a plate, reads the printer's status, and grabs its camera. | Bambu Studio, plus Accessibility and Screen Recording for the app running Claude. |
-| `freecad` | Drives a running FreeCAD (freecad-mcp 0.1.27): create, edit and inspect objects, run Python, take a view. | FreeCAD open with the MCP add-on's server running. |
+| `freecad` | Drives a running FreeCAD (freecad-mcp 0.1.27): create, edit and inspect objects, run Python, take a view. | FreeCAD open with the MCP add-on's server running, and `uv`. |
 | `cadcraft` | 2D/3D drafting with AutoCAD-style commands. | `cadcraft-cli`. |
+| `blender` | Blender Lab's official server ([blender_mcp](https://projects.blender.org/lab/blender_mcp) 1.0.3): Blender's Python API docs, scenes and meshes in a background Blender, and, with Blender open, its scene, screenshots and thumbnail renders. | Blender 5.1 or later and `uv`; the live tools need Blender open with its MCP add-on. |
 
 Options, set with `/plugin configure fabrication` inside Claude Code, or by piping a JSON object to
 `claude plugin configure fabrication --values-stdin`. Both can stay blank:
 
 - **`bambu_studio_mcp_dir`:** a local built checkout of bambu-studio-mcp. Blank uses the published package.
 - **`cadcraft_cli`:** the path of `cadcraft-cli`. Blank looks it up on PATH and in `~/.local/bin`.
+- **`blender_path`:** the Blender the `blender` server runs in the background. Blank looks for `blender` on PATH,
+  then Homebrew's and `/Applications/Blender.app`.
 
 **Updating `bambu-studio`.** A running server keeps the version it started with, and `/reload-plugins`
 doesn't restart it. To move to a new release: `/mcp` in Claude Code, `plugin:fabrication:bambu-studio`,
@@ -50,7 +53,7 @@ Reconnect. Agents check whether it's needed with `scripts/bambu_studio_mcp_updat
 | | `mechanisms` | Clasps, snap fits, hinges, detents, with strain and force estimates. |
 | | `boxes-and-enclosures` | Lids, lips, friction fits, sizing for the real contents. |
 | | `gridfinity` | The standard's real dimensions, bins and baseplates. |
-| | `render-and-review` | Blender renders, exploded and section views, looked at before printing. |
+| | `render-and-review` | Blender renders, exploded and section views, looked at before printing; the Blender API and scenes through the `blender` server. |
 | Slice | `bambu-cli-slicing` | Time and grams from Bambu Studio's command-line slicer, and plate layouts. |
 | | `keep-project-settings` | Making Bambu Studio keep a sliced project's settings when it opens the file. |
 | | `ams-and-colour` | Which AMS slot feeds which filament, and why. |

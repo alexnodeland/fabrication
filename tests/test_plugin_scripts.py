@@ -15,6 +15,11 @@ PLUGIN = Path(__file__).resolve().parent.parent / "plugins" / "fabrication"
 GUARD = PLUGIN / "hooks" / "scripts" / "guard-print.sh"
 BAMBU = PLUGIN / "scripts" / "run-bambu-studio-mcp.sh"
 CADCRAFT = PLUGIN / "scripts" / "run-cadcraft-mcp.sh"
+BLENDER = PLUGIN / "scripts" / "run-blender-mcp.sh"
+FREECAD = PLUGIN / "scripts" / "run-freecad-mcp.sh"
+# Where the launchers look for Blender and uv when PATH has none: present on a Mac with Homebrew.
+INSTALLED_BLENDER = any(Path(p).exists() for p in ("/opt/homebrew/bin/blender", "/Applications/Blender.app/Contents/MacOS/Blender"))
+INSTALLED_UV = Path("/opt/homebrew/bin/uv").exists()
 
 
 def fake(path, body):
@@ -118,15 +123,72 @@ class CadcraftLauncher(unittest.TestCase):
         self.assertIn("cadcraft_cli", r.stderr)
 
 
+class BlenderLauncher(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        fake(self.tmp / "bin" / "uv", 'echo "uv $* BLENDER_PATH=${BLENDER_PATH:-unset}"')
+        self.path = f"{self.tmp / 'bin'}:/usr/bin:/bin"
+
+    def test_runs_the_pinned_official_source_never_the_pypi_name(self):
+        fake(self.tmp / "bin" / "blender", "")
+        r = run(BLENDER, {"PATH": self.path})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertRegex(
+            r.stdout,
+            r"^uv tool run --from git\+https://projects\.blender\.org/lab/blender_mcp\.git@[0-9a-f]{40}"
+            r"#subdirectory=mcp blender-mcp ",
+        )
+        self.assertIn(f"BLENDER_PATH={self.tmp / 'bin' / 'blender'}", r.stdout)
+
+    def test_uses_the_configured_blender(self):
+        blender = fake(self.tmp / "apps" / "Blender", "")
+        r = run(BLENDER, {"PATH": self.path, "BLENDER_MCP_BLENDER": str(blender)})
+        self.assertIn(f"BLENDER_PATH={blender}", r.stdout)
+
+    def test_refuses_a_configured_blender_that_is_not_there(self):
+        r = run(BLENDER, {"PATH": self.path, "BLENDER_MCP_BLENDER": str(self.tmp / "missing")})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("blender_path", r.stderr)
+
+    @unittest.skipIf(INSTALLED_BLENDER, "Blender is installed where the launcher looks")
+    def test_starts_without_blender_and_says_so(self):
+        r = run(BLENDER, {"PATH": self.path})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("BLENDER_PATH=unset", r.stdout)
+        self.assertIn("Blender not found", r.stderr)
+
+    @unittest.skipIf(INSTALLED_UV, "uv is installed where the launcher looks")
+    def test_needs_uv(self):
+        r = run(BLENDER, {"PATH": "/usr/bin:/bin"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("uv not found", r.stderr)
+
+
+class FreecadLauncher(unittest.TestCase):
+    def test_runs_the_pinned_package_through_uv_tool_run(self):
+        tmp = Path(tempfile.mkdtemp())
+        fake(tmp / "bin" / "uv", 'echo "uv $*"')
+        r = run(FREECAD, {"PATH": f"{tmp / 'bin'}:/usr/bin:/bin"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout.strip(), "uv tool run freecad-mcp==0.1.27")
+
+
 class Manifests(unittest.TestCase):
     def test_every_mcp_server_command_is_a_script_that_exists_or_a_tool(self):
         servers = json.loads((PLUGIN / ".mcp.json").read_text())["mcpServers"]
-        self.assertEqual(sorted(servers), ["bambu-studio", "cadcraft", "freecad"])
+        self.assertEqual(sorted(servers), ["bambu-studio", "blender", "cadcraft", "freecad"])
         for name, cfg in servers.items():
             with self.subTest(server=name):
                 for arg in cfg.get("args", []):
                     if arg.startswith("${CLAUDE_PLUGIN_ROOT}/"):
                         self.assertTrue((PLUGIN / arg.split("/", 1)[1]).is_file(), arg)
+
+    def test_no_server_runs_through_uvx(self):
+        # A version manager's uvx shim can run plain uv, which rejects uvx's arguments (found 2026-12-01).
+        servers = json.loads((PLUGIN / ".mcp.json").read_text())["mcpServers"]
+        for name, cfg in servers.items():
+            with self.subTest(server=name):
+                self.assertNotEqual(cfg["command"], "uvx")
 
     def test_scripts_are_executable_with_a_shebang(self):
         for script in list(PLUGIN.glob("scripts/*.sh")) + list(PLUGIN.glob("hooks/scripts/*.sh")):

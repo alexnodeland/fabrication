@@ -2,17 +2,36 @@
   "mcpServers": {
     "bambu-studio": {
       "command": "bash",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run-bambu-studio-mcp.sh"],
-      "env": { "BAMBU_STUDIO_MCP_DIR": "${user_config.bambu_studio_mcp_dir}" }
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/run-bambu-studio-mcp.sh"
+      ],
+      "env": {
+        "BAMBU_STUDIO_MCP_DIR": "${user_config.bambu_studio_mcp_dir}"
+      }
     },
     "freecad": {
-      "command": "uvx",
-      "args": ["freecad-mcp==0.1.27"]
+      "command": "bash",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/run-freecad-mcp.sh"
+      ]
     },
     "cadcraft": {
       "command": "bash",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/run-cadcraft-mcp.sh"],
-      "env": { "CADCRAFT_CLI": "${user_config.cadcraft_cli}" }
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/run-cadcraft-mcp.sh"
+      ],
+      "env": {
+        "CADCRAFT_CLI": "${user_config.cadcraft_cli}"
+      }
+    },
+    "blender": {
+      "command": "bash",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/run-blender-mcp.sh"
+      ],
+      "env": {
+        "BLENDER_MCP_BLENDER": "${user_config.blender_path}"
+      }
     }
   }
 }

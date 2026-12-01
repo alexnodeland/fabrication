@@ -1,6 +1,6 @@
 ---
 name: render-and-review
-description: "Render a printed design headless with Blender (blender -b -P render.py): a 3/4 hero shot, an exploded or open view, and section views through a mechanism, with plain materials, neutral lighting that doesn't wash out, colour pairs that are safe for red-green colour blindness, and a --preview fast pass. Then look at every render before showing it. Use when someone asks to see a design, for renders, previews, pictures or a section view, or before sending a design for approval."
+description: "Render a printed design headless with Blender (blender -b -P render.py): a 3/4 hero shot, an exploded or open view, and section views through a mechanism, with plain materials, neutral lighting that doesn't wash out, colour pairs that are safe for red-green colour blindness, and a --preview fast pass. Look up Blender's Python API and inspect meshes and scenes with the blender MCP server. Then look at every render before showing it. Use when someone asks to see a design, for renders, previews, pictures or a section view, or before sending a design for approval."
 ---
 
 # Render and review
@@ -62,7 +62,8 @@ Code for every piece below: `references/render-recipe.md`.
   `scene.cycles.kernel_optimization_level = "OFF"` inside a `try`. On Blender 5.2.2 that attribute doesn't exist, so
   it raised, and the log says `GPU setup skipped: 'CyclesRenderSettings' object has no attribute ...`. The GPU was
   already chosen, so the renders ran, but the setting never took. Set it on the Cycles add-on's preferences, guarded
-  by `hasattr` (lynx's form), and print whether it took. Grep every render log for `GPU setup skipped`.
+  by `hasattr` (lynx's form), and print whether it took. Grep every render log for `GPU setup skipped`. The blender
+  MCP's `search_api_docs` finds no `kernel_optimization_level` in Blender 5.2's API: search before you set.
 - Why it matters: lynx's background Metal kernel compile crashed Blender mid-render, and xiangqi's exited 0 when it
   did. Check that every image you expect exists and is new.
 - STL import: `bpy.ops.wm.stl_import(filepath=..., global_scale=0.001)` (mm to m), then `shade_auto_smooth` at 35°.
@@ -85,10 +86,33 @@ Open each PNG with the Read tool and go through:
 Fix and re-render what fails. Then show the set, one line each on what it shows, and name anything the render can't
 prove (a force, a fit: those are for the coupon).
 
+## The blender MCP server
+
+Blender Lab's official server (the plugin pins v1.0.3). Use it to get the API right and to check things before a
+long render. `render/render.py` stays the source of truth: whatever you work out through the server goes back into
+the script, and nothing exists only in a Blender session.
+
+- **Before writing or changing `bpy` code:** `search_api_docs` (whole-word, every word must match: "cycles device
+  metal") and `get_python_api_docs` for one identifier. They search the docs of the Blender the server was built
+  for, so an attribute that isn't there (the Metal trap above) shows up before a render fails on it.
+- **Background Blender, no window:** the `*_for_cli` tools run `blender --background` (the plugin's `blender_path`
+  option, else the one on PATH). `execute_blender_code_for_cli` needs a `.blend` to open and returns what the code
+  puts in a dict named `result`. For STL work keep an empty one in the project's `local/`:
+  `blender -b --factory-startup --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True);
+  bpy.ops.wm.save_as_mainfile(filepath='local/empty.blend')"`. Checked 2026-12-01: importing pcie-box's
+  `coupon-clasp-base.stl` there returned its size, 50 × 12.5 × 32 mm, in 0.8 s.
+- **With Blender open (not yet tried in this plugin):** the MCP add-on (extension "MCP", auto-starts a server on
+  localhost:9876) lets `get_objects_summary`, `jump_to_view3d_object_by_name`,
+  `get_screenshot_of_area_as_image` (`VIEW_3D`) and `render_thumbnail_to_path` look at a scene the person has open,
+  and `execute_blender_code` change it. That runs any Python in their session: ask before changing their scene,
+  and never save over their file.
+- Its tools fail to connect when Blender isn't open; the `*_for_cli` tools and the doc search still work.
+
 ## Other ways to look
 
 - `freecad` MCP (`get_view`): a quick screenshot of the model in a running FreeCAD, while working. Not a final render.
 - `cadcraft` MCP: a dimensioned 2D drawing (a profile with its numbers) when the person wants a drawing. Draw with
   `command_line`, check with `inspect_drawing`, export an image with `render`.
 
-Related: `freecad-build` (the meshes and sections come from the build), `mechanisms` (what a section must show).
+Related: `freecad-build` (the meshes and sections come from the build), `mechanisms` (what a section must show),
+`fabrication-doctor` (the blender server and its add-on).

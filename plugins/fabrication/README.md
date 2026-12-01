@@ -4,11 +4,11 @@
 
 - design parts in FreeCAD from code;
 - check their fits with test pieces;
-- render them in Blender;
+- render and inspect them in Blender;
 - slice them with Bambu Studio;
 - print them on a Bambu Lab printer, with a person's go for every print.
 
-It bundles three MCP servers: `bambu-studio`, `freecad` and `cadcraft`. It has eighteen skills across
+It bundles four MCP servers: `bambu-studio`, `freecad`, `cadcraft` and `blender`. It has eighteen skills across
 four stages:
 
 - **design:** measuring, FreeCAD builds, remixing, design for FDM, fits, mechanisms, enclosures,
