@@ -27,7 +27,8 @@ Or from inside Claude Code: `/plugin marketplace add …`, then `/plugin install
 | `freecad` | Drives a running FreeCAD (freecad-mcp 0.1.27): create, edit and inspect objects, run Python, take a view. | FreeCAD open with the MCP add-on's server running. |
 | `cadcraft` | 2D/3D drafting with AutoCAD-style commands. | `cadcraft-cli`. |
 
-Options, set with `claude plugin configure fabrication`:
+Options, set with `/plugin configure fabrication` inside Claude Code, or by piping a JSON object to
+`claude plugin configure fabrication --values-stdin`. Both can stay blank:
 
 - **`bambu_studio_mcp_dir`:** a local built checkout of bambu-studio-mcp. Blank uses the published package.
 - **`cadcraft_cli`:** the path of `cadcraft-cli`. Blank looks it up on PATH and in `~/.local/bin`.
