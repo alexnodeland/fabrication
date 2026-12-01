@@ -23,8 +23,20 @@ Run them in order and report one line each: ok, missing, or wrong, with the fix.
 2. **The bambu-studio MCP server itself.** If the `bambu_*` tools are missing, look at the plugin's
    `bambu_studio_mcp_dir` option:
    - set: a local checkout of bambu-studio-mcp, built: `dist/bin.js` must exist (`make build` there);
-   - blank: the published package through `npx bambu-studio-mcp@0`. If the package isn't published yet, that
-     fails; set the option to a built checkout.
+   - blank: the published package through `npx bambu-studio-mcp@0`.
+
+   **Is it the newest version?** A running server keeps the version it started with; `/reload-plugins`
+   doesn't restart it. Check, from this session's shell:
+
+   ```sh
+   python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py"            # current or OUTDATED
+   python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare  # npx fetches the new one
+   ```
+
+   When it's outdated: run `--prepare`, then ask the person to reconnect it (`/mcp`, then
+   `plugin:fabrication:bambu-studio`, then Reconnect), then run the check again. Only the person can restart
+   it: stopping its process from the shell only takes the `bambu_*` tools away, and they don't come back
+   until the person reconnects. Never ask for a reconnect while a print is being sent.
 3. **Bambu Studio's command-line slicer:**
    `test -x /Applications/BambuStudio.app/Contents/MacOS/BambuStudio`, and its version from
    `defaults read /Applications/BambuStudio.app/Contents/Info.plist CFBundleShortVersionString`.

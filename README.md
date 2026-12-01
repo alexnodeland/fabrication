@@ -33,6 +33,11 @@ Options, set with `/plugin configure fabrication` inside Claude Code, or by pipi
 - **`bambu_studio_mcp_dir`:** a local built checkout of bambu-studio-mcp. Blank uses the published package.
 - **`cadcraft_cli`:** the path of `cadcraft-cli`. Blank looks it up on PATH and in `~/.local/bin`.
 
+**Updating `bambu-studio`.** A running server keeps the version it started with, and `/reload-plugins`
+doesn't restart it. To move to a new release: `/mcp` in Claude Code, `plugin:fabrication:bambu-studio`,
+Reconnect. Agents check whether it's needed with `scripts/bambu_studio_mcp_update.py` (the
+`fabrication-doctor` skill) and then ask you.
+
 ### Skills
 
 | Stage | Skill | For |
