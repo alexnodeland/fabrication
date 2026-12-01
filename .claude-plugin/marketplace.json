@@ -1,6 +1,6 @@
 {
   "name": "fabrication",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "3D modeling and 3D printing with Claude: parametric CAD, Blender renders, slicing and printing on Bambu Lab printers, with the skills that make each step reliable.",
   "owner": {
     "name": "Alex Nodeland"
@@ -13,7 +13,7 @@
       "name": "fabrication",
       "source": "./plugins/fabrication",
       "description": "Design parts in FreeCAD from code, render them in Blender, slice them, and print them on a Bambu Lab printer through Bambu Studio, safely. Skills for fits, mechanisms, enclosures, slicing, printing and fixing prints; MCP servers for FreeCAD, CADCraft, Blender and Bambu Studio.",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "category": "productivity",
       "keywords": [
         "3d-printing",

@@ -87,6 +87,7 @@ that the bed is clear. Nothing else stands in for either.
 | `TIMEOUT` | Window, slice or dialog never came | Look at the screenshot; ask the person |
 | `STALE` | Preview too old, used, or the dialog moved | `bambu_preview` again |
 | `MISMATCH` | Dialog changed, or differs from `expect` | Read it back; fix the project or the expectation |
+| `PRINTER_BUSY` | A print is running, preparing or paused, or the state can't be read | Nothing can be sent: wait for `bambu_status` to say finished, then preview again |
 | `NOT_READY` | A warning in the dialog, or Send disabled | Tell the person what it says |
 | `DECLINED` | The person said no in the macOS dialog (shell sends) | Stop and ask |
 | `PERMISSION_*` | Accessibility or Screen Recording missing | `fabrication-doctor` |
