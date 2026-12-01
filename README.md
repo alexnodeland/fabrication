@@ -83,3 +83,6 @@ See [AGENTS.md](AGENTS.md).
 ## License
 
 [MIT](LICENSE)
+
+Bambu Lab and Bambu Studio are trademarks of Bambu Lab. This project is not affiliated with or endorsed by
+Bambu Lab.
