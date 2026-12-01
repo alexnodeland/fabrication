@@ -72,6 +72,9 @@ that the bed is clear. Nothing else stands in for either.
 - Never skip the person's go. Never pass `--yes` or set `BAMBU_STUDIO_MCP_ALLOW_UNCONFIRMED` or
   `BAMBU_STUDIO_MCP_CONFIRM`: those are a person's to set. The plugin's hook refuses them from an agent.
 - One go, one send. A reprint is a new print and needs a new go.
+- **Never call `bambu_send` while the printer is printing**, not even a test with a made-up token that would
+  be refused: check `bambu_status` first. An approval prompt during a print teaches approving sends without
+  looking (a person declined exactly that, 2026-12-01).
 - Never drive Bambu Studio around the tools: no clicks, keystrokes or Return presses of your own. Stop at any
   dialog you don't recognise and ask.
 - Pausing and stopping are the person's, on the printer or in Bambu Studio. The tools have no stop.
