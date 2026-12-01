@@ -1,0 +1,9 @@
+# The Python here is standard-library scripts run with `python3 -I`; this config keeps ruff's result the
+# same on every machine (no user-level config leaks in).
+line-length = 120
+target-version = "py39"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "PLE", "PLW1510"]
+# Long lines are prose in messages and docstrings; the formatter is not enforced.
+ignore = ["E501"]

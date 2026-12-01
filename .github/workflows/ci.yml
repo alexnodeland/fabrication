@@ -1,0 +1,36 @@
+# The same gate as `make check`: Claude Code's plugin validation, the skills check, shell, Python and
+# workflow lint, Markdown lint and the unit tests. Renovate pins the actions to digests.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.333
+          sudo apt-get update -qq && sudo apt-get install -y -qq shfmt
+          pipx install ruff==0.17.6
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12 /usr/local/bin
+      - run: make check

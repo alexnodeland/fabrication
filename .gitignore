@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+# Private captures and scratch from a real machine: never committed.
+local/

@@ -1,0 +1,34 @@
+{
+  "name": "fabrication",
+  "version": "0.1.0",
+  "description": "3D modeling and 3D printing with Claude: design parts in FreeCAD from code, check their fits, slice them, and print them on a Bambu Lab printer through Bambu Studio, with a person's go for every print.",
+  "author": {
+    "name": "Alex Nodeland"
+  },
+  "keywords": [
+    "3d-printing",
+    "cad",
+    "freecad",
+    "bambu",
+    "fdm",
+    "fabrication"
+  ],
+  "userConfig": {
+    "bambu_studio_mcp_dir": {
+      "type": "string",
+      "title": "bambu-studio-mcp checkout",
+      "description": "A local, built checkout of bambu-studio-mcp (its dist/bin.js is run). Blank runs the published package with npx.",
+      "default": "",
+      "sensitive": false
+    },
+    "cadcraft_cli": {
+      "type": "string",
+      "title": "cadcraft-cli path",
+      "description": "The cadcraft-cli binary for the CADCraft MCP server. Blank looks for it on PATH and in ~/.local/bin; without it the server stays off.",
+      "default": "",
+      "sensitive": false
+    }
+  },
+  "license": "MIT",
+  "repository": "https://github.com/alexnodeland/fabrication"
+}

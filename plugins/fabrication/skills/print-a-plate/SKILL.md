@@ -1,0 +1,88 @@
+---
+name: print-a-plate
+description: Print a plate on a Bambu Lab printer through Bambu Studio with the bambu-studio MCP tools - open, slice, preview, read back, get the person's go, send, confirm it started. Use when someone says "print this", "send it to the printer", "start the print", "print the test plate", or hands over a .3mf to print.
+---
+
+# Print a plate
+
+Sending starts a real machine. Every print needs the person's explicit go **for this print**, and their word
+that the bed is clear. Nothing else stands in for either.
+
+## Before you start
+
+- A `.3mf` project to print: one saved by the app, or one from the CLI that has been through
+  `keep-project-settings`. Never print the CLI's own G-code; the app slices it again in step 4.
+- The plate, material and slots settled (`materials-and-plates`, `ams-and-colour`).
+- Bambu Studio in English, logged in, showing the printer.
+
+## Steps
+
+1. **`bambu_doctor`.** Both permissions true, Bambu Studio installed, and read the warnings. It lists the open
+   instances: Bambu Studio runs one process per project, so with more than one open, pass `pid` or `project`
+   (the window title, the file name without `.3mf`) to every call. Without it the tools refuse as AMBIGUOUS.
+2. **`bambu_open {file}`** with an absolute path. It returns the new instance's `pid`; use it from here on.
+   If it times out, Bambu Studio is probably asking something about the file. Ask the person to look; don't
+   answer dialogs you haven't read.
+3. **`bambu_status {pid}`.** It needs an open project, so it comes after the open. The printer must be
+   `idle`, `finished` or `canceled`. If it is `printing`, `preparing` or `paused`, stop: never queue a job
+   behind another. On `finished` or `canceled`, the last job's parts may still be on the bed; the person must
+   clear it.
+4. **`bambu_slice {pid}`.** It presses ⌘R and waits until Print plate turns on, then returns a screenshot.
+   Look at it: the right parts on the plate, no error banner. If it times out, look at the screenshot before
+   trying again: slicing may have failed, or only the wait may have.
+5. **`bambu_preview {pid}`.** It opens the Send print job dialog and reads it. It returns a `token`, the
+   dialog's fields (`job`, `duration`, `grams`, `printer`, `model`, `plate`, `filaments`, `notices`) and a
+   screenshot. Look at the screenshot as well as the fields.
+6. **Read it back to the person**, in one short message:
+
+   > "Workshop X2D, Textured PEI plate, 1h27m, 56.5 g, white PLA from A2 on the main nozzle. No warnings.
+   > Is the bed clear, and shall I send it?"
+
+   Use the printer's real name from the dialog. Say any `notices` word for word. If the numbers differ from
+   the CLI's by more than a minute or two or a few tenths of a gram, say so (`keep-project-settings`).
+7. **Wait for the go.** It must be a yes to this print, and a yes that the bed is clear. A go for an earlier
+   plate doesn't carry over. "Looks good" about the numbers isn't a go; ask. If they want a change:
+   `bambu_cancel`, change it, then slice and preview again.
+8. **`bambu_send {token, expect}`** with what they agreed to:
+   `expect: {slots: ["A2"], materials: ["PLA"], plate: "Textured"}`. Then tell them a macOS dialog titled
+   "bambu-studio-mcp" is asking them to confirm, and that only they can click Send in it.
+   - It reads the dialog again and refuses if it moved or closed, changed since the preview, doesn't meet
+     `expect`, shows a problem, or its Send button is disabled (the printer can't take the job).
+   - The macOS dialog has Cancel as its default and gives up after 2 minutes, which counts as no.
+   - The token lasts 10 minutes. After that, preview again. If anything in the new reading differs, read it
+     back and get the go again.
+9. **Read the result.** The tool clicks Send once and never retries.
+   - `started`: the Device tab shows the job printing or preparing.
+   - `unconfirmed`: the dialog closed but the Device tab didn't show the job yet. Wait 30 s and call
+     `bambu_status`. **Never send again**: a second send can start a second job.
+   - `not-sent`: the dialog stayed open; its text is in `notices`. Tell the person, fix the cause, and start
+     again from step 5, with a new go.
+   - Error DECLINED: the person clicked Cancel or didn't answer. Stop and ask.
+10. **Confirm it started.** `bambu_status`: state `printing` or `preparing`, the right job, a layer count
+    (`0/254`), a stage such as "Homing toolhead", and the finish time. Tell the person.
+11. **Watch the first layers:** `watch-a-print`.
+
+## Rules
+
+- Never skip the person's go. Never pass `--yes` or set `BAMBU_STUDIO_MCP_ALLOW_UNCONFIRMED`: those are for
+  a person to type. The plugin's hook refuses them from an agent anyway.
+- One go, one send. A reprint is a new print and needs a new go.
+- Never drive Bambu Studio around the tools: no clicks, keystrokes or Return presses of your own. Stop at any
+  dialog you don't recognise and ask.
+- Pausing and stopping are the person's, on the printer or in Bambu Studio. The tools have no stop.
+
+## Errors
+
+| Code | Meaning | Do |
+|------|---------|----|
+| `NO_INSTANCE`, `AMBIGUOUS` | No instance, or several | `bambu_instances`, then pass `pid` |
+| `TIMEOUT` | Window, slice or dialog never came | Look at the screenshot; ask the person |
+| `STALE` | Preview too old, used, or the dialog moved | `bambu_preview` again |
+| `MISMATCH` | Dialog changed, or differs from `expect` | Read it back; fix the project or the expectation |
+| `NOT_READY` | A warning in the dialog, or Send disabled | Tell the person what it says |
+| `DECLINED` | The person said no in the macOS dialog | Stop and ask |
+| `PERMISSION_*` | Accessibility or Screen Recording missing | `fabrication-doctor` |
+
+As of 2026-12-01, `bambu_status` and `bambu_snapshot` had been proven on a real print, and one send had been
+done by hand-run scripts. Open, slice, preview, cancel and send through the tools had not yet run on a real
+print: watch the first runs closely.
