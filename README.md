@@ -66,9 +66,12 @@ Reconnect. Agents check whether it's needed with `scripts/bambu_studio_mcp_updat
 
 ### Safety
 
-- **Printing needs a person.** The `bambu-studio` server asks the person at the Mac, in a native dialog,
-  before it sends a print.
-- **Agents can't bypass that.** The plugin's hook refuses agent commands that would skip the dialog.
+- **Printing needs a person.** `bambu_send` is marked so that Claude Code asks you before every send, in
+  every permission mode, with no "don't ask again", on Remote Control too, so you can approve from your
+  phone. The prompt shows the whole job, and the send refuses unless Bambu Studio's dialog shows exactly
+  that.
+- **Agents can't bypass that.** No agent can answer Claude Code's prompt, and the plugin's hook refuses
+  agent commands that would skip a confirmation (`--yes`, or the server's confirmation settings).
 - **The skills ask first.** They ask for the person's go and their word that the bed is clear before
   every print.
 

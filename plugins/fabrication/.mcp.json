@@ -6,7 +6,8 @@
         "${CLAUDE_PLUGIN_ROOT}/scripts/run-bambu-studio-mcp.sh"
       ],
       "env": {
-        "BAMBU_STUDIO_MCP_DIR": "${user_config.bambu_studio_mcp_dir}"
+        "BAMBU_STUDIO_MCP_DIR": "${user_config.bambu_studio_mcp_dir}",
+        "BAMBU_STUDIO_MCP_CONFIRM": "client"
       }
     },
     "freecad": {

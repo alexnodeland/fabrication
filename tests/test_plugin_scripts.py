@@ -46,6 +46,7 @@ class GuardPrint(unittest.TestCase):
             "bambu-studio-mcp send --yes --token t",
             "BAMBU_STUDIO_MCP_ALLOW_UNCONFIRMED=1 npx bambu-studio-mcp serve",
             "export BAMBU_STUDIO_MCP_ALLOW_UNCONFIRMED=1",
+            "BAMBU_STUDIO_MCP_CONFIRM=client npx bambu-studio-mcp serve",
         ]:
             with self.subTest(cmd=cmd):
                 r = guard(cmd)

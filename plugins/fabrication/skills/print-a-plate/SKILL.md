@@ -43,12 +43,17 @@ that the bed is clear. Nothing else stands in for either.
 7. **Wait for the go.** It must be a yes to this print, and a yes that the bed is clear. A go for an earlier
    plate doesn't carry over. "Looks good" about the numbers isn't a go; ask. If they want a change:
    `bambu_cancel`, change it, then slice and preview again.
-8. **`bambu_send {token, expect}`** with what they agreed to:
-   `expect: {slots: ["A2"], materials: ["PLA"], plate: "Textured"}`. Then tell them a macOS dialog titled
-   "bambu-studio-mcp" is asking them to confirm, and that only they can click Send in it.
+8. **`bambu_send {token, expect}`** with the whole job they agreed to, copied from the preview's dialog:
+   `expect: {job, printer, plate, duration: "3h37m", grams: 176.09, slots: ["A1"], materials: ["PLA"]}`.
+   Claude Code asks the person before it runs, showing these arguments, in the terminal or on their phone
+   through Remote Control. Tell them it's waiting for them, and that only they can approve it.
+   - The tool is marked `anthropic/requiresUserInteraction`: Claude Code prompts on every call, in every
+     permission mode, and denies it when nobody can answer. Nothing you do approves it.
    - It reads the dialog again and refuses if it moved or closed, changed since the preview, doesn't meet
      `expect`, shows a problem, or its Send button is disabled (the printer can't take the job).
-   - The macOS dialog has Cancel as its default and gives up after 2 minutes, which counts as no.
+   - In this plugin the server relies on that prompt (`BAMBU_STUDIO_MCP_CONFIRM=client` in its config), so
+     no Mac dialog follows. From the shell, `bambu-studio-mcp send` still asks in a macOS dialog, which
+     gives up after 2 minutes as a no.
    - The token lasts 10 minutes. After that, preview again. If anything in the new reading differs, read it
      back and get the go again.
 9. **Read the result.** The tool clicks Send once and never retries.
@@ -57,15 +62,15 @@ that the bed is clear. Nothing else stands in for either.
      `bambu_status`. **Never send again**: a second send can start a second job.
    - `not-sent`: the dialog stayed open; its text is in `notices`. Tell the person, fix the cause, and start
      again from step 5, with a new go.
-   - Error DECLINED: the person clicked Cancel or didn't answer. Stop and ask.
+   - The person declined Claude Code's prompt, or (from the shell) the Mac dialog: stop and ask.
 10. **Confirm it started.** `bambu_status`: state `printing` or `preparing`, the right job, a layer count
     (`0/254`), a stage such as "Homing toolhead", and the finish time. Tell the person.
 11. **Watch the first layers:** `watch-a-print`.
 
 ## Rules
 
-- Never skip the person's go. Never pass `--yes` or set `BAMBU_STUDIO_MCP_ALLOW_UNCONFIRMED`: those are for
-  a person to type. The plugin's hook refuses them from an agent anyway.
+- Never skip the person's go. Never pass `--yes` or set `BAMBU_STUDIO_MCP_ALLOW_UNCONFIRMED` or
+  `BAMBU_STUDIO_MCP_CONFIRM`: those are a person's to set. The plugin's hook refuses them from an agent.
 - One go, one send. A reprint is a new print and needs a new go.
 - Never drive Bambu Studio around the tools: no clicks, keystrokes or Return presses of your own. Stop at any
   dialog you don't recognise and ask.
@@ -80,7 +85,7 @@ that the bed is clear. Nothing else stands in for either.
 | `STALE` | Preview too old, used, or the dialog moved | `bambu_preview` again |
 | `MISMATCH` | Dialog changed, or differs from `expect` | Read it back; fix the project or the expectation |
 | `NOT_READY` | A warning in the dialog, or Send disabled | Tell the person what it says |
-| `DECLINED` | The person said no in the macOS dialog | Stop and ask |
+| `DECLINED` | The person said no in the macOS dialog (shell sends) | Stop and ask |
 | `PERMISSION_*` | Accessibility or Screen Recording missing | `fabrication-doctor` |
 
 As of 2026-12-01, `bambu_status` and `bambu_snapshot` had been proven on a real print, and one send had been
