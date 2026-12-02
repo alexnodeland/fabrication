@@ -9,6 +9,7 @@ snug stacking lip (0.05 a side) on every bin.
 | `resistors.py` | Resistor bins, 4x2x3U (15 slots) and 3x2x3U (7 slots), with a blank label shelf |
 | `breadboards.py` | A 1x5x3U holder for three full-size and three mini breadboards on edge |
 | `wires.py` | Jumper wire holders for 10, 15 and 20 cm wires (3x2, 4x2, 5x2), and a coupon for their grip |
+| `pinboard.py` | A 2x2x2U pin board that stores through-hole parts by their leads, and a coupon for its slot width |
 
 ```sh
 make electronics                                            # from the repository's root: build and check them all
@@ -83,6 +84,37 @@ fins' strain in `out/wires.json` are model estimates, not measurements.
 
 Printing: the 3x2 1h19, 39 g; the 4x2 1h46, 53 g; the 5x2 2h12, 66 g.
 
+## Pin board
+
+A 2x2x2U plate for through-hole parts: resistors, diodes, LEDs, capacitors, transistors, pin headers and DIP ICs
+stand in it by their leads, pushed into slots on the 2.54 mm breadboard lattice. Its feet are standard, so it sits on
+any baseplate. It has **no stacking lip**: its top is a pin field, and nothing stacks on it. The STL and STEP are
+**upside down, as it prints**.
+
+**Print the coupon first** (`gridfinity-pinboard-coupon`, 5.8 g, 20 min): it settles the slot width.
+
+| What | Value | Why |
+|------|-------|-----|
+| Footprint | 2 x 2 cells, 83.5 x 83.5 mm | |
+| Height | 2U: 14 mm, no lip | 11.6 under the plate: headers, DIP legs and TO-92 leads go in to their bodies (estimated) |
+| Plate | 2.4 mm, flat | 12 layers of 0.2; the depth a slot grips over |
+| Lattice | 2.54 mm, one over the whole board, centred | the breadboard standard |
+| Slots | 96 strips of 5 holes (480 holes), along y | a breadboard's strips; 4 a cell left out at the magnets |
+| IC channels | 7.62 mm between every pair of strips in line, the ribs between cells too | the 0.3 in DIP standard: a DIP-28 over each rib, a DIP-20 in each cell; 0.6 in DIPs fit |
+| `SLOT_W` | 0.55 mm, **provisional** | just under 1/4 W resistor leads (0.5-0.6 round), over DIP legs (0.46 x 0.25): estimated. LEDs about 0.5 square, headers 0.64 square |
+| Lead-in | 0.3 mm at 45 degrees round each mouth | the mouths are on the bed: it guides leads and counters elephant's foot |
+| Under the plate | hollow, open at the bottom, walls 1.2 (2.9 between cells) | long leads go out through the bottom, except beside the ribs, where they stop on a foot's inside 8.3 mm or more down |
+| Magnets | 4, at the outer corners, each in a solid column up to the plate | no slot within 0.5 of one |
+
+The coupon has the board's slots at 0.5, 0.6, 0.7 and 0.8 mm, marked by 1 to 4 notches in its front edge; each group
+is 4 columns of two strips across an IC channel. Try a 1/4 W resistor, an LED, a header strip and a DIP-8 in each
+group, then set `SLOT_W` to the one that holds them lightly (`SLOT_W=0.65 freecadcmd pinboard.py`) and write it
+here. The webs between slots are too stiff to flex, so any grip comes from the printed gap: if one width can't suit
+both DIP legs and header posts, the board may need two widths.
+
+Printing: **upside down, the plate on the bed**, as exported. The slots print as clean gaps from the first layer,
+the magnet holes open upward, and nothing overhangs past 45 degrees. The board 1h14, 31 g.
+
 ## Checks
 
 Every script checks each part and exits non-zero if a check fails. An exception fails the build too. The checks:
@@ -90,6 +122,8 @@ Every script checks each part and exits non-zero if a check fails. An exception 
 - our stacking lip, probed at four heights;
 - the contents' stand-ins (resistors, boards, wires and their housings) seated, touching nothing;
 - the wire holders' gaps, fins and pinch, probed on the solid; no overhang over 45 degrees on the exported mesh;
+- the pin board's lattice, slot widths and IC channels probed; a lead through every slot touching nothing below the
+  plate; DIP ICs seated on their shoulders; walls measured through the solid;
 - slot widths and dividers;
 - the label shelf flat and clear;
 - each magnet gripped by all its ribs;
@@ -104,6 +138,9 @@ We built these from scratch after models we liked; none of their files or geomet
 - The wire holders follow Anti Veeranna's "Gridfinity wire holder for breadboard wires": combs that hold jumpers by
   their ends. Its licence doesn't allow sharing a remix, so only the idea is used: our grip is a detent on straight
   fins, our sizes come from the wires.
+- The pin board follows the idea of Min.R's "Gridfinity Electronic Component Holder / Storage": a Gridfinity plate
+  that holds parts by their leads. Its licence doesn't allow sharing a remix, so only the idea is used: our layout
+  comes from the breadboard standard, our slot width from a coupon.
 
 ## Results
 

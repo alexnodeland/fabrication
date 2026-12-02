@@ -20,7 +20,9 @@ The electronics parts are built from scratch after MakerWorld models; none of th
   resistor bin" (CC0, itself a remix of Printables model 174346);
 - the breadboard holder after deloera1414's "Gridfinity 5x1 Breadboard Organizer" (CC0);
 - the jumper wire holders after the idea of Anti Veeranna's "Gridfinity wire holder for breadboard wires" (Standard
-  Digital File License): combs that hold the wires by their ends. Our grip, sizes and layout are our own.
+  Digital File License): combs that hold the wires by their ends. Our grip, sizes and layout are our own;
+- the pin board after the idea of Min.R's "Gridfinity Electronic Component Holder / Storage" (Standard Digital File
+  License): a Gridfinity plate that holds parts by their leads. Its layout follows the breadboard standard.
 
 bins/bambu_presets.py and bins/project_presets.py come from the fabrication plugin
 (https://github.com/alexnodeland/fabrication), MIT License, by the same author.
