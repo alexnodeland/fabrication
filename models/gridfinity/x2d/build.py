@@ -456,6 +456,14 @@ def main():
     return 1 if fails else 0
 
 
-rc = main()
-if rc:
-    sys.exit(rc)
+try:
+    rc = main()
+    if rc:
+        sys.exit(rc)
+except SystemExit:
+    raise
+except Exception:  # freecadcmd prints an exception and exits 0, so make would go on: fail the build instead
+    import traceback
+
+    traceback.print_exc()
+    sys.exit(1)

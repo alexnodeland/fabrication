@@ -504,4 +504,12 @@ def main():
     print("all checks pass")
 
 
-main()
+try:
+    main()
+except SystemExit:
+    raise
+except Exception:  # freecadcmd prints an exception and exits 0, so make would go on: fail the build instead
+    import traceback
+
+    traceback.print_exc()
+    sys.exit(1)

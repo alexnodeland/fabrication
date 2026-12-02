@@ -8,14 +8,17 @@ help: ## List the targets
 .PHONY: bins
 bins: ## A bin (NX, NY, NU, MAGNETS, LIP_FIT in the environment) and its checks
 	cd bins && "$(FREECADCMD)" build.py
+	python3 scripts/pin_step.py bins/out
 
 .PHONY: x2d
 x2d: ## The X2D parts (so far the hotend and sock holders) and their checks
 	cd x2d && "$(FREECADCMD)" build.py
+	python3 scripts/pin_step.py x2d/out
 
 .PHONY: trays
 trays: ## The trays and their checks
 	cd trays && "$(FREECADCMD)" build.py
+	python3 scripts/pin_step.py trays/out
 
 .PHONY: lint
 lint: ## ruff on the Python, shellcheck on the shell
