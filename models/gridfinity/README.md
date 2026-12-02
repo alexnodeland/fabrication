@@ -17,6 +17,7 @@ line. Every number has a reason, written next to it.
 | [`electronics/`](electronics/) | An electronics bench: resistor bins with label shelves, a breadboard holder, jumper wire holders, a pin board |
 | [`x2d/`](x2d/) | Gridfinity parts for the Bambu Lab X2D and its spares. So far: 2x1x3U holders for two quick-swap hotends and three silicone nozzle socks |
 | [`STANDARDS.md`](STANDARDS.md) | What every bin here follows: the grid, the sizes we use, magnets, stacking, printing |
+| [`site/`](site/) | The website: a library of every model, with its pictures, a 3D view, its numbers, checks and downloads, built from [`site/catalog.toml`](site/catalog.toml) |
 
 ## Print one
 
@@ -35,7 +36,8 @@ NX=3 NY=1 NU=3 LIP_FIT=0.05 make bins       # another size and stacking fit
 make x2d                                    # the X2D parts
 make trays                                  # the trays
 make electronics                            # the electronics parts
-make check                                  # lint, scrub, then every build with its checks
+make check                                  # lint, scrub, then every build with its checks, then the website's test
+make serve                                  # the website, built into _site/, on http://localhost:8000
 ```
 
 Working on it with [Claude Code](https://claude.com/claude-code)? [`CLAUDE.md`](CLAUDE.md) and [`.claude/`](.claude/)

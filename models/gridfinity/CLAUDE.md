@@ -13,7 +13,8 @@ that builds the part, checks it and writes STL and STEP, then sliced and printed
 | `electronics/` | One script per family (`resistors.py`, `breadboards.py`, ...), each importing `lib/gridfinity.py`; checks in `out/<script>.json` |
 | `lib/` | `gridfinity.py`: the envelope, our lip, the pocket, corner magnets and the shared checks, for new builds (bins/ and trays/ keep their own copies) |
 | `x2d/` | X2D parts. So far `build.py` builds the hotend and sock holders; `render/` has their Blender renders; `out/ref/` the stand-in models of the contents |
-| `STANDARDS.md` | The grid, the sizes we use, magnets, stacking, printing. A change is a dated decision |
+| `site/` | The website (gridfinity.alexnodeland.com): `catalog.toml`, every model's words and grouping; `build.py` makes `_site/` from it, the STLs, 3MFs and `reports.json` (the builds' checks, refreshed by `make`); `render.py` (Blender) its pictures and 3D models; `test_site.py` |
+| `STANDARDS.md` | The grid, the sizes we use, magnets, stacking, printing. A change is a dated decision. The website renders it |
 | `.claude/` | The fabrication plugin, permissions, and the `add-a-part` skill ([its README](.claude/README.md)) |
 
 ## Tools
@@ -29,6 +30,7 @@ make bins     # one bin; NX=3 NY=1 NU=3 LIP_FIT=0.05 make bins for another
 make x2d      # the X2D parts
 make trays    # the trays
 make electronics  # the electronics parts
+make site     # the website into _site/; make serve to look at it on localhost; make renders for its pictures (Blender)
 ```
 
 `freecadcmd` may print nothing when its output goes to a file: read the project's `out/report.json`. Each build exits

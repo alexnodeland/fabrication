@@ -49,6 +49,26 @@ must take a bin under a stacked tray sits on the tray's grid, never in an edge c
 `STACK_Z` (our lip's land, STANDARDS.md). Check it the way that build does: stand-in bins seated, a second tray
 stacked, both by boolean overlap.
 
+## On the website
+
+Every file a part leaves under `out/` must be on the website, or `make check` fails (the site test). In
+[`site/catalog.toml`](../../../site/catalog.toml):
+
+1. A new design is a `[[models]]` entry: its family, title, a one-line purpose, a description, its checks in plain
+   words, how to print it, its credits (each a `[credits.*]` entry whose names are in `NOTICE`), its `parameters`
+   (the environment variables its build reads), and the views to render. A new size of a design is a
+   `[[models.variants]]` entry with its `params`, STL, STEP and report; a sliced plate is a `[[models.plates]]` entry
+   saying what it holds; a coupon goes under `[[models.coupons]]`. A file that isn't for printing goes under
+   `[[exclude]]` with its reason.
+2. Words go in the catalog; numbers don't. The outside size comes from the STL, time and grams from the 3MF, checks
+   from the build's report: `make <project>` runs `python3 site/reports.py`, which refreshes `site/reports.json`.
+   Commit that file.
+3. `make renders RENDER_ARGS="--only <model>"` (Blender) writes its pictures to `site/img/<model>/`, its drawer tile
+   to `site/img/drawer/` and its 3D model to `site/glb/`. Stand-ins of what it holds go in `site/render.py`'s
+   `CONTENTS` (from the build's report) or in the variant's `contents` (STLs under `out/ref/`). Look at every picture
+   before committing it. Place it in `[drawer]` if it should be in the landing page's drawer.
+4. `make serve` and look at its page.
+
 ## Before committing
 
 - `make check` is green.
