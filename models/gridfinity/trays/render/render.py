@@ -2,7 +2,8 @@
 
     /Applications/Blender.app/Contents/MacOS/Blender -b -P render/render.py -- [--preview] [--samples N]
 
-Writes render/tray.png (3/4, a 3U bin in the back socket and a 1U in the front one), render/stack.png (a second tray lifted above the
+Writes render/tray.png (3/4, a 3U bin in the back socket and a 1U in the front one), render/front.png (low at the
+front: the scoops and the cut-down front), render/underside.png (the hollow feet), render/stack.png (a second tray lifted above the
 first, to show the 3U bin standing under it) and render/top.png (orthographic, the layout). Needs out/ built first
 (build.py) and the bins' STLs in ../bins/out.
 """
@@ -79,7 +80,8 @@ upper = load(os.path.join(OUT, "gridfinity-tray-6x5x4u.stl"), M_TRAY, (0, 0, STA
 upper.hide_render = True
 
 bpy.ops.mesh.primitive_plane_add(size=3.0, location=(0.125, 0.105, 0))
-bpy.context.object.data.materials.append(M_TABLE)
+table = bpy.context.object
+table.data.materials.append(M_TABLE)
 
 world = bpy.data.worlds.new("w")
 scene.world = world
@@ -92,6 +94,7 @@ def area(loc, rot, energy, size):
     bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
     lt = bpy.context.object.data
     lt.energy, lt.size = energy, size
+    return bpy.context.object
 
 
 area((0.35, -0.25, 0.45), (math.radians(35), 0, math.radians(30)), 9, 0.5)
@@ -126,7 +129,15 @@ upper.hide_render = False
 camera(Vector((0.48, -0.36, 0.30)), look=Vector((125.75, 104.75, 40)) * S, lens=40)
 shoot("stack.png")
 upper.hide_render = True
+# Low at the front: the cut-down front wall, its chamfers, and the scoops into the bay and the front magnet tray.
+camera(Vector((0.33, -0.17, 0.09)), look=Vector((150.0, 40.0, 8.0)) * S, lens=40)
+shoot("front.png")
 bin1.hide_render = bin3.hide_render = True
 cam = camera(centre + Vector((0, 0, 0.6)), ortho=0.34)
 cam.rotation_euler = (0, 0, 0)
 shoot("top.png")
+# From below, the table away and a light underneath: the hollow feet and the merged foot under the sockets.
+table.hide_render = True
+area((0.125, 0.105, -0.45), (math.radians(180), 0, 0), 9, 0.8)
+camera(Vector((0.40, -0.22, -0.30)), look=Vector((125.75, 104.75, 0.0)) * S, lens=45)
+shoot("underside.png")

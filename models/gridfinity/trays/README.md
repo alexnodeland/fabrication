@@ -12,7 +12,7 @@ bins up to 3U **and still let the next tray stack on top**.
 | `build.py` | The tray, built headless by FreeCAD with its checks (`HOLLOW_FEET=0` for solid feet) |
 | `out/gridfinity-tray-6x5x4u.stl` / `.step` | The tray |
 | `out/gridfinity-tray-6x5x4u-x1.3mf` | It sliced for the X2D (PLA, Textured PEI): about 6h05, 212 g |
-| `render/render.py` | The renders here (Blender): `tray.png`, `stack.png`, `top.png` |
+| `render/render.py` | The renders here (Blender): `tray.png`, `front.png`, `top.png`, `stack.png`, `underside.png` |
 
 ```sh
 make trays                                                      # from the repository's root: build and check
@@ -54,6 +54,10 @@ room for a 1U bin at most.
   - feet that are 1.2 mm shells, open underneath. Solid feet weigh 22 g more (`HOLLOW_FEET=0`).
 
 ![A second tray lifted above the first: the 3U bin stands under it](render/stack.png)
+
+![Low at the front: the cut-down front wall, its chamfers and the scoops](render/front.png)
+
+![From below: the hollow feet, and the merged foot under the sockets](render/underside.png)
 
 ### The numbers
 
