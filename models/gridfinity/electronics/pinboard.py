@@ -37,9 +37,10 @@ STRIP_L = (STRIP - 1) * P  # first hole to last: 10.16
 
 # The board: 2 x 2 cells, 2U. The rim at 14 leaves 11.6 under a 2.4 plate. Short leads go in to their bodies (all
 # estimated: a pin header's 6 mm tail, a DIP leg's 3.3, a TO-92 transistor's 12.7 mm leads, the last to 14 with the
-# plate); longer ones (LEDs, resistors, capacitors: 17-28 mm) go in as far as they like and stop on whatever is under
-# the bin. The grip is in the plate either way, so 3U would only add height in the drawer. Whole units, so it lines
-# up with the bins beside it.
+# plate); longer ones (LEDs, resistors, capacitors: 17-28 mm) go in as far as they like and out through the open
+# bottom onto whatever is under the bin, except at the holes beside the ribs between cells (92 of 480, the build
+# counts them), where they stop on the foot's inside about 8.4 under the plate. The grip is in the plate either way,
+# so 3U would only add height in the drawer. Whole units, so it lines up with the bins beside it.
 NX = NY = 2
 NU = 2
 PLATE_T = 2.4  # 12 layers of 0.2: the depth the slot grips over; it spans 39 mm between walls and ribs
@@ -54,10 +55,11 @@ SLOT_W = float(os.environ.get("SLOT_W", "0.55"))
 # half: it guides a lead in, it keeps elephant's foot from closing the mouths, and it overhangs at 45 degrees.
 LEAD_IN = 0.3
 
-# The leads we check with. A lead stand-in 0.4 thick goes 8 mm under the plate; a round 0.6 lead (a 1/4 W resistor's)
-# is meant to press into each wall by up to 0.1, a light grip.
+# The leads we check with. A lead stand-in 0.4 thick goes 8 mm under the plate. A round 0.6 lead (a 1/4 W resistor's)
+# sits within 0.1 a side of the slot: pressing up to 0.1 into each wall in the model (a light grip), or up to 0.1 clear
+# of each, where the grip is the print's (printed gaps come out narrower than drawn), which is the coupon's question.
 LEAD_T, LEAD_BELOW = 0.4, 8.0
-GRIP_D, GRIP_MAX = 0.6, 0.1
+GRIP_D, GRIP_MAX, GRIP_LOOSE = 0.6, 0.1, 0.1
 # A DIP IC (estimated from common datasheets): legs 0.46 wide along the row, 0.25 thick, 3.3 below the seating plane;
 # shoulders 1.52 wide; body 6.35 wide, 3.3 tall, 0.5 over the seating plane. Narrow (0.3 in) and wide (0.6 in) rows.
 DIP_LEG_W, DIP_LEG_T, DIP_LEG_L = 0.46, 0.25, 3.3
@@ -443,9 +445,24 @@ def board(rep):
     short = [Part.makeBox(LEAD_T, y1 - y0 + LEAD_T, LEAD_BELOW, V(x - LEAD_T / 2, y0 - LEAD_T / 2, plate_z0 - LEAD_BELOW))
              for x, y0, y1 in slots]
     gap_min = Part.makeCompound(short).distToShape(below)[0]
+    # And a real 0.6 lead pushed all the way: at most holes it leaves through the open bottom; beside the ribs it meets
+    # the foot's inside first. Count those holes and how deep they let a lead go.
+    holes = [(x, y0 + k * P) for x, y0, _ in slots for k in range(STRIP)]
+    full = Part.makeCompound([Part.makeCylinder(GRIP_D / 2, plate_z0 + 1, V(x, y, -1)) for x, y in holes]).common(below)
+    stop = {}  # hole: where its lead first meets the solid (centre of mass and a tight box: a trimmed B-spline
+    # face's BoundBox reaches far past it)
+    for sol in full.Solids:
+        c = sol.CenterOfMass
+        h = min(holes, key=lambda q: (q[0] - c.x) ** 2 + (q[1] - c.y) ** 2)
+        stop[h] = max(stop.get(h, -1.0), sol.optimalBoundingBox().ZMax)
+    inside = [z for z in stop.values() if z > 1.0]  # stopped inside the foot, not grazing its bottom edge
+    shallow = plate_z0 - max(inside) if inside else plate_z0
     rep.check(f"{BOARD}: every slot opens into the hollow: a lead {LEAD_T} thick anywhere along it goes {LEAD_BELOW:.0f} "
               "under the plate touching nothing", hit < 1e-6 and gap_min > 0,
-              f"overlap {hit:.4f} mm3; closest wall {gap_min:.3f} mm")
+              f"overlap {hit:.4f} mm3; closest wall {gap_min:.3f} mm. A {GRIP_D} lead pushed right in leaves through "
+              f"the bottom at {len(holes) - len(stop)} of {len(holes)} holes, grazes the foot's bottom edge at "
+              f"{len(stop) - len(inside)}, and at the {len(inside)} beside the ribs stops on the foot's inside, "
+              f"{shallow:.1f} or more under the plate")
 
     # Layout, measured: probes along y down every lattice column find the slots; probes along x through each strip's
     # middle hole measure their widths.
@@ -467,9 +484,12 @@ def board(rep):
     mids = sorted({cy + sy * (a + c) / 2 for sy in (-1, 1) for a, c in strips})
     widths = measure_rows(b, mids, -1, gbin.x + 1, plate_z0 + 1.0)
     w_lo, w_hi = min(w for _, w, _ in widths), max(w for _, w, _ in widths)
-    grip = (GRIP_D - w_hi) / 2, (GRIP_D - w_lo) / 2
-    half = Part.makeCylinder(GRIP_D / 2, PLATE_T + 2, V(0, 0, plate_z0 - 1)).common(
-        Part.makeBox(GRIP_D, GRIP_D * 2, PLATE_T + 2, V(0, -GRIP_D, plate_z0 - 1)))
+    grip = (GRIP_D - w_hi) / 2  # into each wall, in the model; below 0, clear of it
+    # Both walls are there along every slot: a stand-in a little over the slot (the lead itself when it is wider)
+    # presses into both, in every slot, as two half-rounds.
+    probe_d = GRIP_D if grip > 0 else w_hi + 0.02
+    half = Part.makeCylinder(probe_d / 2, PLATE_T + 2, V(0, 0, plate_z0 - 1)).common(
+        Part.makeBox(probe_d, probe_d * 2, PLATE_T + 2, V(0, -probe_d, plate_z0 - 1)))
     halves = []
     for x, y0, y1 in slots:
         for a in (0, 180):
@@ -478,12 +498,17 @@ def board(rep):
             h.translate(V(x, (y0 + y1) / 2, 0))
             halves.append(h)
     pressed = Part.makeCompound(halves).common(b)
-    rep.check(f"{BOARD}: a {GRIP_D} lead (1/4 W resistor) is gripped in every slot, pressing {grip[0]:.3f} into each "
-              f"wall (a light grip: 0 to {GRIP_MAX} a side)",
-              len(widths) == len(slots) and w_hi - w_lo < 1e-3 and 0 < grip[0] <= GRIP_MAX
-              and len(pressed.Solids) == len(halves),
-              f"SLOT_W {SLOT_W} (provisional); measured {w_lo:.3f}-{w_hi:.3f} in {len(widths)} slots; both walls "
-              f"touched in {len(pressed.Solids) // 2}")
+    if grip > 0:
+        name = (f"a {GRIP_D} lead (1/4 W resistor) is gripped in every slot, pressing {grip:.3f} into each wall "
+                f"(a light grip: up to {GRIP_MAX} a side)")
+    else:
+        name = (f"a {GRIP_D} lead (1/4 W resistor) sits {-grip:.3f} clear of each wall in the model: the grip is the "
+                f"print's narrower gap (within {GRIP_LOOSE} a side, the coupon's range)")
+    rep.check(f"{BOARD}: {name}",
+              len(widths) == len(slots) and w_hi - w_lo < 1e-3 and abs(w_hi - SLOT_W) < 1e-3
+              and -GRIP_LOOSE - 1e-9 <= grip <= GRIP_MAX and len(pressed.Solids) == len(halves),
+              f"SLOT_W {SLOT_W} (provisional until the coupon); measured {w_lo:.3f}-{w_hi:.3f} in {len(widths)} slots; "
+              f"both walls there in {len(pressed.Solids) // 2}")
 
     # DIP ICs straddle the channels, lying along x: across each rib between rows of cells, and in each cell where both
     # strips are; a wide (0.6 in) one across a rib too, its rows in the middle of the strips.
