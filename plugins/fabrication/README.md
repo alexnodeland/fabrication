@@ -1,24 +1,26 @@
 # fabrication
 
-3D modeling and 3D printing with Claude, from the part's first dimension to watching its first layer:
+3D modeling and 3D printing with Claude, from a part's first dimension to its first layer:
 
-- design parts in FreeCAD from code;
-- check their fits with test pieces;
+- design parts in FreeCAD from code, and check their fits with test pieces;
 - render and inspect them in Blender;
-- slice them with Bambu Studio;
-- print them on a Bambu Lab printer, with a person's go for every print.
+- slice them with Bambu Studio's command-line slicer;
+- print them on a Bambu Lab printer through Bambu Studio, with a person's go for every print.
 
-It bundles four MCP servers: `bambu-studio`, `freecad`, `cadcraft` and `blender`. It has eighteen skills across
-four stages:
+It has 18 skills in four stages (design, slice, print, run), four MCP servers (`bambu-studio`, `freecad`, `cadcraft`,
+`blender`), and a hook that keeps an agent from sending a print without the person's confirmation.
 
-- **design:** measuring, FreeCAD builds, remixing, design for FDM, fits, mechanisms, enclosures,
-  Gridfinity, renders;
-- **slice:** the command-line slicer, keeping a project's settings, AMS colours, materials and plates;
-- **print:** printing a plate, watching it, fixing it;
-- **run:** starting a project, checking the setup.
+Install it in one step, inside Claude Code 2.1.275 or later:
 
-A hook keeps an agent from sending a print without the person's confirmation.
+```text
+/plugin install fabrication --marketplace alexnodeland/fabrication
+```
 
-Setup: run the `fabrication-doctor` skill. It checks Bambu Studio, FreeCAD, Blender, the macOS
-permissions, and each MCP server. See the marketplace's [README](../../README.md) for the full list and
-the options.
+Then run the `fabrication-doctor` skill (`/fabrication:fabrication-doctor`) to check your setup.
+
+Read more:
+
+- [The README](https://github.com/alexnodeland/fabrication#readme): what's inside, the options, updating.
+- [Getting started](https://github.com/alexnodeland/fabrication/blob/main/docs/getting-started.md): what each server needs.
+- [Printing safely](https://github.com/alexnodeland/fabrication/blob/main/docs/printing-safely.md): every check before a print.
+- [All the docs](https://github.com/alexnodeland/fabrication/tree/main/docs).
