@@ -1,0 +1,32 @@
+<article class="prose about">
+<header class="part-head">
+  <h1>How it's made</h1>
+  <p class="purpose">Each part is a program. Running it builds the part, measures it, and refuses to write files that fail.</p>
+</header>
+
+<h2>From script to print</h2>
+<ol class="steps">
+  <li><h3>A script</h3><p>Every part is a FreeCAD script, <code>build.py</code> or one per family, run headless by <code>freecadcmd</code>. Its numbers are named parameters at the top, each beside its reason: measured, scaled from a photo, or estimated, and from where.</p></li>
+  <li><h3>Checks</h3><p>The script probes what it built: one valid solid of the right size, the Gridfinity feet and stacking lip at several heights, wall thicknesses, the magnet holes' grip, and stand-ins of what the part holds seated without touching it. It writes every check to a report, and exits with an error if one fails, so <code>make</code> stops there.</p></li>
+  <li><h3>Files</h3><p>Only then does it write the STL, for any slicer, and the STEP, for any CAD program. Each STEP header's date is pinned, so a rebuild of the same shape writes the same bytes and git shows only real changes.</p></li>
+  <li><h3>A plate</h3><p>Bambu Studio's command line slices the STL for the X2D and saves a project that keeps our settings: that is where each page's print time and grams come from.</p></li>
+  <li><h3>A coupon, then the part</h3><p>When a failed print would waste something, a small coupon tests the fit first: one pocket, one comb, a strip of slots. A bin that comes out loose still works, so a bin needs none.</p></li>
+</ol>
+
+<h2>This website</h2>
+<p>It is built, not written. One file, <a href="$gh/catalog.toml"><code>site/catalog.toml</code></a>, holds the words: each design, its family, what it is for, its sizes, files, coupons and credits. <a href="$gh/build.py"><code>site/build.py</code></a> turns it into these pages with nothing but Python's standard library, and takes every number from the parts themselves:</p>
+<ul>
+  <li>outside sizes and volumes from each STL's mesh;</li>
+  <li>print times, grams and filament from each Bambu Studio project's slice information;</li>
+  <li>the checks, capacities and where the stand-ins sit from the builds' own reports, which <code>make</code> gathers into <a href="$gh/reports.json"><code>site/reports.json</code></a> after every build;</li>
+  <li>the standards page from <code>STANDARDS.md</code>.</li>
+</ul>
+<p>The pictures and the 3D models come from one Blender script, <a href="$gh/render.py"><code>site/render.py</code></a>, which lays out each part and its stand-ins once and both photographs it and exports it, so the pictures and the 3D view can't disagree. Every picture has the same camera rules, light and ground. The 3D view is <a href="https://threejs.org">three.js</a>, served from this site with the rest.</p>
+<p>A test builds the site and fails if a link or file is missing, a model has no page, a page has no picture, a number disagrees with its STL, or a file the repository offers under <code>out/</code> isn't on some page. It runs with every other check, and again before the site is published.</p>
+
+<h2>Colours</h2>
+<p>Printed parts are grey <span class="chip" style="--c:$part"></span>, and stand-ins for what they hold, which you don't print, are blue <span class="chip" style="--c:$contents"></span>. The pair stays apart for red-green colour blindness, and nothing on the site relies on red against green.</p>
+
+<h2>Take part</h2>
+<p>The <a href="$repo">repository</a> has everything: the scripts, the files, the standards and this site. Ideas, fixes and new parts are welcome as issues or pull requests; <code>make check</code> runs every build with its checks, and the site's test.</p>
+</article>

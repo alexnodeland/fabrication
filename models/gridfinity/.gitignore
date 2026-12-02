@@ -1,5 +1,6 @@
 __pycache__/
 .DS_Store
+_site/
 **/report.json
 x2d/render/render.log
 trays/render/render.log

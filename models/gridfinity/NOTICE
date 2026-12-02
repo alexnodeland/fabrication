@@ -27,3 +27,8 @@ and layouts; none of their geometry is used:
 
 bins/bambu_presets.py and bins/project_presets.py come from the fabrication plugin
 (https://github.com/alexnodeland/fabrication), MIT License, by the same author.
+
+The website (site/) serves a copy of three.js r170 (https://threejs.org), MIT License, Copyright 2010-2024 three.js
+authors, and of the Draco glTF decoder that comes with it (https://github.com/google/draco), Apache License 2.0, by
+Google: site/vendor/three-0.170.0/, unchanged. Its 3D view follows the stage of the xiangqi set's model studio
+(https://github.com/alexnodeland/xiangqi), MIT License, by the same author.
