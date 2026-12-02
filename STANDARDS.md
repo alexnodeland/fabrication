@@ -39,6 +39,7 @@ opening, so nothing overhangs. A 1U bin is too short for the whole step, so its 
 - **All the same way up.** Keep the magnets in one stack and always take the next from the same end, face up the
   same way: then every bin pulls the same way on a magnetic baseplate.
 - Too tight or too loose: change `RIB_IN_D` (5.9 now; 5.95 to 6.0 looser, 5.8 tighter) and say so here.
+- **The press fit is right** (2026-12-02): the first 3x1x3U pair's magnets pressed in and hold.
 
 ## Stacking
 
@@ -49,7 +50,7 @@ opening, so nothing overhangs. A 1U bin is too short for the whole step, so its 
 - **Stacked bins grip each other by friction** (2026-12-02), rather than magnets on top or a click bump. Only the lip's straight band moves in; the feet stay standard. The gap between a stacked bin's feet
   and the lip, each side, is `LIP_FIT`: the standard is 0.25, loose; **ours is 0.10**, chosen without a coupon
   because a bin that comes out loose still stacks: printing the bin wastes nothing.
-  **Provisional** until the first 3x1x3U pair is stacked: then write down how it felt and fix the number.
+  **Confirmed** (2026-12-02): the first 3x1x3U pair stacks snugly at 0.10.
 
 ## Printing
 
@@ -59,5 +60,4 @@ names, `COUNT` of each).
 
 ## Still to settle
 
-- The magnet press fit: no magnet has gone in yet.
-- The snug stacking fit (`LIP_FIT` 0.10): the 3x1x3U pair is its test.
+Nothing yet.
