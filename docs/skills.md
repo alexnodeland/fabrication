@@ -183,7 +183,7 @@ go, send, confirm it started.
 - **Produces** a started print, after a read-back of the whole job and the person's yes to this print and that the
   bed is clear. Then the printer's state, layer count and finish time.
 - **Uses** the `bambu-studio` server: `bambu_doctor`, `bambu_instances`, `bambu_open`, `bambu_status`, `bambu_slice`,
-  `bambu_preview`, `bambu_send` and `bambu_cancel`. [Printing safely](printing-safely.md) has the whole procedure.
+  `bambu_preview`, `bambu_send`, `bambu_cancel` and `bambu_close`. [Printing safely](printing-safely.md) has the whole procedure.
 
 ### `watch-a-print`
 
