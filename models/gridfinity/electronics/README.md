@@ -28,8 +28,11 @@ checks every part runs.
 
 ![The 4x2 and 3x2 resistor bins, a few resistors in the narrow slots](render/resistors.png)
 
-Narrow slots that hold a few resistors of one value each, with a flat shelf at the back for a label. A bin stacked on
-top closes every slot, so nothing falls out when the stack is carried or tipped.
+Narrow slots that hold a few resistors of one value each, with a flat shelf at the back for a label. A bin of the
+same size stacked on top closes every slot, so no resistor crosses to another slot when the stack is carried or
+tipped. A stacked bin's underside isn't flat: between its feet run channels along every grid line, 6.4 mm wide and
+4.75 deep, and on a bin two cells deep one crosses every divider. So where a channel crosses a divider or the
+shelf's front edge, a small key rises into it.
 
 | What | Value | Why |
 |------|-------|-----|
@@ -37,9 +40,11 @@ top closes every slot, so nothing falls out when the stack is carried or tipped.
 | 3x2x3U | 7 slots, 16.56 mm wide, 68.6 long | room for fingers |
 | Slot length | 68.6 mm | a 1/4 W resistor lying flat with straight leads, 62.5 mm (estimated from datasheets) |
 | Dividers | 1.2 mm, up to the rim (21.0) | a stacked bin's feet sit 0.15 over them |
+| Keys | the channels between a stacked bin's feet, less 0.3 a side, up to 4.1 over its bottom | close the channels; narrow going up at 45 degrees, so they print |
+| Stacked | no opening over a divider or the shelf's edge passes a 2 mm rod (a body is 2.5) | checked with a stacked bin; without keys a 2 mm rod passes over every divider |
 | Label shelf | 12.5 mm deep at the back, its top 1 mm under the rim, blank | for 12 mm label tape; the label stays under a stacked bin's feet |
 
-Printing (X2D, PLA, Textured PEI, CLI estimates): the 4x2 2h18, 89 g; the 3x2 1h37, 61 g.
+Printing (X2D, PLA, Textured PEI, CLI estimates): the 4x2 2h20, 90 g; the 3x2 1h38, 62 g.
 
 ## Breadboard holder
 
@@ -115,7 +120,7 @@ any baseplate. It has **no stacking lip**: its top is a pin field, and nothing s
 | IC channels | 7.62 mm between every pair of strips in line, the ribs between cells too | the 0.3 in DIP standard: a DIP-28 over each rib, a DIP-20 in each cell; 0.6 in DIPs fit |
 | `SLOT_W` | 0.55 mm, **provisional** | just under 1/4 W resistor leads (0.5-0.6 round), over DIP legs (0.46 x 0.25): estimated. LEDs about 0.5 square, headers 0.64 square |
 | Lead-in | 0.3 mm at 45 degrees round each mouth | the mouths are on the bed: it guides leads and counters elephant's foot |
-| Under the plate | hollow, open at the bottom, walls 1.2 (2.9 between cells) | long leads go out through the bottom, except beside the ribs, where they stop on a foot's inside 8.3 mm or more down |
+| Under the plate | hollow, open at the bottom, walls 1.2 (2.9 between cells) | room for leads 11.6 mm long below the plate; on a baseplate or a desk a lead stops there (about 14 mm from the top), so longer leads need trimming or bending |
 | Magnets | 4, at the outer corners, each in a solid column up to the plate | no slot within 0.5 of one |
 
 The coupon has the board's slots at 0.5, 0.6, 0.7 and 0.8 mm, marked by 1 to 4 notches in its front edge; each group
@@ -127,12 +132,19 @@ both DIP legs and header posts, the board may need two widths.
 Printing: **upside down, the plate on the bed**, as exported. The slots print as clean gaps from the first layer,
 the magnet holes open upward, and nothing overhangs past 45 degrees. The board 1h14, 31 g.
 
+## Coupons first
+
+Both grips are provisional until their coupons are tried. `out/gridfinity-electronics-coupons.3mf` (24 min, 7 g) has the pin
+board's and the wire holder's coupons on one plate.
+
 ## Checks
 
 Every script checks each part and exits non-zero if a check fails. An exception fails the build too. The checks:
 - one valid solid of the exact size;
 - our stacking lip, probed at four heights;
 - the contents' stand-ins (resistors, boards, wires and their housings) seated, touching nothing;
+- a resistor bin with a bin of its size stacked on it: no opening over a divider passes a 2 mm rod (`KEYS=0` builds
+  it without keys, and this check then fails);
 - the wire holders' gaps, fins and pinch, probed on the solid; no overhang over 45 degrees on the exported mesh;
 - the pin board's lattice, slot widths and IC channels probed; a lead through every slot touching nothing below the
   plate; DIP ICs seated on their shoulders; walls measured through the solid;
@@ -143,7 +155,8 @@ Every script checks each part and exits non-zero if a check fails. An exception 
 
 ## Where the ideas come from
 
-We built these from scratch after models we liked; none of their files or geometry is used. See [NOTICE](../NOTICE).
+We built these from scratch after models we liked, measured from their files for their ideas and layouts; none of
+their geometry is used. See [NOTICE](../NOTICE).
 - The resistor bins follow two MakerWorld models: GigaLatte's "Resistor Bin Gridfinity 4x2 3U" (narrow slots, a
   label shelf) and ondrejbek's "Gridfinity resistor bin" (seven wide slots).
 - The breadboard holder follows deloera1414's "Gridfinity 5x1 Breadboard Organizer".

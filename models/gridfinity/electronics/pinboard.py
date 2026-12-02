@@ -445,8 +445,9 @@ def board(rep):
     short = [Part.makeBox(LEAD_T, y1 - y0 + LEAD_T, LEAD_BELOW, V(x - LEAD_T / 2, y0 - LEAD_T / 2, plate_z0 - LEAD_BELOW))
              for x, y0, y1 in slots]
     gap_min = Part.makeCompound(short).distToShape(below)[0]
-    # And a real 0.6 lead pushed all the way: at most holes it leaves through the open bottom; beside the ribs it meets
-    # the foot's inside first. Count those holes and how deep they let a lead go.
+    # And a real 0.6 lead pushed all the way: at most holes it reaches the open bottom, where a baseplate or a desk
+    # stops it (plate_z0 under the plate); beside the ribs it meets the foot's inside first. Count those holes and how
+    # deep they let a lead go.
     holes = [(x, y0 + k * P) for x, y0, _ in slots for k in range(STRIP)]
     full = Part.makeCompound([Part.makeCylinder(GRIP_D / 2, plate_z0 + 1, V(x, y, -1)) for x, y in holes]).common(below)
     stop = {}  # hole: where its lead first meets the solid (centre of mass and a tight box: a trimmed B-spline
@@ -459,8 +460,9 @@ def board(rep):
     shallow = plate_z0 - max(inside) if inside else plate_z0
     rep.check(f"{BOARD}: every slot opens into the hollow: a lead {LEAD_T} thick anywhere along it goes {LEAD_BELOW:.0f} "
               "under the plate touching nothing", hit < 1e-6 and gap_min > 0,
-              f"overlap {hit:.4f} mm3; closest wall {gap_min:.3f} mm. A {GRIP_D} lead pushed right in leaves through "
-              f"the bottom at {len(holes) - len(stop)} of {len(holes)} holes, grazes the foot's bottom edge at "
+              f"overlap {hit:.4f} mm3; closest wall {gap_min:.3f} mm. A {GRIP_D} lead pushed right in reaches the "
+              f"bottom (a baseplate under it stops it there, {plate_z0:.1f} under the plate) at "
+              f"{len(holes) - len(stop)} of {len(holes)} holes, grazes the foot's bottom edge at "
               f"{len(stop) - len(inside)}, and at the {len(inside)} beside the ribs stops on the foot's inside, "
               f"{shallow:.1f} or more under the plate")
 

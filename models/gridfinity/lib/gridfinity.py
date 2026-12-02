@@ -173,6 +173,10 @@ class Report:
         self.out, self.name = out, name
         os.makedirs(out, exist_ok=True)
         self.data = {"build": name, "checks": [], "parts": {}}
+        # A build that dies before finish() must not leave the last run's report to be read as this one's.
+        stale = os.path.join(out, name + ".json")
+        if os.path.exists(stale):
+            os.remove(stale)
 
     def check(self, name, ok, detail=""):
         self.data["checks"].append({"check": name, "ok": bool(ok), "detail": detail})
@@ -220,7 +224,7 @@ def check_lip(rep, label, b, gbin, y=None):
     dzs = (0.35, 1.5, LIP_H - gbin.lip_v - 0.1, 3.5)
     errs = []
     for dz in dzs:
-        line = Part.makeLine(V(-1, y, gbin.rim + dz), V(gbin.x / 2, y, gbin.rim + dz))
+        line = Part.makeLine(V(-1, y, gbin.rim + dz), V(LIP_IN + 1.0, y, gbin.rim + dz))  # the lip zone only
         hits = sorted(p.X for p in (line.common(b).Vertexes or []))
         inner = max(hits) if hits else 0.0
         errs.append(abs(inner - gbin.lip_inset(dz)))

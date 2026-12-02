@@ -28,6 +28,20 @@ the general know-how; this is what this repository adds.
    interference, a watertight STL. The build exits non-zero if any fails.
 4. A section in `x2d/README.md`, and a line in the repository README's table if it changes what `x2d/` holds.
 
+## An electronics part (or any new family)
+
+1. One script per family in `electronics/` (`resistors.py`, `wires.py`, ...), importing
+   [`lib/gridfinity.py`](../../../lib/gridfinity.py) for the envelope, our lip, the pocket, the corner magnets and
+   the shared checks. End the script with `gf.run(main)`: freecadcmd exits 0 on an exception, and that guard makes
+   it fail the build.
+2. Checks go in a `gf.Report`; it writes `out/<script>.json`. Size the part from its contents, with stand-ins seated
+   by boolean overlap, and mark each content dimension measured or estimated.
+3. A part that grips something (a slot width, a pinch) gets a coupon first, built by the same code.
+4. Add the script to the Makefile's `electronics` target; `scripts/pin_step.py` keeps STEP files byte-stable.
+5. A section in `electronics/README.md` and credits in `NOTICE` for any model it follows. A model whose licence
+   forbids remixes gives us its idea only: none of its geometry or its distinctive shapes.
+6. `render/render.py` loads every part it finds; add the new one with stand-ins of what it holds.
+
 ## A tray
 
 `trays/build.py` is the model: a big Gridfinity bin (feet, lip) with an organiser inside. Anything in it that
