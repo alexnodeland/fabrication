@@ -110,12 +110,14 @@ clasps or magnets, sized from the real contents.
 ### `gridfinity`
 
 Gridfinity bins and baseplates to the standard: the 42 mm pitch, the 7 mm height unit, and the foot and stacking-lip
-profiles, with pockets shaped to the contents and optional magnet and screw holes.
+profiles, with pockets shaped to the contents, optional magnet and screw holes, a snug stacking fit, and keys that
+close compartments under a stacked bin.
 
 - **Starts when** someone mentions Gridfinity, a bin, a baseplate or a "2x1" or "3U" holder, or wants a holder for a
   drawer.
-- **Produces** a bin envelope checked against the standard's profile, pockets cut to the contents, and a coupon of
-  each pocket.
+- **Produces** a bin envelope checked against the standard's profile, pockets cut to the contents, stack heights
+  from the lip's land, a stacking check that rod-tests the openings over every divider, and a coupon of whatever
+  grips.
 - **Uses** `references/profiles.md` and `references/bin-envelope.md`.
 
 ### `render-and-review`

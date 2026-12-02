@@ -142,7 +142,7 @@ The preview refuses with `PRINTER_BUSY` while a print is printing, preparing or 
 | | `fits-and-tolerances` | Clearances that print, and coupons with the same settings before the big print |
 | | `mechanisms` | Clasps, snap fits, hinges, detents and magnet catches, with motion checks and strain estimates |
 | | `boxes-and-enclosures` | Lids on a step, friction fits, clasps or magnets, sized from the real contents |
-| | `gridfinity` | Gridfinity bins and baseplates to the standard, with pockets shaped to the contents |
+| | `gridfinity` | Gridfinity bins and baseplates to the standard, with pockets shaped to the contents, a snug stacking fit, magnets and keys that close compartments under a stacked bin |
 | | `render-and-review` | Headless Blender renders and section views, colours safe for red-green colour blindness, each one looked at first |
 | Slice | `bambu-cli-slicing` | Time and grams from Bambu Studio's command-line slicer, and one-plate projects to print |
 | | `keep-project-settings` | A sliced project that keeps its tuned settings when Bambu Studio opens it |

@@ -37,20 +37,39 @@ So the foot's bottom outline is 35.6 square, corner radius 0.8 (`3.75 - 2.95`).
 | 4.4 | 0.5 | the land, up to the top |
 
 The spec's lip ends in a knife edge at inset 0, which doesn't print. gridfinity-x2d stops the last chamfer at a
-0.5 mm land (`LIP_LAND`); kennetek fillets the tip with r 0.6 instead (`STACKING_LIP_FILLET_RADIUS`). Either way the
-bin above seats on the same 45° faces.
+0.5 mm land (`LIP_LAND`); kennetek fillets the tip with r 0.6 instead (`STACKING_LIP_FILLET_RADIUS`). **The land
+raises the bin above:** its foot's upper 45° face meets the land's inner top edge before the lower faces touch, so
+its feet sit at rim + 0.15 instead of the knife edge's rim − 0.35 (`STACK_Z = RIM_Z + 4.4 − 4.75 + LIP_LAND`).
 
-**The probe the build runs** (inset of the inner outline at four heights, tolerance 0.02 mm):
+**The stacking fit** is the gap each side between a stacked foot's straight band (inset 2.15) and the lip's (1.9 in
+the table): 0.25 in the standard, loose. A snug fit moves only the lip's band in, to `2.15 − LIP_FIT`. Printed: 0.10
+stacked snugly (2026-12-02); 0.05 was chosen next for a snugger feel, provisional until a pair is stacked. At 0 the
+printed feet would bind.
+
+**The probe the build runs** (inset of the inner outline at four heights, tolerance 0.02 mm). On the bare envelope a
+slice works:
 
 ```python
-probes = {RIM_Z + 0.35: 2.25, RIM_Z + 1.5: 1.9, RIM_Z + 2.4: 1.9, RIM_Z + 3.5: 0.9}
+probes = {RIM_Z + 0.35: 2.25, RIM_Z + 1.5: LIP_V, LIP_TOP - LIP_V - 0.1: LIP_V, RIM_Z + 3.5: 0.9}   # LIP_V = 2.15 - LIP_FIT
 for z, want in probes.items():
     inner = min(env.slice(V(0, 0, 1), z), key=lambda w: w.BoundBox.XLength)
     errs.append(abs(inner.BoundBox.XMin - want))
 check("stacking lip profile 0.7/1.8/1.9 (insets at 4 heights)", max(errs) < 0.02)
 ```
 
-## From kennetek/gridfinity-rebuilt-openscad only (fetched 2026-12-01, not built here)
+The third probe sits just under the top of the straight band, which ends at `LIP_TOP − LIP_V`: at the standard fit
+that is rim + 2.4, at `LIP_FIT` 0.05 rim + 2.2, where a fixed rim + 2.4 would read the chamfer above (0.1 off, found by
+running it).
+
+On a finished part, probe the lip zone only: a slice across the whole part also cuts dividers, keys and pockets, and
+the smallest outline may be one of those. The gridfinity repository's `lib/` uses a short line instead:
+
+```python
+line = Part.makeLine(V(-1, y_mid, RIM_Z + dz), V(LIP_IN + 1.0, y_mid, RIM_Z + dz))   # across the lip, nothing more
+inner = max(p.X for p in line.common(part).Vertexes)                                  # the lip's inner face
+```
+
+## From kennetek/gridfinity-rebuilt-openscad (fetched 2026-12-01; only the magnet hole has been printed since)
 
 `src/core/standard.scad`, `src/core/gridfinity-baseplate.scad`, `src/core/base.scad`:
 
@@ -66,7 +85,7 @@ check("stacking lip profile 0.7/1.8/1.9 (insets at 4 heights)", max(errs) < 0.02
 | `MAGNET_HOLE_DEPTH` | 2.4 | the magnet's 2 mm plus two 0.2 mm layers |
 | `SCREW_HOLE_RADIUS` | 3 / 2 | M3 |
 | `HOLE_DISTANCE_FROM_BOTTOM_EDGE` | 4.8 | from the foot's 35.6 mm bottom outline: holes 13 mm from the cell's centre, 26 mm apart |
-| `MAGNET_HOLE_CRUSH_RIB_INNER_RADIUS` | 5.9 / 2, 8 ribs | press fit; 30 ribs don't print at 0.4, 5 or fewer aren't round |
+| `MAGNET_HOLE_CRUSH_RIB_INNER_RADIUS` | 5.9 / 2, 8 ribs | press fit; 30 ribs don't print at 0.4, 5 or fewer aren't round. Printed and confirmed (2026-12-02): 6 × 2 magnets press in and hold |
 | `REFINED_HOLE_RADIUS` | 5.86 / 2, 1.9 deep | Gridfinity Refined's press hole |
 | `CHAMFER_ADDITIONAL_RADIUS` | 0.8 at 45° | chamfered hole mouths |
 | `_BASEPLATE_PROFILE` | 0.7 / 1.8 / 2.15 | the baseplate's socket: 4.65 tall, 2.85 deep |
