@@ -1,0 +1,28 @@
+# Gridfinity: build the models with FreeCAD and check them.
+FREECADCMD ?= /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd
+
+.PHONY: help
+help: ## List the targets
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-8s %s\n", $$1, $$2}'
+
+.PHONY: bins
+bins: ## A bin (NX, NY, NU, MAGNETS, LIP_FIT in the environment) and its checks
+	cd bins && "$(FREECADCMD)" build.py
+
+.PHONY: x2d
+x2d: ## The X2D hotend and sock holders and their checks
+	cd x2d-holders && "$(FREECADCMD)" build.py
+
+.PHONY: lint
+lint: ## ruff on the Python, shellcheck on the shell
+	ruff check .
+	shellcheck bins/slice.sh
+
+.PHONY: check
+check: lint ## Lint, then every bin we use and the X2D holders, each with its checks
+	NU=1 $(MAKE) --no-print-directory bins
+	NU=2 $(MAKE) --no-print-directory bins
+	NU=3 $(MAKE) --no-print-directory bins
+	NX=3 NY=1 NU=3 LIP_FIT=0.10 $(MAKE) --no-print-directory bins
+	$(MAKE) --no-print-directory x2d
+	@echo "check: all green"
