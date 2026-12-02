@@ -213,9 +213,10 @@ def check_combs(rep, label, b, combs_x, seat, starts, y0, pinched):
         crest = intervals(b, V(xc, y0 - 1, seat + CREST_Z + CREST_H / 2), V(xc, y0 + ylen + 1, seat + CREST_Z + CREST_H / 2))
         (pinch_w if has_pinch else plain_w).extend(t - s for s, t in gaps_of(crest))
     ok = all(c == n for c in counts) and max(abs(w - GAP) for w in widths) < 0.01 and \
-        max(abs(p - PITCH) for p in pitches) < 0.01
-    rep.check(f"{label}: {n} gaps in each of {len(combs_x)} combs, {GAP} wide at a {PITCH:.1f} pitch",
-              ok, f"counts {counts}, widths {min(widths):.3f}-{max(widths):.3f}, pitch {min(pitches):.3f}-{max(pitches):.3f}")
+        max(abs(p - PITCH) for p in pitches) < 0.01 and min(pitches) >= HOUSING_W
+    rep.check(f"{label}: {n} gaps in each of {len(combs_x)} combs, {GAP} wide at a {PITCH:.1f} pitch (>= a housing, "
+              f"{HOUSING_W})", ok, f"counts {counts}, widths {min(widths):.3f}-{max(widths):.3f}, "
+              f"pitch {min(pitches):.3f}-{max(pitches):.3f}")
     rep.check(f"{label}: fins at least {FIN_MIN} thick where they meet the gaps' bottom",
               min(roots) >= FIN_MIN - 1e-3, f"{min(roots):.3f}-{max(roots):.3f} at the root, {TIP_T} at the top")
     return pinch_w, plain_w
