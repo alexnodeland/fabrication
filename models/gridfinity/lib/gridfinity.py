@@ -192,6 +192,7 @@ class Report:
         failed = [c["check"] for c in self.data["checks"] if not c["ok"]]
         if failed:
             print(f"{self.name}: {len(failed)} check(s) failed")
+            sys.stdout.flush()  # under freecadcmd, sys.exit drops what stdout still buffers
             sys.exit(1)
         print(f"{self.name}: all checks pass")
 
@@ -206,6 +207,7 @@ def run(main):
     except Exception:
         traceback.print_exc()
         print("build failed with an exception")
+        sys.stdout.flush()  # under freecadcmd, sys.exit drops what stdout still buffers
         sys.exit(1)
 
 
