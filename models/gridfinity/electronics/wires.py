@@ -3,7 +3,7 @@ straight and sorted by colour, one colour to a gap, and a coupon to settle the g
 
     cd electronics && /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd wires.py
 
-Writes out/gridfinity-wires-10cm-2x2, -15cm-3x2, -20cm-4x2 and gridfinity-wires-coupon (.stl, .step), and
+Writes out/gridfinity-wires-10cm-3x2, -15cm-4x2, -20cm-5x2 and gridfinity-wires-coupon (.stl, .step), and
 out/wires.json with every check; exits 1 if any fails.
 
 A wire lies across the holder (along x), held near both ends in the gaps of two combs of straight upright fins, its
@@ -34,12 +34,12 @@ WIRE_D = 1.2  # insulation across, nominal
 WIRE_D_MIN, WIRE_D_MAX = 1.0, 1.4  # the range we design for
 HOUSING_W, HOUSING_L = 2.6, 14.0  # a housing's square section and length (male pins add about 6 more)
 # A length is measured housing tip to housing tip (our assumption): the bare wire is 28 mm shorter. If a seller means
-# the wire alone, the bare wire is 28 mm longer: the combs still sit inside it, and the housings overhang further.
+# the wire alone, the bare wire is 28 mm longer: the combs still sit inside it, and the housings come nearer the ends.
 
-# The holders: (nominal length, cells across). Two cells deep: the combs run along the depth. The cells across are
-# the fewest that hold the combs (the check proves it); the housings then hang past the bin's two ends. Cells that
-# hold the whole wire, housings included, are 3, 4 and 5: change them here.
-HOLDERS = [(100.0, 2), (150.0, 3), (200.0, 4)]
+# The holders: (nominal length, cells across). Two cells deep: the combs run along the depth. The cells across hold
+# the whole wire, housings included (2026-12-02): nothing hangs past the ends, so any bin can stand beside one.
+HOLDERS = [(100.0, 3), (150.0, 4), (200.0, 5)]
+END_CLEAR = 1.0  # at least this between a housing's tip and the bin's end
 NY = 2
 
 # The comb. Fins are straight and upright, thin across the comb (y), COMB_T long along the wire (x).
@@ -252,11 +252,11 @@ def holder(rep, length, nx):
 
     gf.check_solid(rep, name, b, gbin.x, gbin.y, top)
     check_feet(rep, name, b, gbin)
-    # The cells hold the combs, which run the depth: their outsides at least the corner radius in from the ends.
-    rep.check(f"{name}: {nx} cells across hold the combs ({span:.1f} outside to outside), clear of the corner radius",
-              outer[0] >= gf.R_OUT - 1e-9 and gbin.x - (outer[1] + COMB_T) >= gf.R_OUT - 1e-9,
-              f"combs {outer[0]:.2f} in from each end; the housings hang {(length - gbin.x) / 2:.2f} past each end; "
-              f"{math.ceil((length + gf.PITCH - gf.CELL) / gf.PITCH)} cells would hold the whole wire")
+    # The cells hold the whole wire, housings included, and the combs clear the corner radius.
+    inside = (gbin.x - length) / 2
+    rep.check(f"{name}: {nx} cells across hold the whole {length:.0f} mm wire, housings >= {END_CLEAR} inside the ends",
+              inside >= END_CLEAR and outer[0] >= gf.R_OUT - 1e-9 and gbin.x - (outer[1] + COMB_T) >= gf.R_OUT - 1e-9,
+              f"housing tips {inside:.2f} inside each end; combs {outer[0]:.2f} in ({span:.1f} outside to outside)")
     pinch_w, plain_w = check_combs(rep, name, b, combs_x, seat, starts, 0.0, pinched)
     rep.check(f"{name}: the outer combs' pinch, {PINCH} on the solid, holds the thinnest wire ({WIRE_D_MIN}) and lets "
               f"the thickest ({WIRE_D_MAX}) past (>= {PINCH_FRAC:.0%} of it); middle combs plain",
@@ -316,7 +316,7 @@ def holder(rep, length, nx):
     rep.part(name, outside_mm=[round(gbin.x, 2), round(gbin.y, 2), round(top, 2)], length_mm=length,
              bare_wire_mm=bare, combs_x_mm=[round(x, 2) for x in combs_x], middle_combs=n_mid, gaps=len(starts),
              gap_mm=GAP, pitch_mm=PITCH, pinch_mm=PINCH, seat_z_mm=round(seat, 2), wires_per_gap=N_HOLD,
-             housing_overhang_mm=round((length - gbin.x) / 2, 2), solid_cm3=round(b.Volume / 1000, 2))
+             housing_inside_mm=round((gbin.x - length) / 2, 2), solid_cm3=round(b.Volume / 1000, 2))
 
 
 def coupon(rep):
