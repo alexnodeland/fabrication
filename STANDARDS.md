@@ -24,6 +24,7 @@ everything below, and new X2D parts should too.
 | 4x2x3U | 25.4 mm | 15 resistor slots | electronics/: resistors, a blank label shelf |
 | 3x2x3U | 25.4 mm | 7 resistor slots | electronics/ |
 | 1x5x3U | 25.4 mm | 6 breadboards on edge | electronics/ |
+| 3x2, 4x2, 5x2 | 19.7 mm | jumper wires, 10 / 15 / 20 cm | electronics/: combs on a plate, no lip |
 | 6x5 tray | 36.9 mm | an organiser | trays/: feet under every cell; three sockets that take 3U bins and still stack |
 
 Every size can be built (`NX`, `NY`, `NU`); add a row when we start using one.

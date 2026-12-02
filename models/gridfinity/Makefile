@@ -21,9 +21,10 @@ trays: ## The trays and their checks
 	python3 scripts/pin_step.py trays/out
 
 .PHONY: electronics
-electronics: ## The electronics parts (resistor bins, the breadboard holder) and their checks
+electronics: ## The electronics parts (resistor bins, the breadboard holder, the jumper wire holders) and their checks
 	cd electronics && "$(FREECADCMD)" resistors.py
 	cd electronics && "$(FREECADCMD)" breadboards.py
+	cd electronics && "$(FREECADCMD)" wires.py
 	python3 scripts/pin_step.py electronics/out
 
 .PHONY: lint
