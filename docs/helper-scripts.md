@@ -2,8 +2,8 @@
 
 The plugin carries three Python scripts the skills run, in
 [`plugins/fabrication/scripts/`](../plugins/fabrication/scripts/). Each uses the standard library only, and runs with
-`python3 -I`, so nothing from the working directory or your environment's packages leaks in. Inside Claude Code the
-skills call them as `"${CLAUDE_PLUGIN_ROOT}/scripts/<name>.py"`. The `maker-project` skill copies the two preset scripts
+`python3 -I`, which keeps out the working directory, `PYTHON*` environment variables and your user site-packages.
+Inside Claude Code the skills call them as `"${CLAUDE_PLUGIN_ROOT}/scripts/<name>.py"`. The `maker-project` skill copies the two preset scripts
 into each project, so its `slice.sh` runs without the plugin.
 
 | Script | What it does | Used by |

@@ -105,8 +105,8 @@ plugin's off in `/mcp`.
 ## A server is behind after an update
 
 `/reload-plugins` loads a new plugin version, but keeps the live connection of a server whose configuration didn't
-change, and a running server keeps the version it started with. The `bambu-studio` server's configuration never
-changes between its releases (it's always the newest 0.x), so a new release needs a reconnect:
+change, and a running server keeps the version it started with. The `bambu-studio` server's configuration doesn't
+change between its releases (it asks npx for any 0.x), so a new release needs a reconnect:
 
 ```sh
 python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare

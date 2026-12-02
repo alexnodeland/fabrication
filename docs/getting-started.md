@@ -123,7 +123,7 @@ install.
 
 | Option | What it is | Blank means |
 |---|---|---|
-| `bambu_studio_mcp_dir` | A local, built checkout of bambu-studio-mcp; its `dist/bin.js` runs | The newest 0.x from npm, through `npx` |
+| `bambu_studio_mcp_dir` | A local, built checkout of bambu-studio-mcp; its `dist/bin.js` runs | A 0.x release from npm, normally the newest, through `npx` |
 | `cadcraft_cli` | The `cadcraft-cli` binary | `cadcraft-cli` on PATH, then `~/.local/bin` |
 | `blender_path` | The Blender the `blender` server runs in the background | `blender` on PATH, then `/opt/homebrew/bin/blender`, then `/Applications/Blender.app` |
 

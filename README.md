@@ -124,7 +124,7 @@ The preview refuses with `PRINTER_BUSY` while a print is printing, preparing or 
 
 | Server | What it does | Needs | Comes from |
 |---|---|---|---|
-| `bambu-studio` | Drives Bambu Studio's window: opens, slices, previews and sends a plate; reads the printer's status and camera | macOS; Bambu Studio in English, logged in; Accessibility and Screen Recording for the app running Claude Code; Node.js 20 or later | [bambu-studio-mcp](https://github.com/alexnodeland/bambu-studio-mcp), the newest 0.x from npm, or a local build |
+| `bambu-studio` | Drives Bambu Studio's window: opens, slices, previews and sends a plate; reads the printer's status and camera | macOS; Bambu Studio in English, logged in; Accessibility and Screen Recording for the app running Claude Code; Node.js 20 or later | [bambu-studio-mcp](https://github.com/alexnodeland/bambu-studio-mcp), a 0.x release from npm, or a local build |
 | `freecad` | Drives a running FreeCAD: creates, edits and inspects objects, runs Python, takes a view | FreeCAD open, with the FreeCADMCP add-on's RPC server started; uv | [freecad-mcp](https://github.com/neka-nat/freecad-mcp) 0.1.27, through `uv tool run` |
 | `blender` | Searches Blender's Python API and manual; runs code on a `.blend` file in a background Blender; with Blender open, its scene, screenshots and renders | Blender 5.1 or later; uv; for the live tools, Blender's MCP add-on | Blender Lab's [MCP server](https://projects.blender.org/lab/blender_mcp) v1.0.3, pinned to its commit, run from source |
 | `cadcraft` | 2D and 3D drafting with AutoCAD-style commands, in a headless CADCraft session | `cadcraft-cli`, installed separately | [CADCraft](https://github.com/storytold/cadcraft)'s command-line program |
@@ -171,7 +171,7 @@ All three can stay blank.
 
 | Option | What it is | Blank means |
 |---|---|---|
-| `bambu_studio_mcp_dir` | A local, built checkout of bambu-studio-mcp; its `dist/bin.js` runs | The newest 0.x from npm, through npx |
+| `bambu_studio_mcp_dir` | A local, built checkout of bambu-studio-mcp; its `dist/bin.js` runs | A 0.x release from npm, through npx |
 | `cadcraft_cli` | The `cadcraft-cli` binary | `cadcraft-cli` on PATH, then `~/.local/bin`; without one, the server doesn't start |
 | `blender_path` | The Blender the `blender` server runs in the background | `blender` on PATH, then Homebrew's, then `/Applications/Blender.app` |
 
@@ -190,7 +190,7 @@ claude plugin marketplace update fabrication
 claude plugin update fabrication@fabrication
 ```
 
-The new version loads in your next session, or after `/reload-plugins` in a running one. A server that is already running keeps the version it started with: to restart it, run `/mcp`, pick it (`plugin:fabrication:bambu-studio`, say), and choose Reconnect. The bambu-studio server is the newest 0.x on npm when it starts, so its releases reach you without a plugin update. `fabrication-doctor` runs `bambu_studio_mcp_update.py` to tell you when it's behind.
+The new version loads in your next session, or after `/reload-plugins` in a running one. A server that is already running keeps the version it started with: to restart it, run `/mcp`, pick it (`plugin:fabrication:bambu-studio`, say), and choose Reconnect. The bambu-studio server runs a 0.x release from npm, normally the newest, so its releases reach you without a plugin update. `fabrication-doctor` runs `bambu_studio_mcp_update.py` to tell you when it's behind.
 
 ## 🧪 How it's built
 
@@ -200,7 +200,7 @@ The new version loads in your next session, or after `/reload-plugins` in a runn
 | 📏 | **A skills check**: frontmatter, the name matching the folder, the description's length, at most 200 lines a skill, every file and sibling skill it names existing, and the plugin's version matching the marketplace's |
 | 🧪 | **Unit tests** for the print guard, the four launchers, the manifests, the preset scripts and the update check |
 | 🐚 | **ShellCheck and shfmt** on every shell script, **ruff** on every Python file, **actionlint** on the workflow, **markdownlint** on every Markdown file |
-| 📌 | **Pinned servers**: freecad-mcp at 0.1.27, and Blender's MCP server at the commit of its v1.0.3 release, never the unrelated `blender-mcp` on PyPI. bambu-studio-mcp follows its newest 0.x |
+| 📌 | **Pinned servers**: freecad-mcp at 0.1.27, and Blender's MCP server at the commit of its v1.0.3 release, never the unrelated `blender-mcp` on PyPI. bambu-studio-mcp follows its 0.x releases |
 | 🚫 | **No `uvx`**: the servers run through `uv tool run`, because a version manager's `uvx` shim can run plain uv. A test fails on any server started through `uvx` |
 | 🔐 | **A locked-down CI**: no default permissions, read-only contents, actions pinned to commit SHAs, no persisted credentials |
 | 🪝 | **Git hooks**: whitespace and JSON/YAML checks, private keys and gitleaks, Conventional Commit messages, the skills check, ShellCheck |

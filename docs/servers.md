@@ -7,7 +7,7 @@ Claude Code's `/mcp` lists them as `plugin:fabrication:<server>`.
 
 | Server | Launcher | Comes from | Version | License |
 |---|---|---|---|---|
-| [`bambu-studio`](#bambu-studio) | `run-bambu-studio-mcp.sh` | npm, or a local build | the newest 0.x | MIT |
+| [`bambu-studio`](#bambu-studio) | `run-bambu-studio-mcp.sh` | npm, or a local build | a 0.x release, normally the newest | MIT |
 | [`freecad`](#freecad) | `run-freecad-mcp.sh` | PyPI, through `uv tool run` | 0.1.27 | MIT |
 | [`blender`](#blender) | `run-blender-mcp.sh` | Blender Lab's source, through `uv tool run` | v1.0.3, pinned to its commit | GPL-3.0-or-later |
 | [`cadcraft`](#cadcraft) | `run-cadcraft-mcp.sh` | the `cadcraft-cli` you install | whatever you install | MIT OR Apache-2.0 |
@@ -38,7 +38,8 @@ There is no pause, stop, home or move. [Printing safely](printing-safely.md) exp
 - **Needs:** macOS; Bambu Studio in `/Applications`, in English, logged in and showing your printer; Node.js 20 or
   later; Accessibility and Screen & System Audio Recording for the app that runs Claude Code.
 - **Comes from:** [bambu-studio-mcp](https://github.com/alexnodeland/bambu-studio-mcp), by this plugin's author. The
-  launcher runs `npx -y bambu-studio-mcp@0 serve`, the newest 0.x release on npm. With the `bambu_studio_mcp_dir`
+  launcher runs `npx -y bambu-studio-mcp@0 serve`: a 0.x release from npm, normally the newest, though npx can hold on
+  to an older one; the update check says when it has. With the `bambu_studio_mcp_dir`
   option set, it runs that checkout's `dist/bin.js` instead, and refuses to start if the checkout isn't built.
 - **Configured:** `BAMBU_STUDIO_MCP_CONFIRM=client`. The server then relies on Claude Code's approval prompt, which
   comes before every `bambu_send`, instead of also asking in a macOS dialog.
