@@ -23,7 +23,8 @@ For a security problem, read [SECURITY.md](SECURITY.md) instead of opening an is
 
 You need:
 
-- **Python 3**, for the skills check, the helper scripts and the tests (standard library only);
+- **Python 3**, for the skills check, the helper scripts and the tests (standard library only; `measure_model.py`'s
+  plots and contact sheet need matplotlib and Pillow, and their tests skip without them);
 - **[uv](https://docs.astral.sh/uv/)**, which runs the pinned ruff (without uv, `make` uses the `ruff` on your PATH);
 - **ShellCheck** and **shfmt**, for the shell scripts;
 - **actionlint**, for the GitHub workflow;
@@ -86,7 +87,9 @@ And these, which no script can check:
 
 - **Real numbers from real prints**, with where each came from. An estimate says it's an estimate.
 - **Name sibling skills in backticks**, where the work moves on to them.
-- **Run the plugin's scripts as `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/<name>.py"`.**
+- **Run the plugin's scripts as `python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/<name>.py"`.** One that needs a package
+  runs as `uv run --no-project --with <package>==<version> python -I ...`, never through `uvx`; one that runs inside
+  Blender, as `blender -b --python-exit-code 1 -P ...`.
 - **Printing needs a person.** No skill, script or hook sends a print without the person's go for that print and
   their word that the bed is clear.
 - **Nothing private.** Captures of a real machine stay in `local/`, which is gitignored.

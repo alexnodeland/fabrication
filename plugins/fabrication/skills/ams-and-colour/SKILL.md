@@ -11,19 +11,25 @@ When it opens the Send print job dialog, Bambu Studio maps each filament in the 
 type and colour: the slot of the same type whose colour is nearest the project's. It does not know what you
 meant. The project's colour is all it has.
 
-Real case, 2026-12-01: a CLI-sliced project carried Bambu green, `#00AE42`, and the app mapped it to the
-marble PLA in A3. With the project colour set to white, `#FFFFFF`, it picked the white PLA in A2.
+Real cases:
+
+- 2026-12-01: a CLI-sliced project carried Bambu green, `#00AE42`, and the app mapped it to the marble PLA in A3.
+  With the project colour set to white, `#FFFFFF`, it picked the white PLA in A2.
+- 2026-12-02: `#000000` mapped to the black PLA. For the marble PLA rather than the white beside it, a warm light
+  grey, `#E8E0D8`, mapped to the marble.
 
 ## Steps
 
 1. **Find out what is loaded.** Call `bambu_status` and look at its screenshot: the Device tab's AMS panel
    shows each slot's material and colour swatch. The parsed status has no AMS fields, so read the picture,
    and ask the person when a swatch is ambiguous (white and natural, two greys). Never rely on a remembered
-   layout: spools move.
+   layout: spools move. Until the tools read slot colours (coming to bambu-studio-mcp), the screenshot is the
+   only source.
 2. **Decide the slot for each filament,** and say it: "white PLA from A2".
 3. **Set the project's colour to the loaded colour.** Use the same hex for the same colour every time:
    `#FFFFFF` for white, `#000000` for black. When two loaded colours are close, pick a hex clearly nearer the
-   one you want, and check the result in step 6.
+   one you want, and check the result in step 6: a marble or other blend next to white takes a warm light grey
+   such as `#E8E0D8`, not white.
    - CLI projects: `--set filament.filament_colour=#FFFFFF` when flattening (`bambu-cli-slicing`), or
      `filament2.filament_colour=...` for one filament of several. `filament_colour` is a list.
    - Projects opened in the app: the person clicks the filament's colour swatch in Prepare.
@@ -35,7 +41,8 @@ marble PLA in A3. With the project colour set to white, `#FFFFFF`, it picked the
    one per filament: `{nozzle: "main" | "auxiliary", material: "PLA", slot: "A2"}`. Read it back to the
    person in words: "PLA from A2 on the main nozzle".
 7. **Lock it in.** Pass what you expect to `bambu_send`: `expect: {slots: ["A2"], materials: ["PLA"]}`.
-   Send refuses when the dialog shows anything else (`print-a-plate`).
+   Send refuses when the dialog shows anything else (`print-a-plate`). If it refuses because the slot can't be
+   read at all, what to do is the person's call: `print-a-plate`, step 8.
 
 ## When the mapping is wrong
 

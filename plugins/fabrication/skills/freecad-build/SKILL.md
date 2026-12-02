@@ -18,9 +18,11 @@ replace the example.
 PYTHONUNBUFFERED=1 /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd build.py; echo "exit $?"
 ```
 
-- Exit 0: every check passed. 1: a check failed (see the FAIL lines). 2: an exception (the traceback is above).
+- Exit 0: every check passed. 1: a check failed. 2: an exception (the traceback is on stderr).
+- **Read `out/report.json` for the result**, not the log: freecadcmd's stdout doesn't reliably reach a file or a pipe.
+  The build deletes the report when it starts, so a run that dies early leaves no old report to be read as its own.
 - `PYTHONUNBUFFERED=1` keeps the PASS/FAIL lines in order with the STEP writer's noise, and gets output out before a
-  segfault.
+  segfault. It doesn't save lines from a `sys.exit`: flush stdout first.
 - Pass options as environment variables (`ONLY=coupons freecadcmd build.py`), not arguments.
 - The run writes `__pycache__/` beside the script (freecadcmd imports it) and `out/`. Gitignore both.
 
@@ -35,8 +37,8 @@ PYTHONUNBUFFERED=1 /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd b
    solids in the same frame, for the checks and the renders.
 5. Coupons: small cuts of the real parts (`part.common(box(...))`) or rebuilt slices with the same parameters.
 6. `check(name, ok, detail)`: appends to `REPORT` and prints PASS or FAIL.
-7. `main()`: build, check, pose for printing, export, write `out/report.json` (checks, dims, every UPPERCASE
-   number), return 1 on any failure.
+7. `main()`: delete the last `out/report.json`, build, check, pose for printing, export, write the report (checks,
+   dims, every UPPERCASE number), return 1 on any failure.
 8. The ending: `try: rc = main()` / `except: traceback.print_exc(); rc = 2`, flush both streams, `os._exit(rc)`.
 
 ## Modeling
@@ -70,9 +72,31 @@ Each is a few lines; `references/checks.md` has the code.
 
 When you fix a bug, add the check that would have caught it.
 
+**Prove a check can fail.** A check that has never failed may test nothing. Put the feature behind an environment
+flag, build without it, and watch the check fail: the gridfinity resistor bins' `KEYS=0` builds them without the keys
+that close a stacked bin's foot channels, and their stacking check then fails. Say so in the check's name.
+
+## Shared code for a family of parts
+
+Parts built from one envelope (a family of bins) share a module, `lib/<name>.py`: the envelope, the numbers every part
+follows, the checks they all run, a report and the crash guard. `lib/` sits beside the project folders, not in them,
+so each build puts it on `sys.path` from `HERE` (which falls back to the working directory when freecadcmd runs code
+without a `__file__`):
+
+```python
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
+sys.path.insert(0, os.path.join(HERE, "..", "lib"))
+import gridfinity as gf
+```
+
+The module's report deletes its stale JSON when it's made, and its `run(main)` turns an exception into exit 1
+(`references/traps.md`).
+
 ## Export
 
-- **STEP:** `posed.exportStep(path)`, in print pose.
+- **STEP:** `posed.exportStep(path)`, in print pose, then `pin_step(path)`. A STEP header carries the export time, so
+  every rebuild changes the file and git shows a diff for an unchanged part. The template's `pin_step` rewrites that
+  timestamp to a fixed one; two rebuilds of the template are then byte-identical, STEP and STL (FreeCAD 1.1.4).
 - **STL: `mesh_of(shape, path)`**, which is `MeshPart.meshFromShape(Shape=s, LinearDeflection=0.02,
   AngularDeflection=0.15, Relative=False)`, then `m.write(path)`. It returns the mesh it wrote, so the watertight check
   tests the file itself, and the chord error is one you chose. `shape.exportStl` returns nothing to check.
@@ -87,14 +111,21 @@ When you fix a bug, add the check that would have caught it.
 Each was hit in a real project. Evidence and more in `references/traps.md`.
 
 - **freecadcmd exits 0 on a Python exception.** It prints one line with no traceback, runs the file a second time, and
-  exits 0. End with the try/except and `os._exit(rc)` after flushing. Check the exit code every run.
+  exits 0, so `make` carries on as if every check passed. End with the try/except and `os._exit(rc)` after flushing.
+  Check the exit code every run.
+- **`sys.exit(1)` exits 1 but loses stdout.** The lines printed before it never reach a file or a pipe, even with
+  `PYTHONUNBUFFERED=1`. Flush stdout before any exit.
 - **`if __name__ == "__main__":` never runs** under `freecadcmd build.py`: the module is named after the file.
 - **The working directory is the caller's.** Build paths from `os.path.dirname(os.path.abspath(__file__))`.
 - **A segfault prints nothing** when stdout is piped. Use `PYTHONUNBUFFERED=1`; add `faulthandler.enable()` when
   hunting one.
 - **Booleans can hang** on tangent solids (lynx: fusing tangent pipes). Overlap or separate them; for render-only
   parts, use `Part.makeCompound` instead of a fuse.
-- **`makeOffset2D` segfaults** on complex outlines such as glyphs (xiangqi). Check those by raster instead.
+- **`makeOffset2D` can't be trusted:** it segfaults on glyph outlines (xiangqi) and gave nonsense for whether a disc
+  fits in a face (gridfinity). Rasterise the face and erode it with numpy, which FreeCAD bundles
+  (`references/checks.md`).
+- **`Base.Vector` is lowercase,** `.x`, `.y`, `.z`; a `Vertex` is uppercase, `.X`, `.Y`, `.Z` (its `.Point` is a
+  Vector). `V(1, 2, 3).X` raises AttributeError.
 - **A STEP of hundreds of inlay solids** was about 300 MB and took over 30 minutes (xiangqi). Export per part.
 
 ## The `freecad` MCP server

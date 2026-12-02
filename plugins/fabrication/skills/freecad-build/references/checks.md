@@ -77,6 +77,54 @@ check("side walls >= 1.2", wall >= 1.2, f"{wall:.2f} mm")
 
 gridfinity-x2d does the same against the skin below the rim (`min_wall`), for every pocket tool.
 
+## Does a disc fit through? Raster and erode
+
+The gridfinity resistor bins check that no opening over a divider, between a bin and the one stacked on it, passes a
+2 mm rod. `makeOffset2D` gave nonsense for that; a raster did not. Take the opening as a flat face standing across the
+divider, scan it into a grid, erode the grid by the disc, and see whether anything is left. FreeCAD bundles numpy.
+
+```python
+import numpy as np
+
+def disc_fits(face, d, step=0.1):
+    """Whether a disc of diameter d fits inside a flat face lying in a plane x = const."""
+    bb = face.BoundBox
+    ys = np.arange(bb.YMin + step / 2, bb.YMax, step)
+    zs = np.arange(bb.ZMin + step / 2, bb.ZMax, step)
+    grid = np.zeros((len(zs), len(ys)), bool)
+    for i, z in enumerate(zs):                     # one row of the grid per scan line
+        line = Part.makeLine(V(bb.XMin, bb.YMin - 1, z), V(bb.XMin, bb.YMax + 1, z))
+        for e in line.common(face).Edges:
+            lo, hi = sorted(v.Point.y for v in e.Vertexes)
+            grid[i] |= (ys >= lo) & (ys <= hi)
+    r = int(round(d / 2 / step))
+    pad = np.pad(grid, r)                          # outside the face is never free
+    eroded = np.ones_like(grid)
+    for di in range(-r, r + 1):
+        for dj in range(-r, r + 1):
+            if di * di + dj * dj <= r * r:
+                eroded &= pad[r + di:r + di + grid.shape[0], r + dj:r + dj + grid.shape[1]]
+    return bool(eroded.any())
+```
+
+Tested on FreeCAD 1.1.4: in a 10 × 4 mm rectangle a 3 mm disc fits and a 4.2 mm one doesn't; in an L of a 1 mm strip
+and a 2 mm leg, 1.5 fits and 2.2 doesn't. It is exact to about a cell (`step`), erring on "doesn't fit".
+
+## A check that can fail
+
+Prove each important check bites: put the feature behind an environment flag, build without it, and watch the check
+fail. From the gridfinity resistor bins:
+
+```python
+KEYS = os.environ.get("KEYS", "1") == "1"         # KEYS=0 builds without them: the stacking check must then fail
+...
+check("a bin stacked on it closes every slot: no opening passes a 2 mm rod"
+      + ("" if KEYS else " (built without keys: this must fail)"), widest < ROD, f"widest rod {widest:.1f} mm")
+```
+
+`KEYS=0 freecadcmd resistors.py` then fails that check (a 2 mm rod passes over every divider) and exits 1. Write the
+flag and what it showed into the README, so the next person can repeat it.
+
 ## Printable
 
 ```python

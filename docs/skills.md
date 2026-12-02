@@ -36,24 +36,30 @@ Models a part as one parametric FreeCAD script, `build.py`, run headless by `fre
 
 - **Starts when** someone asks to model, design or CAD a part, write or fix a `build.py`, export STL or STEP, add a
   geometry check, or when a FreeCAD build passes when it shouldn't.
-- **Produces** `build.py` with every dimension a named parameter; STL and STEP per part in its print pose;
-  `out/report.json` with every check; meshes for the renders; exit 0 only when every check passes, 1 on a failed
-  check, 2 on an error.
+- **Produces** `build.py` with every dimension a named parameter; STL and STEP per part in its print pose, each STEP
+  with its export time pinned so a rebuild of an unchanged part changes nothing; `out/report.json` with every check,
+  deleted when a build starts; meshes for the renders; exit 0 only when every check passes, 1 on a failed check, 2 on
+  an error.
 - **Uses** FreeCAD's `freecadcmd`; `templates/build.py` (a holder with a pocket, a notch, a chamfered foot, a fit
-  coupon and 12 checks); `references/checks.md` and `references/traps.md`. The `freecad` server, when FreeCAD is
-  open, for a quick look at the result.
+  coupon and 12 checks); `references/checks.md` (including a raster test of whether a disc fits through a gap, and
+  checks proven to fail) and `references/traps.md`. The `freecad` server, when FreeCAD is open, for a quick look at
+  the result.
 
 ### `remix-a-model`
 
-Starts a design from someone else's 3MF or STL: reads the mesh, turns it into exact feature coordinates, rebuilds it
-as parametric code, proves the copy matches the source solid for solid, then changes it, within the model's license.
+Starts a design from someone else's 3MF or STL. It copies the download to a scratch folder, reads its licence, takes
+its parts out, looks at them and measures them, then builds your own: from scratch, taking ideas and layout but no
+geometry, for anything shared; or as an exact copy for a private remix, proven solid for solid, then changed.
 
-- **Starts when** someone says "remix this", "modify this model", "make this bigger", "add a lid to this", hands over
-  a `.3mf` or `.stl`, or links a model page.
-- **Produces** the license written into the project's README; a `build.py` with the source's version and the changed
-  one; a check, kept in the build, that the copy matches the source; region checks that what should stay did.
-- **Uses** `templates/probe_3mf.py` (objects, parts, sizes and distinct vertex values out of a 3MF), FreeCAD through
-  `freecad-build`, and `references/rebuild-and-prove.md`.
+- **Starts when** someone says "remix this", "make one like this", "modify this model", "make this bigger", "add a
+  lid to this", hands over a `.3mf` or `.stl`, or links a model page.
+- **Produces** the licence written into the project's README and every measured source credited in its NOTICE;
+  measurements, STLs and renders of the source in scratch, never in the project; a `build.py` sized from standards
+  and the real contents, or, for a private copy, one with the source's version and the changed one, a check that the
+  copy matches the source, and region checks that what should stay did.
+- **Uses** the plugin's `measure_model.py` (licence, parts, height maps, pockets, sections) and `quick_render.py`
+  (quick Blender renders), `templates/probe_3mf.py` (distinct vertex values, for an exact copy), FreeCAD through
+  `freecad-build`, `references/measuring.md` and `references/rebuild-and-prove.md`.
 
 ### `design-for-fdm`
 
@@ -104,12 +110,14 @@ clasps or magnets, sized from the real contents.
 ### `gridfinity`
 
 Gridfinity bins and baseplates to the standard: the 42 mm pitch, the 7 mm height unit, and the foot and stacking-lip
-profiles, with pockets shaped to the contents and optional magnet and screw holes.
+profiles, with pockets shaped to the contents, optional magnet and screw holes, a snug stacking fit, and keys that
+close compartments under a stacked bin.
 
 - **Starts when** someone mentions Gridfinity, a bin, a baseplate or a "2x1" or "3U" holder, or wants a holder for a
   drawer.
-- **Produces** a bin envelope checked against the standard's profile, pockets cut to the contents, and a coupon of
-  each pocket.
+- **Produces** a bin envelope checked against the standard's profile, pockets cut to the contents, stack heights
+  from the lip's land, a stacking check that rod-tests the openings over every divider, and a coupon of whatever
+  grips.
 - **Uses** `references/profiles.md` and `references/bin-envelope.md`.
 
 ### `render-and-review`

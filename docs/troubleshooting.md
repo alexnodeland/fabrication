@@ -89,7 +89,7 @@ The server's error codes:
 | `NO_INSTANCE`, `AMBIGUOUS` | No Bambu Studio instance, or several | `bambu_instances`, then pass `pid` |
 | `TIMEOUT` | A window, a slice or a dialog never came | Look at the screenshot; look at Bambu Studio |
 | `STALE` | The preview is too old (10 minutes), used, or the dialog moved | Preview again |
-| `MISMATCH` | The dialog changed, or differs from `expect` | Read it back; fix the project or the expectation |
+| `MISMATCH` | The dialog changed, or differs from `expect` | Read it back; fix the project, or preview again. If the slot can't be read, sending without the slot check is your call alone (`print-a-plate`) |
 | `PRINTER_BUSY` | A print is running, preparing or paused, or the state can't be read | Nothing can be sent: wait until the print is finished, then preview again |
 | `NOT_READY` | A warning in the dialog, or Send is disabled | Read what the dialog says |
 | `DECLINED` | You said no in the macOS dialog (sends from the shell) | Nothing was sent |

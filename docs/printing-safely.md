@@ -75,7 +75,8 @@ dialog again and refuses when:
 
 - the dialog moved or closed, or changed since the preview (job, printer, plate, time, weight, or which AMS slot feeds
   which filament);
-- it differs from `expect`;
+- it differs from `expect` (when the dialog's AMS slot can't be read at all, `expect.slots` refuses too: nothing is
+  sent, and whether to send without the slot check, or press Send yourself, is your call alone);
 - it shows a problem, or Bambu Studio has disabled its Send button.
 
 The token lasts 10 minutes. The send clicks Send once and never retries. Its result is one of:
@@ -83,7 +84,7 @@ The token lasts 10 minutes. The send clicks Send once and never retries. Its res
 | Result | Meaning | What happens next |
 |---|---|---|
 | `started` | The Device tab shows the job printing or preparing | Watch the first layers |
-| `unconfirmed` | The dialog closed, but the Device tab doesn't show the job yet | Wait, check `bambu_status`. **Never send again**: a second send can start a second job |
+| `unconfirmed` | The dialog closed, but the Device tab doesn't show the job yet, or shows it "Downloading" | Wait, check `bambu_status`: a download is the print starting. **Never send again**: a second send can start a second job |
 | `not-sent` | The dialog stayed open; its text is in the result | Fix the cause, preview again, and get a new go |
 
 ### 5. The print guard

@@ -115,9 +115,13 @@ Nothing else depends on this server. Without `cadcraft-cli` it doesn't start, an
 ### The slicer and the helper scripts
 
 The `bambu-cli-slicing` skill runs Bambu Studio's own command-line slicer, which is the app's binary:
-`/Applications/BambuStudio.app/Contents/MacOS/BambuStudio`. The helper scripts are Python 3, standard library only,
+`/Applications/BambuStudio.app/Contents/MacOS/BambuStudio`. The preset scripts are Python 3, standard library only,
 and read the presets Bambu Studio keeps in `~/Library/Application Support/BambuStudio/system/`. Nothing else to
 install.
+
+The `remix-a-model` skill's measuring script is standard-library Python too. Its plots and contact sheets run
+through [uv](https://docs.astral.sh/uv/), which fetches matplotlib or Pillow for the run, and its quick renders run in
+Blender.
 
 ## 3. Set the options
 
