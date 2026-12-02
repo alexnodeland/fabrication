@@ -9,7 +9,7 @@ that builds the part, checks it and writes STL and STEP, then sliced and printed
 | Path | What's there |
 |------|--------------|
 | `bins/` | `build.py`, the plain bin (`NX`, `NY`, `NU`, `MAGNETS`, `LIP_FIT`, `COUPON`, `MARK` in the environment); `slice.sh`, time, grams and plate projects through Bambu Studio's CLI; `out/` |
-| `trays/` | `build.py`, the 6x5x4U project tray (sockets that take 3U bins and still stack); `render/` |
+| `trays/` | `build.py`, the 6x5 project tray (Gridfinity feet under every cell; sockets that take 3U bins and still stack); `render/` |
 | `x2d/` | X2D parts. So far `build.py` builds the hotend and sock holders; `render/` has their Blender renders; `out/ref/` the stand-in models of the contents |
 | `STANDARDS.md` | The grid, the sizes we use, magnets, stacking, printing. A change is a dated decision |
 | `.claude/` | The fabrication plugin, permissions, and the `add-a-part` skill ([its README](.claude/README.md)) |

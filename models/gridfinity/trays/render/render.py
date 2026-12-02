@@ -1,4 +1,4 @@
-"""Preview renders of the 6x5x4U tray.
+"""Preview renders of the 6x5 tray.
 
     /Applications/Blender.app/Contents/MacOS/Blender -b -P render/render.py -- [--preview] [--samples N]
 
@@ -71,12 +71,12 @@ def load(path, material, offset=(0, 0, 0)):
     return ob
 
 
-tray = load(os.path.join(OUT, "gridfinity-tray-6x5x4u.stl"), M_TRAY)
+tray = load(os.path.join(OUT, "gridfinity-tray-6x5.stl"), M_TRAY)
 bin3 = load(os.path.join(BINS, "gridfinity-bin-1x1x3u-mag.stl"), M_BIN,
             (SOCKETS[0][0] + 0.25, SOCKETS[0][1] + 0.25, BIN_SEAT))
 bin1 = load(os.path.join(BINS, "gridfinity-bin-1x1x1u-mag.stl"), M_BIN,
             (SOCKETS[2][0] + 0.25, SOCKETS[2][1] + 0.25, BIN_SEAT))
-upper = load(os.path.join(OUT, "gridfinity-tray-6x5x4u.stl"), M_TRAY, (0, 0, STACK_Z + 45.0))
+upper = load(os.path.join(OUT, "gridfinity-tray-6x5.stl"), M_TRAY, (0, 0, STACK_Z + 45.0))
 upper.hide_render = True
 
 bpy.ops.mesh.primitive_plane_add(size=3.0, location=(0.125, 0.105, 0))
@@ -136,7 +136,7 @@ bin1.hide_render = bin3.hide_render = True
 cam = camera(centre + Vector((0, 0, 0.6)), ortho=0.34)
 cam.rotation_euler = (0, 0, 0)
 shoot("top.png")
-# From below, the table away and a light underneath: the hollow feet and the merged foot under the sockets.
+# From below, the table away and a light underneath: the feet under every cell, hollow except where magnets sit.
 table.hide_render = True
 area((0.125, 0.105, -0.45), (math.radians(180), 0, 0), 9, 0.8)
 camera(Vector((0.40, -0.22, -0.30)), look=Vector((125.75, 104.75, 0.0)) * S, lens=45)

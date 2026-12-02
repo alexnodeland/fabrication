@@ -21,7 +21,7 @@ everything below, and new X2D parts should too.
 | 1x1x2U | 18.4 mm | 12.4 mL | small parts |
 | 1x1x3U | 25.4 mm | 23 mL | small parts, the first bins |
 | 3x1x3U | 25.4 mm | 73 mL | longer things |
-| 6x5x4U tray | 32.4 mm | an organiser | trays/: three sunk sockets that take 3U bins and still stack |
+| 6x5 tray | 36.9 mm | an organiser | trays/: feet under every cell; three sockets that take 3U bins and still stack |
 
 Every size can be built (`NX`, `NY`, `NU`); add a row when we start using one.
 

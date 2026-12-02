@@ -4,14 +4,15 @@ Run headless:
     /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd build.py
     HOLLOW_FEET=0 freecadcmd build.py        # solid feet (heavier; the bottom grips the bed more)
 
-Writes out/gridfinity-tray-6x5x4u.stl and .step, and out/report.json; exits 1 if any check fails.
+Writes out/gridfinity-tray-6x5.stl and .step, and out/report.json; exits 1 if any check fails.
 
 The tray is itself a big Gridfinity bin: Gridfinity feet underneath, our stacking lip along the sides and back, a
 shallow organiser inside. Its layout follows the Rugged Ultimate MakerTray's (MakerWorld 1356496): measured from that
 file, rebuilt here from scratch, none of its geometry used. Like it: a back row of compartments, a ridged slot, a big
 bay, a right column of three Gridfinity spots over two magnet trays, scoops at the front of the bay and the front
-magnet tray, a front wall cut down and chamfered, and a lattice in the walls. What's ours: it is 4U tall instead of
-23 mm, and its Gridfinity sockets are sunk low enough that a 3U bin stands in one under the next tray.
+magnet tray, a front wall cut down and chamfered, a lattice in the walls, and Gridfinity feet under every cell. What's
+ours: it is tall enough (36.9 mm instead of 23) that a 3U bin stands in a socket under the next tray, and its spots
+are real Gridfinity sockets.
 """
 
 import json
@@ -39,27 +40,30 @@ SOCKET = [(0.0, 0.0), (2.15, -2.15), (2.15, -3.95), (2.85, -4.65)]  # a baseplat
 SOCKET_DEPTH = 4.65
 SOCKET_R = 4.0  # the socket's corner radius at its top: a bin's 3.75 plus its 0.25 gap
 
-# The tray
-NX, NY, NU = 6, 5, 4  # the MakerTray's footprint; 4U so a 3U bin fits (it was 23.05 mm, about 3.3U)
+# The tray: the MakerTray's footprint, with Gridfinity feet under every cell (Alex, 2026-12-02: "the whole bottom
+# should be gridfinity compatible").
+NX, NY = 6, 5
 TRAY_X = NX * PITCH - (PITCH - CELL)  # 251.5: fits the X2D's 256 mm bed
 TRAY_Y = NY * PITCH - (PITCH - CELL)  # 209.5
-RIM_Z = NU * UNIT_H  # 28.0
-LIP_TOP = RIM_Z + LIP_H  # 32.4
-LIP_FIT = float(os.environ.get("LIP_FIT", "0.10"))  # our standard stacking fit (STANDARDS.md)
-LIP_V = FOOT_BAND - LIP_FIT
-# Where the tray above sits: our lip stops at a 0.5 mm flat land, which a foot's top chamfer meets at the rim + 0.15
-# (STANDARDS.md).
-STACK_Z = RIM_Z + LIP_H - FOOT_TOP + LIP_LAND  # 28.15
 WALL = 2.0  # the outer wall below the rim: a tray is big, so thicker than a bin's 1.2
 FLOOR = 6.5  # the compartments' floor, as the MakerTray's (6.5 to 7.0); 1.75 over the gaps between feet
 DECK = 11.35  # the dividers' top (the MakerTray's 11.7): compartments 4.85 deep
+LIP_FIT = float(os.environ.get("LIP_FIT", "0.10"))  # our standard stacking fit (STANDARDS.md)
+LIP_V = FOOT_BAND - LIP_FIT
+# Where the tray above sits, over the rim: our lip stops at a 0.5 mm flat land, which a foot's top chamfer meets at
+# the rim + 0.15 (STANDARDS.md).
+STACK_OVER_RIM = LIP_H - FOOT_TOP + LIP_LAND  # 0.15
 
 # The sockets are in the right edge column, inset from the walls like the MakerTray's spots, so they can't line up
-# with the feet of the tray above. A 3U bin in one must therefore end under that tray's bottom: its seat is sunk.
+# with the feet of the tray above, and with feet under every cell they can't sink below the floor either. Their tops
+# are the deck, and the tray is as tall as a 3U bin standing in one needs to stay under the next tray.
 BIN_H = 3 * UNIT_H + LIP_H  # 25.4
 BIN_CLEAR = 0.5  # between a 3U bin's top and the bottom of the tray above
-BIN_SEAT = STACK_Z - BIN_CLEAR - BIN_H  # 2.25: a bin's bottom, on the socket's floor
-SOCKET_TOP = BIN_SEAT + SOCKET_DEPTH  # 6.9
+SOCKET_TOP = DECK
+BIN_SEAT = SOCKET_TOP - SOCKET_DEPTH  # 6.7: a bin's bottom, on the socket's floor; 1.95 over the gaps between feet
+RIM_Z = math.ceil((BIN_SEAT + BIN_H + BIN_CLEAR - STACK_OVER_RIM) * 10) / 10  # 32.5
+LIP_TOP = RIM_Z + LIP_H  # 36.9
+STACK_Z = RIM_Z + STACK_OVER_RIM  # 32.65
 
 # Front: the wall cut down to FRONT_H, the side walls chamfered down to it at 45 degrees, scoops behind it.
 FRONT_H = FLOOR + 8.7  # 15.2: the MakerTray's front wall is 8.7 over its floor
@@ -86,7 +90,7 @@ COL_X1 = TRAY_X - WALL - EDGE_GAP  # 248.5: the right column's outer edge
 COL_X0 = COL_X1 - PITCH  # 206.5: one 42 mm socket wide
 WELL_Y1 = TRAY_Y - WALL - EDGE_GAP  # 206.5
 SOCKETS = [(COL_X0, WELL_Y1 - (k + 1) * PITCH, COL_X1, WELL_Y1 - k * PITCH) for k in range(3)]  # back to front
-WELL = (COL_X0, SOCKETS[-1][1], COL_X1, WELL_Y1)  # 206.5, 80.5 .. 248.5, 206.5
+WELL = (COL_X0, SOCKETS[-1][1], COL_X1, WELL_Y1)  # the sockets together: 206.5, 80.5 .. 248.5, 206.5
 LEFT_X1 = COL_X0 - M  # 203.5: the main area's right edge
 MAG_TRAY_D = (WELL[1] - M - JN0 - M) / 2  # two magnet trays in front of the well
 
@@ -129,7 +133,7 @@ TRAY_MAGNETS = 3  # under each magnet tray, pushed up from below to sit 1 mm und
 TRAY_SKIN = 1.0
 TRAY_MAG_PITCH = 9.5
 
-NAME = "gridfinity-tray-6x5x4u"
+NAME = "gridfinity-tray-6x5"
 REPORT = {"part": NAME, "checks": []}
 
 
@@ -185,17 +189,19 @@ def cell_centre(i, j):
     return i * PITCH + CELL / 2, j * PITCH + CELL / 2
 
 
-# Under the sockets the floor is only BIN_SEAT thick and straddles the gaps between feet, so the cells under the well
-# share one merged foot: the Gridfinity profile round its outside, flat and solid underneath. Columns 4 and 5, rows 1
-# to 4: the front socket's floor reaches past row 2's front edge.
-MERGED = (4 * PITCH, 1 * PITCH, TRAY_X, TRAY_Y)
-MERGED_CELLS = {(i, j) for i in (4, 5) for j in (1, 2, 3, 4)}
-
-
 def corner_magnets():
-    """Under the feet at the tray's outer corners, as the bins'; not the back-right one, under a socket's thin floor."""
+    """Under the feet at the tray's four outer corners, as the bins'."""
     return [V(cell_centre(i, j)[0] + sx * MAG_OFF, cell_centre(i, j)[1] + sy * MAG_OFF, 0)
-            for i, sx in ((0, -1), (NX - 1, 1)) for j, sy in ((0, -1), (NY - 1, 1)) if (i, j) not in MERGED_CELLS]
+            for i, sx in ((0, -1), (NX - 1, 1)) for j, sy in ((0, -1), (NY - 1, 1))]
+
+
+def socket_magnets():
+    """Four in each socket's floor at kennetek's places, pressed in from above, as the MakerTray's spots have."""
+    out = []
+    for x0, y0, x1, y1 in SOCKETS:
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        out += [V(cx + sx * MAG_OFF, cy + sy * MAG_OFF, BIN_SEAT) for sx in (-1, 1) for sy in (-1, 1)]
+    return out
 
 
 def tray_magnets():
@@ -211,20 +217,12 @@ def tray_magnets():
 
 
 def magnet_cells():
-    cells = set()
-    for c in corner_magnets() + tray_magnets():
-        cells.add((int(c.x // PITCH), int(c.y // PITCH)))
-    return cells
+    """The cells with a magnet hole in or over their foot: those feet stay solid."""
+    return {(int(c.x // PITCH), int(c.y // PITCH)) for c in corner_magnets() + tray_magnets() + socket_magnets()}
 
 
 def feet():
-    out = [foot(MERGED)]
-    for i in range(NX):
-        for j in range(NY):
-            if (i, j) in MERGED_CELLS:
-                continue
-            out.append(foot(cell_box(i, j)))
-    return out
+    return [foot(cell_box(i, j)) for i in range(NX) for j in range(NY)]
 
 
 def hollows():
@@ -232,7 +230,7 @@ def hollows():
     out = []
     for i in range(NX):
         for j in range(NY):
-            if (i, j) in MERGED_CELLS or (i, j) in magnet_cells():
+            if (i, j) in magnet_cells():
                 continue
             prof = [(ins + FOOT_SHELL, z) for ins, z in FOOT[:-1]] + [(FOOT_SHELL, FOOT_TOP)]
             prof = [(prof[0][0], -1.0)] + prof
@@ -268,7 +266,7 @@ def compartment(box):
 
 def socket(box):
     """A baseplate socket down from SOCKET_TOP, kennetek's profile, its top the 42 mm pitch around a bin."""
-    secs = [(0.0, 0.5)] + SOCKET
+    secs = [(0.0, 1.0)] + SOCKET
     return Part.makeLoft([inset_box(box, ins, SOCKET_R, SOCKET_TOP + dz) for ins, dz in secs][::-1], True, True)
 
 
@@ -343,8 +341,7 @@ def tray():
     deck = Part.Face(inset_box((0, 0, TRAY_X, TRAY_Y), WALL, R_OUT, FLOOR)).extrude(V(0, 0, DECK - FLOOR))
     t = t.cut(open_).fuse(deck)
     t = t.fuse([scoop(COMPARTMENTS[n]) for n in SCOOPED] + [front_block()])
-    well = Part.Face(inset_box(WELL, 0, SOCKET_R, SOCKET_TOP)).extrude(V(0, 0, DECK + 1.0 - SOCKET_TOP))
-    cutters = [compartment(b) for b in COMPARTMENTS.values()] + [socket(b) for b in SOCKETS] + [well]
+    cutters = [compartment(b) for b in COMPARTMENTS.values()] + [socket(b) for b in SOCKETS]
     t = t.cut(fuse_all(cutters))
     t = t.fuse([scoop(COMPARTMENTS[n]) for n in SCOOPED])  # the compartments' cutters took the scoops' ends
     x0, y0, x1, y1 = COMPARTMENTS["slot"]
@@ -359,6 +356,10 @@ def tray():
     t = t.cut(Part.makeCompound(holes))
     mags = [magnet_hole(c) for c in corner_magnets()]
     mags += [magnet_hole(c, depth=FLOOR - TRAY_SKIN, ribbed=MAG_DEPTH) for c in tray_magnets()]
+    for c in socket_magnets():  # mouth up, from the socket's floor down
+        h = magnet_hole(V(c.x, c.y, 0)).mirror(V(0, 0, 0), V(0, 0, 1))
+        h.translate(V(0, 0, c.z))
+        mags.append(h)
     t = t.cut(fuse_all(mags))
     if HOLLOW_FEET:
         t = t.cut(fuse_all(hollows()))
@@ -417,11 +418,11 @@ def main():
         low = b.copy()
         low.translate(V(0, 0, -0.05))
         rests.append(t.common(low).Volume)
-    check("a 3U bin seats in each sunk socket, on its floor, touching nothing else",
+    check("a 3U bin seats in each socket, on its floor, touching nothing else",
           clash < 1e-3 and min(rests) > 1e-3, f"overlap {clash:.4f} mm3; lowered 0.05: {min(rests):.2f} mm3")
     top = max(b.BoundBox.ZMax for b in bins)
-    check(f"a 3U bin's top is {BIN_CLEAR} under the next tray's bottom", abs(STACK_Z - top - BIN_CLEAR) < 1e-6,
-          f"bin top {top:.2f}, next tray from {STACK_Z:.2f}")
+    check(f"a 3U bin's top is at least {BIN_CLEAR} under the next tray's bottom", STACK_Z - top >= BIN_CLEAR - 1e-6,
+          f"bin top {top:.2f}, next tray from {STACK_Z:.2f}: {STACK_Z - top:.2f} mm")
 
     up = t.copy()
     up.translate(V(0, 0, STACK_Z))
@@ -463,18 +464,26 @@ def main():
                 gaps.append(max(dx, dy) if min(dx, dy) < 0 else math.hypot(dx, dy))
     check(f"dividers >= {M} between compartments and the sockets' well", min(gaps) >= M - 1e-6,
           f"narrowest {min(gaps):.2f} mm")
-    check("floor >= 1.5 over the gaps between feet, >= 2.0 under the sockets",
-          FLOOR - FOOT_TOP >= 1.5 and BIN_SEAT >= 2.0, f"{FLOOR - FOOT_TOP:.2f}, {BIN_SEAT:.2f} mm")
-    reach = 17.8 - MAG_HOLE_D / 2 - MAG_ENTRY  # a foot's bottom is 35.6 across: a hole's mouth must sit inside it
-    inside = []
-    for c in corner_magnets() + tray_magnets():
-        i, j = int(c.x // PITCH), int(c.y // PITCH)
-        cx, cy = cell_centre(i, j)
-        if (i, j) in MERGED_CELLS or (abs(c.x - cx) <= reach and abs(c.y - cy) <= reach):
-            inside.append(c)
-    total = len(corner_magnets()) + len(tray_magnets())
-    check(f"{total} magnet holes: {len(corner_magnets())} corners, {TRAY_MAGNETS} under each magnet tray, each in "
-          f"solid plastic (never under a socket's floor)", len(inside) == total, f"hollow feet: {HOLLOW_FEET}")
+    check("floor >= 1.5 over the gaps between feet, under the compartments and the sockets",
+          FLOOR - FOOT_TOP >= 1.5 and BIN_SEAT - FOOT_TOP >= 1.5,
+          f"{FLOOR - FOOT_TOP:.2f}, {BIN_SEAT - FOOT_TOP:.2f} mm")
+    # Holes from below must start inside a foot's bottom (35.6 across); a socket's holes from above must end inside
+    # its solid foot (no gap between feet under them), never in a hollow one.
+    reach = 17.8 - MAG_HOLE_D / 2 - MAG_ENTRY
+    from_below = corner_magnets() + tray_magnets()
+    inside = [c for c in from_below
+              if abs(c.x - cell_centre(int(c.x // PITCH), 0)[0]) <= reach
+              and abs(c.y - cell_centre(0, int(c.y // PITCH))[1]) <= reach]
+    deep = BIN_SEAT - MAG_DEPTH  # 4.3: where a socket's hole ends, inside the foot (it is 4.75 tall)
+    in_foot = [c for c in socket_magnets()
+               if abs(c.x - cell_centre(int(c.x // PITCH), 0)[0]) <= CELL / 2 - (FOOT_TOP - deep) - MAG_HOLE_D / 2
+               and abs(c.y - cell_centre(0, int(c.y // PITCH))[1]) <= CELL / 2 - (FOOT_TOP - deep) - MAG_HOLE_D / 2]
+    total = len(from_below) + len(socket_magnets())
+    check(f"{total} magnet holes: 4 corners, {TRAY_MAGNETS} under each magnet tray, 4 in each socket, each in a "
+          f"solid foot", len(inside) == len(from_below) and len(in_foot) == len(socket_magnets())
+          and not ({(int(c.x // PITCH), int(c.y // PITCH)) for c in socket_magnets()} - magnet_cells()),
+          f"socket holes end at {deep:.2f}; hollow feet elsewhere: {HOLLOW_FEET}")
+    check("Gridfinity feet under all 30 cells", len(feet()) == NX * NY, f"{len(feet())} feet")
 
     stl = os.path.join(OUT, NAME + ".stl")
     m = MeshPart.meshFromShape(Shape=t, LinearDeflection=0.02, AngularDeflection=0.15, Relative=False)
