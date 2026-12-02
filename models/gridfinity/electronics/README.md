@@ -11,7 +11,7 @@ snug stacking lip (0.05 a side) on every bin.
 | `resistors.py` | Resistor bins, 4x2x3U (15 slots) and 3x2x3U (7 slots), with a blank label shelf |
 | `breadboards.py` | A 1x5x3U holder for three full-size and three mini breadboards on edge |
 | `wires.py` | Jumper wire holders for 10, 15 and 20 cm wires (3x2, 4x2, 5x2), and a coupon for their grip |
-| `pinboard.py` | A 2x2x2U pin board that stores through-hole parts by their leads, and a coupon for its slot width |
+| `pinboard.py` | A 2x2x4U pin board that stores through-hole parts by their leads, and a coupon for its slot width |
 
 ```sh
 make electronics                                            # from the repository's root: build and check them all
@@ -103,7 +103,7 @@ Printing: the 3x2 1h19, 39 g; the 4x2 1h46, 53 g; the 5x2 2h12, 66 g.
 
 ![The pin board, a DIP-14 across an IC channel and three resistors on the plate](render/pinboard.png)
 
-A 2x2x2U plate for through-hole parts: resistors, diodes, LEDs, capacitors, transistors, pin headers and DIP ICs
+A 2x2x4U plate for through-hole parts: resistors, diodes, LEDs, capacitors, transistors, pin headers and DIP ICs
 stand in it by their leads, pushed into slots on the 2.54 mm breadboard lattice. Its feet are standard, so it sits on
 any baseplate. It has **no stacking lip**: its top is a pin field, and nothing stacks on it. The STL and STEP are
 **upside down, as it prints**.
@@ -113,14 +113,14 @@ any baseplate. It has **no stacking lip**: its top is a pin field, and nothing s
 | What | Value | Why |
 |------|-------|-----|
 | Footprint | 2 x 2 cells, 83.5 x 83.5 mm | |
-| Height | 2U: 14 mm, no lip | 11.6 under the plate: headers, DIP legs and TO-92 leads go in to their bodies (estimated) |
+| Height | 4U: 28 mm, no lip | 25.6 under the plate: uncut leads (17-28 mm, estimated) go in to their parts' bodies; at 2U they stood proud |
 | Plate | 2.4 mm, flat | 12 layers of 0.2; the depth a slot grips over |
 | Lattice | 2.54 mm, one over the whole board, centred | the breadboard standard |
-| Slots | 96 strips of 5 holes (480 holes), along y | a breadboard's strips; 4 a cell left out at the magnets |
+| Slots | 100 strips of 5 holes (500 holes), along y | a breadboard's strips; 5 left out beside each magnet column |
 | IC channels | 7.62 mm between every pair of strips in line, the ribs between cells too | the 0.3 in DIP standard: a DIP-28 over each rib, a DIP-20 in each cell; 0.6 in DIPs fit |
 | `SLOT_W` | 0.55 mm, **provisional** | just under 1/4 W resistor leads (0.5-0.6 round), over DIP legs (0.46 x 0.25): estimated. LEDs about 0.5 square, headers 0.64 square |
 | Lead-in | 0.3 mm at 45 degrees round each mouth | the mouths are on the bed: it guides leads and counters elephant's foot |
-| Under the plate | hollow, open at the bottom, walls 1.2 (2.9 between cells) | room for leads 11.6 mm long below the plate; on a baseplate or a desk a lead stops there (about 14 mm from the top), so longer leads need trimming or bending |
+| Under the plate | hollow, open at the bottom, walls 1.2 (2.9 between cells) | room for leads 25.6 mm long below the plate; on a baseplate or a desk a longer lead stops there, 28 mm from the top. Beside the ribs, a lead stops on a foot's inside, 21 mm or more down |
 | Magnets | 4, at the outer corners, each in a solid column up to the plate | no slot within 0.5 of one |
 
 The coupon has the board's slots at 0.5, 0.6, 0.7 and 0.8 mm, marked by 1 to 4 notches in its front edge; each group
@@ -130,7 +130,7 @@ here. The webs between slots are too stiff to flex, so any grip comes from the p
 both DIP legs and header posts, the board may need two widths.
 
 Printing: **upside down, the plate on the bed**, as exported. The slots print as clean gaps from the first layer,
-the magnet holes open upward, and nothing overhangs past 45 degrees. The board 1h14, 31 g.
+the magnet holes open upward, and nothing overhangs past 45 degrees. The board 1h40, 48 g.
 
 ## Coupons first
 

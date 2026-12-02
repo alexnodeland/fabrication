@@ -35,14 +35,13 @@ STRIP = 5
 CHANNEL = 3  # pitches between the inner holes of two strips in line
 STRIP_L = (STRIP - 1) * P  # first hole to last: 10.16
 
-# The board: 2 x 2 cells, 2U. The rim at 14 leaves 11.6 under a 2.4 plate. Short leads go in to their bodies (all
-# estimated: a pin header's 6 mm tail, a DIP leg's 3.3, a TO-92 transistor's 12.7 mm leads, the last to 14 with the
-# plate); longer ones (LEDs, resistors, capacitors: 17-28 mm) go in as far as they like and out through the open
-# bottom onto whatever is under the bin, except at the holes beside the ribs between cells (92 of 480, the build
-# counts them), where they stop on the foot's inside about 8.4 under the plate. The grip is in the plate either way,
-# so 3U would only add height in the drawer. Whole units, so it lines up with the bins beside it.
+# The board: 2 x 2 cells, 4U (2026-12-02; it was 2U). The rim at 28 leaves 25.6 under a 2.4 plate, so uncut leads go
+# in to their parts' bodies (all estimated: a pin header's 6 mm tail, a DIP leg's 3.3, a TO-92 transistor's 12.7 mm,
+# LEDs, resistors and capacitors 17-28 mm) before they reach the open bottom, where a baseplate or a desk stops them.
+# At 2U they stopped 11.6 down and long-leaded parts stood proud. Beside the ribs between cells (112 of 500 holes, the
+# build counts them) a lead stops on the foot's inside first. Whole units, so it lines up with the bins beside it.
 NX = NY = 2
-NU = 2
+NU = 4
 PLATE_T = 2.4  # 12 layers of 0.2: the depth the slot grips over; it spans 39 mm between walls and ribs
 SHELL = gf.WALL  # 1.2, three lines: every wall under the plate, square to its face
 
@@ -361,7 +360,7 @@ def board(rep):
     b = b.cut(gf.fuse_all([gf.magnet_hole(m) for m in mags])).removeSplitter()
 
     # --- the envelope
-    gf.check_solid(rep, f"{BOARD}: 2U (rim {top:.0f}), no stacking lip: nothing stacks on a pin field; in use", b,
+    gf.check_solid(rep, f"{BOARD}: {NU}U (rim {top:.0f}), no stacking lip: nothing stacks on a pin field; in use", b,
                    gbin.x, gbin.y, top)
     # The feet, probed along x and y through both rows of cells, clear of the bosses: each foot's outside (outer
     # sides and the sides facing the gap between feet) against the standard profile, and the gap closing at 4.75.
