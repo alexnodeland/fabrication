@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in the plugin behaves differently from its skills or its documentation.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thanks for reporting. If the problem could let a print start without a person's go, don't file it here:
+        report it privately, as SECURITY.md describes. Before pasting anything below, take out what is private:
+        printer names and serial numbers, paths under your home folder, camera pictures, tokens.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - A skill
+        - The bambu-studio server
+        - The freecad server
+        - The blender server
+        - The cadcraft server
+        - The print guard (hook)
+        - A helper script
+        - Installing or updating the plugin
+        - The documentation
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: If it's a skill, which one (for example `print-a-plate`).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you asked for, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: The doctor's report
+      description: >-
+        Run `/fabrication:fabrication-doctor` in Claude Code and paste its table here, with anything private taken out.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: >-
+        The plugin's (`claude plugin list`), Claude Code's (`claude --version`), macOS's, and those of the apps
+        involved: Bambu Studio, FreeCAD, Blender, `cadcraft-cli`. The doctor's report has most of them.
+      placeholder: |
+        fabrication 0.4.2
+        Claude Code 2.1.334
+        macOS ...
+        Bambu Studio ...
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Logs, a screenshot of a render or a dialog, the command that failed. Nothing private.

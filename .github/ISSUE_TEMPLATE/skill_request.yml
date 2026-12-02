@@ -1,0 +1,47 @@
+name: Skill request
+description: Propose a new skill, or a change to one, for something the plugin should do better.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Stage
+      options:
+        - Design
+        - Slice
+        - Print
+        - Run
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The skill to change, or a name for a new one (kebab-case, like `fits-and-tolerances`).
+  - type: textarea
+    id: job
+    attributes:
+      label: What you were making
+      description: The part or the print, and what you asked Claude to do.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What went wrong, or what's missing
+      description: What Claude did or advised, and what a good result would have been.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence from real prints
+      description: >-
+        Skills are written from real prints and measurements. Settings, numbers, what printed and how it came out,
+        and the printer, material and nozzle. Leave out printer names, serial numbers and private photos.
+  - type: textarea
+    id: phrases
+    attributes:
+      label: How you'd ask for it
+      description: The words you'd use, so the skill starts when it should ("make this clip snap shut", ...).

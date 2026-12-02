@@ -1,0 +1,60 @@
+fabrication
+Copyright (c) 2026 Alex Nodeland
+Licensed under the MIT License (see LICENSE).
+
+This repository contains only the plugin: its skills, hook, launchers and helper
+scripts. It bundles and redistributes no third-party code. The plugin's launchers
+start the MCP servers below on the user's machine, fetched from their own sources
+or found where the user installed them. Each is its own project, under its own
+license.
+
+bambu-studio-mcp
+  Source:   https://github.com/alexnodeland/bambu-studio-mcp
+            npm package "bambu-studio-mcp", by this plugin's author
+  License:  MIT
+  How:      run with npx (the newest 0.x release), or from a local build named
+            by the plugin's bambu_studio_mcp_dir option.
+
+freecad-mcp
+  Source:   https://github.com/neka-nat/freecad-mcp
+            PyPI package "freecad-mcp", version 0.1.27
+  License:  MIT
+  How:      run with "uv tool run freecad-mcp==0.1.27". Its FreeCAD add-on
+            (FreeCADMCP) is installed by the user, from the same repository.
+
+Blender MCP server (Blender Lab)
+  Source:   https://projects.blender.org/lab/blender_mcp
+            release v1.0.3, commit 2cea8d566dde07fbac28a61d698909d69724e853
+  License:  GPL-3.0-or-later (the SPDX identifier in its source files and in
+            its add-on's manifest)
+  How:      run from its source with "uv tool run --from
+            git+https://projects.blender.org/lab/blender_mcp.git@<commit>#subdirectory=mcp
+            blender-mcp". It is fetched from Blender Lab's repository on the
+            user's machine; this repository contains none of its code and does
+            not redistribute it. Its Blender add-on ("MCP") is installed by the
+            user, from the same release. Not the unrelated "blender-mcp"
+            package on PyPI.
+
+CADCraft (cadcraft-cli)
+  Source:   https://github.com/storytold/cadcraft
+            its releases' cadcraft-cli-<version>-macos-universal.zip
+  License:  MIT OR Apache-2.0 (its Cargo workspace; the repository carries
+            LICENSE-MIT and LICENSE-APACHE)
+  How:      installed by the user; the plugin runs "cadcraft-cli mcp" from the
+            plugin's cadcraft_cli option, PATH or ~/.local/bin.
+
+Applications the skills run
+  FreeCAD (freecadcmd), Blender, and Bambu Studio (including its command-line
+  slicer) are installed by the user and run on their machine. The plugin
+  contains none of their code.
+
+Sources of numbers
+  The gridfinity skill takes its baseplate, magnet and screw-hole dimensions
+  from kennetek/gridfinity-rebuilt-openscad, and checks its bin profiles
+  against it (https://github.com/kennetek/gridfinity-rebuilt-openscad,
+  MIT License).
+
+Trademarks
+  FreeCAD, Blender, Bambu Lab and Bambu Studio are trademarks of their
+  respective owners, as are the other product names mentioned in this
+  repository. This project is not affiliated with or endorsed by any of them.
