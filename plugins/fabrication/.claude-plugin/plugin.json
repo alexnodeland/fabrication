@@ -1,6 +1,6 @@
 {
   "name": "fabrication",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "3D modeling and 3D printing with Claude: design parts in FreeCAD from code, check their fits, render and inspect them in Blender, slice them, and print them on a Bambu Lab printer through Bambu Studio, with a person's go for every print.",
   "author": {
     "name": "Alex Nodeland"
@@ -25,7 +25,7 @@
     "cadcraft_cli": {
       "type": "string",
       "title": "cadcraft-cli path",
-      "description": "The cadcraft-cli binary for the CADCraft MCP server. Blank looks for it on PATH and in ~/.local/bin; without it the server stays off.",
+      "description": "The cadcraft-cli binary for the CADCraft MCP server. Blank looks for it on PATH and in ~/.local/bin; without it the server fails to start, and nothing else depends on it.",
       "default": "",
       "sensitive": false
     },

@@ -6,9 +6,10 @@ For each plugins/<plugin>/skills/<skill>/SKILL.md:
 - YAML frontmatter with `name` equal to the folder and a `description` of 20-1024 characters;
 - a body, at most MAX_LINES lines (longer material belongs in the skill's references/);
 - every relative file it links or names under references/, templates/ or scripts/ exists;
-- every sibling skill it names in backticks exists.
+- every skill it names as "`x` skill" or "skill `x`" exists.
 
-Every plugin's version matches its entry in the marketplace. Exits 1 on any problem, listing them all.
+Every plugin's version matches its entry in the marketplace, and a marketplace of one plugin carries that
+plugin's version as its own. Exits 1 on any problem, listing them all.
 """
 
 import json
@@ -86,6 +87,11 @@ def main():
         for skill_dir in skills:
             check_skill(skill_dir, names, problems)
         print(f"{plugin_dir.name}: {len(skills)} skills")
+    if len(listed) == 1 and marketplace.get("version") != next(iter(listed.values())).get("version"):
+        problems.append(
+            f"marketplace: version {marketplace.get('version')} but its one plugin is "
+            f"{next(iter(listed.values())).get('version')}"
+        )
     for p in problems:
         print(f"  ✘ {p}")
     print("skills: all good" if not problems else f"skills: {len(problems)} problem(s)")

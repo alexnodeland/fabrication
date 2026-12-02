@@ -1,5 +1,5 @@
 {
-  "description": "fabrication: a person confirms every print. Refuses agent commands that would send a print without Bambu Studio's native confirmation dialog.",
+  "description": "fabrication: a person confirms every print. Through the MCP tool, Claude Code itself asks before every send; this hook refuses agent shell commands that would skip a confirmation (send --yes, or the server's confirmation settings).",
   "hooks": {
     "PreToolUse": [
       {

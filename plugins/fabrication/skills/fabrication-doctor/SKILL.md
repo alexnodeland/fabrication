@@ -52,7 +52,8 @@ Run them in order and report one line each: ok, missing, or wrong, with the fix.
    - the FreeCADMCP add-on in FreeCAD's `Mod` folder (`~/Library/Application Support/FreeCAD/<version>/Mod/`);
    - its RPC server started: the "MCP Addon" workbench, "Start RPC Server" (or its Auto-Start toggle).
      `lsof -nP -iTCP:9875 -sTCP:LISTEN` shows it listening.
-   Without them the server fails to connect. Headless builds (`freecad-build`) don't need it.
+   Without them the server still starts, but its tools can't reach FreeCAD. Headless builds (`freecad-build`)
+   don't need it.
 6. **Blender and the blender MCP server:** `/opt/homebrew/bin/blender --version` (Homebrew); the server needs 5.1 or
    later. The server is Blender Lab's own, from projects.blender.org at a pinned commit (`scripts/run-blender-mcp.sh`).
    Its package is also named `blender-mcp`, but the `blender-mcp` on PyPI is an unrelated community server that
@@ -69,7 +70,7 @@ Run them in order and report one line each: ok, missing, or wrong, with the fix.
      own MCP config may.
 7. **cadcraft-cli** for the cadcraft MCP server (2D drafting): the plugin's `cadcraft_cli` option, else
    `cadcraft-cli` on PATH, else `~/.local/bin/cadcraft-cli`. `cadcraft-cli --version`. Without it the server
-   stays off, and nothing else depends on it.
+   fails to start (it shows as failed in `/mcp`), and nothing else depends on it.
 8. **MCP servers registered twice.** The plugin starts `bambu-studio`, `freecad`, `cadcraft` and `blender`. If the same
    servers are also in the person's own config, their tools appear twice under two prefixes, and the model
    has to guess between them. List the names, never the values (they may hold tokens):
@@ -82,9 +83,9 @@ Run them in order and report one line each: ok, missing, or wrong, with the fix.
    the person's choice: remove the global copies (`claude mcp remove freecad -s user`), or keep them and
    disable the plugin's. `cadcraft-live` (`cadcraft-cli mcp --connect ...`) drives the running app: a
    different server, not a duplicate.
-9. **The print guard.** The plugin's PreToolUse hook (`hooks/scripts/guard-print.sh`) refuses a send with
-   `--yes` or `BAMBU_STUDIO_MCP_ALLOW_UNCONFIRMED` from an agent. Check `hooks/hooks.json` is present; don't
-   test it by sending anything.
+9. **The print guard.** The plugin's PreToolUse hook (`hooks/scripts/guard-print.sh`) refuses agent shell
+   commands with `--yes`, `BAMBU_STUDIO_MCP_ALLOW_UNCONFIRMED` or `BAMBU_STUDIO_MCP_CONFIRM`. Check
+   `hooks/hooks.json` is present; don't test it by sending anything.
 
 ## Report
 
@@ -93,7 +94,7 @@ A short table: check, result, fix. Then the one thing to do first. For example:
 | Check | Result | Fix |
 |-------|--------|-----|
 | Bambu Studio | 02.09.02.62, Accessibility and Screen Recording ok | - |
-| freecad MCP | fails to connect: nothing on port 9875 | Open FreeCAD, MCP Addon workbench, Start RPC Server |
+| freecad MCP | tools can't reach FreeCAD: nothing on port 9875 | Open FreeCAD, MCP Addon workbench, Start RPC Server |
 | MCP duplicates | `freecad`, `cadcraft` also in ~/.claude.json | Remove one copy (your call) |
 
 Never start, open or click anything in Bambu Studio to test it, and never send a print to test the setup.
