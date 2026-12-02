@@ -19,10 +19,11 @@ COLOUR="${COLOUR:-#000000}"
 MACHINE="Bambu Lab X2D 0.4 nozzle"
 PROCESS="${LAYER}mm Standard @BBL X2D"
 FILAMENT="Bambu PLA Basic @BBL X2D 0.4 nozzle"
+OUTDIR="${OUTDIR:-$HERE/out}"  # where the STLs are and the project goes (trays/ uses this script too)
 P="$HERE/out/presets"
 MODELS=()
 for b in $BIN; do
-  STL="$HERE/out/$b.stl"
+  STL="$OUTDIR/$b.stl"
   [ -f "$STL" ] || {
     echo "no $STL: run build.py first" >&2
     exit 1
@@ -51,7 +52,7 @@ flatten tuned \
   --set 'filament.filament_retraction_length=["0.8","0.8","0.8","3","3","3"]'
 
 NAME="${NAME:-${BIN// /+}-x$COUNT}"
-DIR="$HERE/out/slice/$NAME"
+DIR="$OUTDIR/slice/$NAME"
 rm -rf "$DIR"
 mkdir -p "$DIR"
 (cd "$DIR" && "$BS" --debug 1 --slice 0 \
@@ -82,5 +83,5 @@ python3 -I "$HERE/project_presets.py" "$T" \
   --filament "$P/stock/filament.json" "$P/tuned/filament.json" \
   --print-name "Gridfinity ${LAYER}mm (Textured PEI)" \
   --filament-name "Gridfinity PLA Basic (tuned)" >/dev/null
-cp "$T" "$HERE/out/$NAME.3mf"
+cp "$T" "$OUTDIR/$NAME.3mf"
 echo "project: out/$NAME.3mf"

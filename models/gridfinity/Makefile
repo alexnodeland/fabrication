@@ -13,6 +13,10 @@ bins: ## A bin (NX, NY, NU, MAGNETS, LIP_FIT in the environment) and its checks
 x2d: ## The X2D parts (so far the hotend and sock holders) and their checks
 	cd x2d && "$(FREECADCMD)" build.py
 
+.PHONY: trays
+trays: ## The trays and their checks
+	cd trays && "$(FREECADCMD)" build.py
+
 .PHONY: lint
 lint: ## ruff on the Python, shellcheck on the shell
 	ruff check .
@@ -23,10 +27,11 @@ scrub: ## No home folder in any tracked file, .3mf projects included (this repos
 	scripts/scrub.sh
 
 .PHONY: check
-check: lint scrub ## Lint and scrub, then every bin we use and the X2D parts, each with its checks
+check: lint scrub ## Lint and scrub, then every bin we use, the X2D parts and the trays, each with its checks
 	NU=1 $(MAKE) --no-print-directory bins
 	NU=2 $(MAKE) --no-print-directory bins
 	NU=3 $(MAKE) --no-print-directory bins
 	NX=3 NY=1 NU=3 LIP_FIT=0.10 $(MAKE) --no-print-directory bins
 	$(MAKE) --no-print-directory x2d
+	$(MAKE) --no-print-directory trays
 	@echo "check: all green"

@@ -21,6 +21,7 @@ everything below, and new X2D parts should too.
 | 1x1x2U | 18.4 mm | 12.4 mL | small parts |
 | 1x1x3U | 25.4 mm | 23 mL | small parts, the first bins |
 | 3x1x3U | 25.4 mm | 73 mL | longer things |
+| 6x5x4U tray | 32.4 mm | an organiser | trays/: three sockets that take 3U bins and still stack |
 
 Every size can be built (`NX`, `NY`, `NU`); add a row when we start using one.
 
@@ -41,7 +42,10 @@ opening, so nothing overhangs. A 1U bin is too short for the whole step, so its 
 
 ## Stacking
 
-- **Every bin has the stacking lip**, stopped at a 0.5 mm flat so it prints (2026-12-02).
+- **Every bin has the stacking lip**, stopped at a 0.5 mm flat so it prints (2026-12-02). A foot stacked in it
+  meets that flat's inner edge before the lower chamfers touch, so stacked parts sit 0.5 mm higher than on a
+  standard knife-edge lip: their bottom 0.15 above the rim, not 0.35 under it. Stack heights use that
+  (trays/build.py's `STACK_Z`).
 - **Stacked bins grip each other by friction** (2026-12-02), rather than magnets on top or a click bump. Only the lip's straight band moves in; the feet stay standard. The gap between a stacked bin's feet
   and the lip, each side, is `LIP_FIT`: the standard is 0.25, loose; **ours is 0.10**, chosen without a coupon
   because a bin that comes out loose still stacks: printing the bin wastes nothing.

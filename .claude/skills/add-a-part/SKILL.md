@@ -1,6 +1,6 @@
 ---
 name: add-a-part
-description: Add a part to this Gridfinity repository - a new bin size or variant in bins/, or a new X2D part in x2d/ - with its build, its checks, the standards, the docs and the right files committed. Use when someone asks for a new bin, size, holder or X2D part here, or to change one that exists.
+description: Add a part to this Gridfinity repository - a new bin size or variant in bins/, a tray in trays/, or a new X2D part in x2d/ - with its build, its checks, the standards, the docs and the right files committed. Use when someone asks for a new bin, size, holder or X2D part here, or to change one that exists.
 ---
 
 # Add a part
@@ -27,6 +27,13 @@ the general know-how; this is what this repository adds.
 3. Its checks: one valid solid of the right size, the lip profile, walls, the contents seating with no
    interference, a watertight STL. The build exits non-zero if any fails.
 4. A section in `x2d/README.md`, and a line in the repository README's table if it changes what `x2d/` holds.
+
+## A tray
+
+`trays/build.py` is the model: a big Gridfinity bin (feet, lip) with an organiser inside. Anything in it that
+must take a bin under a stacked tray sits on the tray's grid, never in an edge cell, and its height comes from
+`STACK_Z` (our lip's land, STANDARDS.md). Check it the way that build does: stand-in bins seated, a second tray
+stacked, both by boolean overlap.
 
 ## Before committing
 

@@ -18,6 +18,7 @@
       "Bash(make scrub)",
       "Bash(make bins)",
       "Bash(make x2d)",
+      "Bash(make trays)",
       "Bash(make help)",
       "Bash(ruff check *)",
       "Bash(shellcheck *)",

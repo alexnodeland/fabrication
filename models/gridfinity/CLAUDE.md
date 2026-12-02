@@ -9,6 +9,7 @@ that builds the part, checks it and writes STL and STEP, then sliced and printed
 | Path | What's there |
 |------|--------------|
 | `bins/` | `build.py`, the plain bin (`NX`, `NY`, `NU`, `MAGNETS`, `LIP_FIT`, `COUPON`, `MARK` in the environment); `slice.sh`, time, grams and plate projects through Bambu Studio's CLI; `out/` |
+| `trays/` | `build.py`, the 6x5x4U project tray (sockets that take 3U bins and still stack); `render/` |
 | `x2d/` | X2D parts. So far `build.py` builds the hotend and sock holders; `render/` has their Blender renders; `out/ref/` the stand-in models of the contents |
 | `STANDARDS.md` | The grid, the sizes we use, magnets, stacking, printing. A change is a dated decision |
 | `.claude/` | The fabrication plugin, permissions, and the `add-a-part` skill ([its README](.claude/README.md)) |
@@ -24,6 +25,7 @@ part here: the `add-a-part` skill.
 make check    # ruff, shellcheck, the scrub, then every bin we use and the X2D parts, each with its checks
 make bins     # one bin; NX=3 NY=1 NU=3 LIP_FIT=0.10 make bins for another
 make x2d      # the X2D parts
+make trays    # the trays
 ```
 
 `freecadcmd` may print nothing when its output goes to a file: read the project's `out/report.json`. Each build exits
