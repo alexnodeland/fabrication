@@ -4,7 +4,7 @@
 [![Built with FreeCAD](https://img.shields.io/badge/built%20with-FreeCAD%201.x-orange.svg)](https://www.freecad.org)
 [![Gridfinity](https://img.shields.io/badge/system-Gridfinity-lightgrey.svg)](https://gridfinity.xyz)
 
-![The X2D holders, loaded: three nozzle socks and two hotends](x2d-holders/render/hotend-and-sock-bins.png)
+![The X2D hotend and sock holders, loaded: three nozzle socks and two hotends](x2d/render/hotend-and-sock-bins.png)
 
 Gridfinity bins designed in code: each is a FreeCAD script that builds the part, checks it against the Gridfinity
 standard and its own fits, and writes STL and STEP. Printed on a Bambu Lab X2D, sliced by Bambu Studio's command
@@ -13,7 +13,7 @@ line. Every number has a reason, written next to it.
 | Project | What it is |
 |---------|------------|
 | [`bins/`](bins/) | Plain open bins of any size: 6 x 2 mm magnets pressed into the feet, and a stacking lip that grips the bin stacked on it |
-| [`x2d-holders/`](x2d-holders/) | Two 2x1x3U holders for Bambu Lab X2D spares: two quick-swap hotends, and three silicone nozzle socks |
+| [`x2d/`](x2d/) | Gridfinity parts for the Bambu Lab X2D and its spares. So far: 2x1x3U holders for two quick-swap hotends and three silicone nozzle socks |
 | [`STANDARDS.md`](STANDARDS.md) | What every bin here follows: the grid, the sizes we use, magnets, stacking, printing |
 
 ## Print one
@@ -30,9 +30,13 @@ for `bins/slice.sh`.
 ```sh
 make bins                                   # the default bin, 1x1x3U with magnets, and its checks
 NX=3 NY=1 NU=3 LIP_FIT=0.10 make bins       # another size and stacking fit
-make x2d                                    # the X2D holders
-make check                                  # lint, then every build with its checks
+make x2d                                    # the X2D parts
+make check                                  # lint, scrub, then every build with its checks
 ```
+
+Working on it with [Claude Code](https://claude.com/claude-code)? [`CLAUDE.md`](CLAUDE.md) and [`.claude/`](.claude/)
+set it up: the [fabrication plugin](https://github.com/alexnodeland/fabrication) for modelling, slicing and
+printing, and a skill for adding a part.
 
 Each build writes its checks to `out/report.json` and exits non-zero if any fails: the outline and lip against the
 standard, wall thicknesses, the magnet holes' grip, each STL one watertight body. `FREECADCMD` points at another

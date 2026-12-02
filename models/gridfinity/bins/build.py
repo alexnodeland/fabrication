@@ -5,7 +5,7 @@ Run headless:
     NX=2 NY=1 NU=6 freecadcmd build.py      # another size
 
 Writes out/gridfinity-bin-<NX>x<NY>x<NU>u.stl and .step, and out/report.json; exits 1 if any check fails.
-The envelope (feet, body, stacking lip) is the X2D holders' (../x2d-holders), checked there against kennetek's standard.
+The envelope (feet, body, stacking lip) is the X2D parts' (../x2d), checked there against kennetek's standard.
 """
 
 import json

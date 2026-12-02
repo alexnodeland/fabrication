@@ -28,7 +28,7 @@ freecadcmd may not print the checks when its output goes to a file: read `out/re
 
 ## The bin
 
-- **Envelope:** the Gridfinity standard, from the [X2D holders'](../x2d-holders/) checked code (kennetek's numbers): 41.5 mm a cell,
+- **Envelope:** the Gridfinity standard, from the [X2D parts'](../x2d/) checked code (kennetek's numbers): 41.5 mm a cell,
   feet 0.8/1.8/2.15, the stacking lip 0.7/1.8/1.9 stopped at a 0.5 mm flat so it prints. 1x1x3U is
   41.5 x 41.5 x 25.4 mm.
 - **Pocket:** 1.2 mm walls, the floor at 5.75 mm (above the gap between feet, for bins wider than one cell), and a

@@ -1,4 +1,9 @@
-# Gridfinity 2x1x3U holders: Bambu Lab X2D hotends and socks
+# X2D parts
+
+Gridfinity parts for the Bambu Lab X2D and its spares, built and checked by `build.py`. More will join them here;
+each follows [the standards](../STANDARDS.md).
+
+## Hotend and sock holders
 
 Two standard Gridfinity bins (2x1 footprint, 3U = 21 mm, with the standard 4.4 mm stacking lip) for the
 Bambu Lab **X2D** quick-swap hotend (the same hotend family as H2D, H2S and P2S):
@@ -13,12 +18,12 @@ Bambu Lab **X2D** quick-swap hotend (the same hotend family as H2D, H2S and P2S)
 
 Renders are in `render/`. `build.py` writes its checks to `out/report.json`.
 
-## Print
+### Print
 
 Print flat on its feet with no supports. Every cavity is open from the top, and the feet are the standard chamfered profile.
 PLA or PETG, 0.2 mm layers, 3 walls, 15 % infill. The hotend bin is plain-base (no magnet holes), per the brief.
 
-## Fit: where the numbers come from (read before trusting it)
+### Fit: where the numbers come from (read before trusting it)
 
 Nothing here was measured with calipers. All dimensions are scaled from Bambu Lab's own product photos.
 Those photos are near-orthographic, on white backgrounds, and I measured them pixel-exact:
@@ -38,7 +43,7 @@ Maxx Design's tray photo scales to about 19–19.8 mm, partly from camera perspe
 so **the coupon decides**. Lengthwise there is only 2 mm of slack. If the 49.2 mm length turns out to exclude the stub,
 the hotend is about 7 % longer and will not fit, and the coupon will show that too.
 
-## Geometry checks (`build.py` runs them on every build)
+### Geometry checks (`build.py` runs them on every build)
 
 - The Gridfinity envelope is 83.5 × 41.5 × 25.4 mm. The foot profile is 0.8/1.8/2.15 and the lip profile is 0.7/1.8/1.9 going up from the rim (checked at four heights), from
   kennetek/gridfinity-rebuilt-openscad `standard.scad`. The lip keeps a 0.5 mm flat land so it prints.
@@ -52,7 +57,7 @@ the hotend is about 7 % longer and will not fit, and the coupon will show that t
 Because the hotends stand 2 mm above the rim (still inside the lip), another bin can't stack on top while this one is loaded.
 That's the price of labels-up in 3U. The heatsink is 21.8 mm through the fins.
 
-## Change it
+### Change it
 
 Every measured or estimated number is a named parameter at the top of `build.py` (`HS_W`, `HS_D`, `SOCK_T`,
 `C_HS`, …). After printing a coupon, adjust the parameters and rebuild:

@@ -2,7 +2,8 @@
 
 What every bin in this repository follows, so bins from different days fit, stack and grip the same way. A change
 here is a decision: date it, and say why. Each project's `build.py` holds the numbers; this page says what they are
-for. The [X2D holders](x2d-holders/) came first and keep plain bottoms; [bins](bins/) follow everything below.
+for. The [X2D parts](x2d/) came first (their hotend and sock holders keep plain bottoms); [bins](bins/) follow
+everything below, and new X2D parts should too.
 
 ## The grid
 

@@ -1,7 +1,7 @@
 __pycache__/
 .DS_Store
 **/report.json
-x2d-holders/render/render.log
+x2d/render/render.log
 
 # bins/out: only the current bins and the plates we print. The rest (slicer logs, flattened Bambu presets, old
 # experiments) is rebuilt by build.py and slice.sh.
