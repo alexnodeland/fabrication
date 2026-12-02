@@ -316,7 +316,8 @@ def holder(rep, length, nx):
     rep.part(name, outside_mm=[round(gbin.x, 2), round(gbin.y, 2), round(top, 2)], length_mm=length,
              bare_wire_mm=bare, combs_x_mm=[round(x, 2) for x in combs_x], middle_combs=n_mid, gaps=len(starts),
              gap_mm=GAP, pitch_mm=PITCH, pinch_mm=PINCH, seat_z_mm=round(seat, 2), wires_per_gap=N_HOLD,
-             housing_inside_mm=round((gbin.x - length) / 2, 2), solid_cm3=round(b.Volume / 1000, 2))
+             housing_inside_mm=round((gbin.x - length) / 2, 2), solid_cm3=round(b.Volume / 1000, 2),
+             gap_y_mm=[round(g + GAP / 2, 3) for g in starts])
 
 
 def coupon(rep):

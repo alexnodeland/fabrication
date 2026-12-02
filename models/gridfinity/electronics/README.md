@@ -1,5 +1,7 @@
 # Electronics
 
+![The electronics parts, loaded: resistor bins, breadboards, jumper wires and a pin board](render/electronics.png)
+
 Gridfinity parts for an electronics bench. Each is built from scratch by a script here, sized from the parts it
 holds and from [our standards](../STANDARDS.md): standard feet, the 6 x 2 mm magnets at the outer corners, and our
 snug stacking lip (0.05 a side) on every bin.
@@ -17,10 +19,14 @@ cd electronics && freecadcmd resistors.py                   # one script; its ch
 OUTDIR="$PWD/out" BIN=gridfinity-resistors-4x2x3u ../bins/slice.sh   # time, grams and a project
 ```
 
+`render/render.py` renders them all (Blender): grey parts, blue contents.
+
 They share [`lib/gridfinity.py`](../lib/gridfinity.py): the envelope, our lip, the pocket, the magnet holes and the
 checks every part runs.
 
 ## Resistor bins
+
+![The 4x2 and 3x2 resistor bins, a few resistors in the narrow slots](render/resistors.png)
 
 Narrow slots that hold a few resistors of one value each, with a flat shelf at the back for a label. A bin stacked on
 top closes every slot, so nothing falls out when the stack is carried or tipped.
@@ -37,6 +43,8 @@ Printing (X2D, PLA, Textured PEI, CLI estimates): the 4x2 2h18, 89 g; the 3x2 1h
 
 ## Breadboard holder
 
+![Three full-size breadboards and three minis standing in the holder](render/breadboards.png)
+
 Three full-size (830-point) breadboards in long slots down the bin, and three minis (170-point) in short slots
 across its back, all standing on edge.
 
@@ -52,6 +60,8 @@ Loaded, the boards stand 60 mm (full-size) and 52 mm (minis) above the bed, so n
 Printing: 1h24, 53 g.
 
 ## Jumper wire holders
+
+![The 10 cm holder, jumpers in every third gap](render/wires.png)
 
 Holders for breadboard jumper wires ("Dupont" wires, a 2.54 mm housing at each end) in 10, 15 and 20 cm lengths.
 Each wire lies straight across the holder, sorted by colour, one colour to a gap. Combs of straight upright fins
@@ -85,6 +95,8 @@ fins' strain in `out/wires.json` are model estimates, not measurements.
 Printing: the 3x2 1h19, 39 g; the 4x2 1h46, 53 g; the 5x2 2h12, 66 g.
 
 ## Pin board
+
+![The pin board, a DIP-14 across an IC channel and three resistors on the plate](render/pinboard.png)
 
 A 2x2x2U plate for through-hole parts: resistors, diodes, LEDs, capacitors, transistors, pin headers and DIP ICs
 stand in it by their leads, pushed into slots on the 2.54 mm breadboard lattice. Its feet are standard, so it sits on
