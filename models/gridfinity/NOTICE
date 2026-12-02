@@ -15,5 +15,10 @@ with or endorsed by Bambu Lab.
 The 6x5 tray's layout follows the Rugged Ultimate MakerTray (MakerWorld model 1356496), measured from its
 file; the tray is built from scratch and uses none of its geometry.
 
+The electronics parts are built from scratch after MakerWorld models; none of their files or geometry is used:
+- the resistor bins after GigaLatte's "Resistor Bin Gridfinity 4x2 3U" (CC BY-SA) and ondrejbek's "Gridfinity
+  resistor bin" (CC0, itself a remix of Printables model 174346);
+- the breadboard holder after deloera1414's "Gridfinity 5x1 Breadboard Organizer" (CC0).
+
 bins/bambu_presets.py and bins/project_presets.py come from the fabrication plugin
 (https://github.com/alexnodeland/fabrication), MIT License, by the same author.

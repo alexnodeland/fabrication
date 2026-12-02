@@ -14,6 +14,7 @@ line. Every number has a reason, written next to it.
 |---------|------------|
 | [`bins/`](bins/) | Plain open bins of any size: 6 x 2 mm magnets pressed into the feet, and a stacking lip that grips the bin stacked on it |
 | [`trays/`](trays/) | A stackable 6x5 project tray whose Gridfinity sockets take 3U bins and still stack, after the MakerTray's layout |
+| [`electronics/`](electronics/) | An electronics bench: resistor bins with label shelves, a breadboard holder |
 | [`x2d/`](x2d/) | Gridfinity parts for the Bambu Lab X2D and its spares. So far: 2x1x3U holders for two quick-swap hotends and three silicone nozzle socks |
 | [`STANDARDS.md`](STANDARDS.md) | What every bin here follows: the grid, the sizes we use, magnets, stacking, printing |
 
@@ -33,6 +34,7 @@ make bins                                   # the default bin, 1x1x3U with magne
 NX=3 NY=1 NU=3 LIP_FIT=0.05 make bins       # another size and stacking fit
 make x2d                                    # the X2D parts
 make trays                                  # the trays
+make electronics                            # the electronics parts
 make check                                  # lint, scrub, then every build with its checks
 ```
 

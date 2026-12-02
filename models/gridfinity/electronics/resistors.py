@@ -1,9 +1,8 @@
-"""Resistor bins: Gridfinity bins of narrow slots for through-hole resistors, a blank label shelf at the back,
-and a funnel to fill a slot without spilling into the next.
+"""Resistor bins: Gridfinity bins of narrow slots for through-hole resistors, with a blank label shelf at the back.
 
     cd electronics && /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd resistors.py
 
-Writes out/gridfinity-resistors-4x2x3u, -3x2x3u and gridfinity-resistor-funnel (.stl, .step), and
+Writes out/gridfinity-resistors-4x2x3u and -3x2x3u (.stl, .step), and
 out/resistors.json with every check; exits 1 if any fails. Sized from the contents (a 1/4 W resistor, label tape)
 and our standards; see README.md.
 """
@@ -37,15 +36,6 @@ RES_L = RES_BODY_L + 2 * RES_LEAD_L
 # so a label stays under the feet of a bin stacked on top. Blank: we add our own labels.
 SHELF_D = 12.5
 SHELF_UNDER_RIM = 1.0
-
-# The funnel: a thin open shell, its spout narrower than the 4x2's slots, the flare at most 45 degrees from upright
-# so it prints without supports, standing on its spout.
-FUNNEL_WALL = 0.8  # two lines
-SPOUT = (7.0, 40.0)  # outside, across and along a slot
-SPOUT_H = 8.0
-MOUTH = (30.0, 60.0)
-FUNNEL_H = 30.0
-
 
 def resistor_standin(cx, y0, z):
     """A resistor lying along y from y0, leads straight, resting on z."""
@@ -105,36 +95,10 @@ def resistor_bin(rep, name, nx, ny, n):
              solid_cm3=round(b.Volume / 1000, 2))
 
 
-def funnel(rep):
-    name = "gridfinity-resistor-funnel"
-
-    def frustum(levels, inset):
-        secs = [gf.rrect(-(sx / 2 - inset), -(sy / 2 - inset), sx / 2 - inset, sy / 2 - inset, max(1.0, 2.0 - inset), z)
-                for (sx, sy), z in levels]
-        return Part.makeLoft(secs, True, True)
-
-    outer = frustum(((SPOUT, 0.0), (SPOUT, SPOUT_H), (MOUTH, FUNNEL_H)), 0.0)
-    # The inside runs 1 mm past both ends, so the cut opens them cleanly.
-    hole = frustum(((SPOUT, -1.0), (SPOUT, SPOUT_H), (MOUTH, FUNNEL_H), (MOUTH, FUNNEL_H + 1.0)), FUNNEL_WALL)
-    b = outer.cut(hole).removeSplitter()
-    b.translate(V(MOUTH[0] / 2, MOUTH[1] / 2, 0))
-    bb = b.BoundBox
-    rep.check(f"{name}: valid, one solid, {MOUTH[0]:.0f} x {MOUTH[1]:.0f} x {FUNNEL_H:.0f}",
-              b.isValid() and len(b.Solids) == 1 and abs(bb.ZLength - FUNNEL_H) < 0.01,
-              f"{bb.XLength:.2f} x {bb.YLength:.2f} x {bb.ZLength:.2f}")
-    flare = max((MOUTH[0] - SPOUT[0]) / 2, (MOUTH[1] - SPOUT[1]) / 2) / (FUNNEL_H - SPOUT_H)
-    narrow = min(slots(gf.Bin(nx, ny, NU), n)[2] for nx, ny, n in BINS.values())
-    rep.check(f"{name}: flare <= 45 degrees from upright, the spout fits the narrowest slot",
-              flare <= 1.0 and SPOUT[0] <= narrow - 1.0, f"{flare:.2f} out per mm up; spout {SPOUT[0]} in {narrow:.2f}")
-    gf.export(rep, name, b, OUT, name)
-    rep.part(name, outside_mm=[MOUTH[0], MOUTH[1], FUNNEL_H], spout_mm=list(SPOUT))
-
-
 def main():
     rep = gf.Report(OUT, "resistors")
     for name, (nx, ny, n) in BINS.items():
         resistor_bin(rep, name, nx, ny, n)
-    funnel(rep)
     rep.finish()
 
 
