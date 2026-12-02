@@ -25,13 +25,14 @@ channel.
 |---|---|
 | `bambu_doctor` | Versions, permissions, open instances and warnings. Read-only |
 | `bambu_instances` | The running Bambu Studio instances (one per open project) and their windows. Read-only |
-| `bambu_open` | Opens a `.3mf` and waits for its window |
+| `bambu_open` | Opens a `.3mf` and waits for its window, or uses an instance that already shows it |
 | `bambu_slice` | Slices the plate and waits until it can be printed. Returns a screenshot |
 | `bambu_status` | State, job, progress, layer and finish time from the Device tab. Read-only |
 | `bambu_snapshot` | The printer camera's picture. Restarts the live view if Bambu Studio paused it |
 | `bambu_preview` | Opens and reads the Send print job dialog, and returns a token. Sends nothing |
 | `bambu_send` | Sends the previewed job, after its checks and the person's confirmation |
 | `bambu_cancel` | Closes the Send print job dialog without sending |
+| `bambu_close` | Closes a project's window, which ends its Bambu Studio instance. Stops at any question, such as whether to save |
 
 There is no pause, stop, home or move. [Printing safely](printing-safely.md) explains how a send is guarded.
 

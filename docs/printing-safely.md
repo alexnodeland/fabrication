@@ -36,7 +36,8 @@ flowchart TD
 
 The `print-a-plate` skill runs the steps in order, and stops for the person:
 
-1. `bambu_doctor`: permissions, versions, open Bambu Studio instances.
+1. `bambu_doctor`: permissions, versions, open Bambu Studio instances. Projects that are done are closed
+   (`bambu_close`), so their windows don't stack up.
 2. `bambu_open`, then `bambu_status`. The printer must be idle, finished or canceled. Printing, preparing or paused
    means stop: a job is never queued behind another. After a finished or canceled job, its parts may still be on the
    bed.

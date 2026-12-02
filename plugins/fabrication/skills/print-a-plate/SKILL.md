@@ -20,8 +20,12 @@ that the bed is clear. Nothing else stands in for either.
 1. **`bambu_doctor`.** Both permissions true, Bambu Studio installed, and read the warnings. It lists the open
    instances: Bambu Studio runs one process per project, so with more than one open, pass `pid` or `project`
    (the window title, the file name without `.3mf`) to every call. Without it the tools refuse as AMBIGUOUS.
-2. **`bambu_open {file}`** with an absolute path. It returns the new instance's `pid`; use it from here on.
-   If it times out, Bambu Studio is probably asking something about the file. Ask the person to look; don't
+   Close the projects you're done with (`bambu_close`), such as the last plate once its print has started:
+   their windows stack at one spot, where a focus change can catch a click. Closing never touches the printer,
+   and any open project reads its status.
+2. **`bambu_open {file}`** with an absolute path. It returns the instance's `pid`; use it from here on. An
+   instance that already shows this project, opened from the file as it is now, is used again
+   (`reused: true`); one older than the file is closed first and the file opened anew. If it times out, Bambu Studio is probably asking something about the file. Ask the person to look; don't
    answer dialogs you haven't read.
 3. **`bambu_status {pid}`.** It needs an open project, so it comes after the open. The printer must be
    `idle`, `finished` or `canceled`. If it is `printing`, `preparing` or `paused`, stop: never queue a job
@@ -78,11 +82,14 @@ that the bed is clear. Nothing else stands in for either.
 - Never drive Bambu Studio around the tools: no clicks, keystrokes or Return presses of your own. Stop at any
   dialog you don't recognise and ask.
 - Pausing and stopping are the person's, on the printer or in Bambu Studio. The tools have no stop.
+- `bambu_close` stops with `DIALOG` when Bambu Studio asks something on the way out, such as whether to save.
+  That question is the person's: ask them to answer it in Bambu Studio.
 
 ## Errors
 
 | Code | Meaning | Do |
 |------|---------|----|
+| `DIALOG` (from `bambu_close`) | Bambu Studio asks something before closing | The person answers it in Bambu Studio |
 | `NO_INSTANCE`, `AMBIGUOUS` | No instance, or several | `bambu_instances`, then pass `pid` |
 | `TIMEOUT` | Window, slice or dialog never came | Look at the screenshot; ask the person |
 | `STALE` | Preview too old, used, or the dialog moved | `bambu_preview` again |
@@ -92,6 +99,6 @@ that the bed is clear. Nothing else stands in for either.
 | `DECLINED` | The person said no in the macOS dialog (shell sends) | Stop and ask |
 | `PERMISSION_*` | Accessibility or Screen Recording missing | `fabrication-doctor` |
 
-As of 2026-12-01, `bambu_status` and `bambu_snapshot` had been proven on a real print, and one send had been
-done by hand-run scripts. Open, slice, preview, cancel and send through the tools had not yet run on a real
-print: watch the first runs closely.
+As of 2026-12-02, open, status, slice, preview and send had all run through the tools on real prints
+(bambu-studio-mcp 0.3.3, the first full send approved in Claude Code), and `bambu_close` (0.4.0) had closed
+projects without a question. Watch a new version's first runs closely.
