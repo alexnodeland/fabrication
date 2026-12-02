@@ -20,8 +20,8 @@ that the bed is clear. Nothing else stands in for either.
 1. **`bambu_doctor`.** Both permissions true, Bambu Studio installed, and read the warnings. It lists the open
    instances: Bambu Studio runs one process per project, so with more than one open, pass `pid` or `project`
    (the window title, the file name without `.3mf`) to every call. Without it the tools refuse as AMBIGUOUS.
-   Close the projects you're done with (`bambu_close`), such as the last plate once its print has started:
-   their windows stack at one spot, where a focus change can catch a click. Closing never touches the printer,
+   Close the projects you're done with (`bambu_close`) before opening the next, such as the last plate once its
+   print has started: their windows stack at one spot, where a focus change can catch a click. Closing never touches the printer,
    and any open project reads its status.
 2. **`bambu_open {file}`** with an absolute path. It returns the instance's `pid`; use it from here on. An
    instance that already shows this project, opened from the file as it is now, is used again
@@ -60,10 +60,16 @@ that the bed is clear. Nothing else stands in for either.
      gives up after 2 minutes as a no.
    - The token lasts 10 minutes. After that, preview again. If anything in the new reading differs, read it
      back and get the go again.
+   - **If the dialog's slot can't be read,** a send with `expect.slots` refuses as `MISMATCH`. That is safe:
+     nothing was sent. Look at the preview's screenshot. If it plainly shows the slot you expect, say so, and the
+     person may choose either way: approve a send with `slots` and `materials` left empty (the job, printer,
+     plate, time and grams still checked), or press Send in the dialog themselves. Never drop a field from
+     `expect` without their say. (A fix to the dialog's parser is coming in bambu-studio-mcp; until then, this.)
 9. **Read the result.** The tool clicks Send once and never retries.
    - `started`: the Device tab shows the job printing or preparing.
    - `unconfirmed`: the dialog closed but the Device tab didn't show the job yet. Wait 30 s and call
-     `bambu_status`. **Never send again**: a second send can start a second job.
+     `bambu_status`. **Never send again**: a second send can start a second job. A Device tab reading
+     "Downloading...(100%)" means the printer has the file and the print is starting (2026-12-02).
    - `not-sent`: the dialog stayed open; its text is in `notices`. Tell the person, fix the cause, and start
      again from step 5, with a new go.
    - The person declined Claude Code's prompt, or (from the shell) the Mac dialog: stop and ask.
@@ -93,7 +99,7 @@ that the bed is clear. Nothing else stands in for either.
 | `NO_INSTANCE`, `AMBIGUOUS` | No instance, or several | `bambu_instances`, then pass `pid` |
 | `TIMEOUT` | Window, slice or dialog never came | Look at the screenshot; ask the person |
 | `STALE` | Preview too old, used, or the dialog moved | `bambu_preview` again |
-| `MISMATCH` | Dialog changed, or differs from `expect` | Read it back; fix the project or the expectation |
+| `MISMATCH` | Dialog changed, or differs from `expect` | Read it back; fix the project, or preview again. A slot it can't read: step 8, the person decides |
 | `PRINTER_BUSY` | A print is running, preparing or paused, or the state can't be read | Nothing can be sent: wait for `bambu_status` to say finished, then preview again |
 | `NOT_READY` | A warning in the dialog, or Send disabled | Tell the person what it says |
 | `DECLINED` | The person said no in the macOS dialog (shell sends) | Stop and ask |

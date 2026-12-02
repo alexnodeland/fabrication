@@ -17,6 +17,10 @@ to the person.
   itself after a while and then shows an old still ("Temporarily closed", "Non-live image"). Snapshot then
   presses the view's play button and waits 6 s for the stream. Check `capturedAt` is within the last minute;
   if not, call it again.
+- **A still from before the print** can come back too: a non-live picture whose `capturedAt` predates the print's
+  start (2026-12-02). Check the time against when the print started before judging a first layer from it. If it
+  stays stale, say so, and ask the person to look at the printer, or go by the status: the layer count and the
+  temperatures on its screenshot.
 - Both switch Bambu Studio to its Device tab. Tell the person if they are working in the app.
 - With several Bambu Studio instances open, pass `pid`. Every instance's Device tab shows the same printer.
 

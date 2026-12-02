@@ -102,6 +102,11 @@ halves on the left of a 256 mm bed and the small coupons in a column on the righ
    `extruder_printable_area`. On the X2D the auxiliary (right) nozzle can't reach x < 20.5 mm.
 6. Slice and assert `len(sliced_plates) == 1`.
 
+**Coupons on one plate.** Several coupons, from one project or several, print faster together: one start sequence,
+one plate to clear. Lay them out in the build as above, or give the CLI every STL with `--arrange 1` and let it place
+them, then check `sliced_plates` is one. A slice.sh can take the parts as a list: the gridfinity repository's takes
+several names in `BIN`, a `COUNT` of each, and `NAME` for the project (two coupons from two builds: 24 min, 7 g).
+
 ## Traps
 
 - **The cwd trap.** The CLI writes `result.json` into its working directory, even for `--help`. Run it in
