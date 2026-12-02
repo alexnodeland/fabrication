@@ -2,7 +2,7 @@
 
     /Applications/Blender.app/Contents/MacOS/Blender -b -P render/render.py -- [--preview] [--samples N]
 
-Writes render/tray.png (3/4, a 3U and a 1U bin in the sockets), render/stack.png (a second tray lifted above the
+Writes render/tray.png (3/4, a 3U bin in the back socket and a 1U in the front one), render/stack.png (a second tray lifted above the
 first, to show the 3U bin standing under it) and render/top.png (orthographic, the layout). Needs out/ built first
 (build.py) and the bins' STLs in ../bins/out.
 """
@@ -20,7 +20,11 @@ BINS = os.path.join(HERE, "..", "..", "bins", "out")
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAMPLES = int(argv[argv.index("--samples") + 1]) if "--samples" in argv else (32 if "--preview" in argv else 96)
 S = 0.001  # mm -> m
-PITCH, BIN_SEAT, STACK_Z = 42.0, 6.7, 28.15  # as in build.py
+import json  # noqa: E402
+
+DIMS = json.load(open(os.path.join(OUT, "report.json")))["dims"]  # where build.py put the sockets
+BIN_SEAT, STACK_Z = DIMS["bin_seat_mm"], DIMS["stack_z_mm"]
+SOCKETS = DIMS["sockets"]  # back to front
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -67,8 +71,10 @@ def load(path, material, offset=(0, 0, 0)):
 
 
 tray = load(os.path.join(OUT, "gridfinity-tray-6x5x4u.stl"), M_TRAY)
-bin3 = load(os.path.join(BINS, "gridfinity-bin-1x1x3u-mag.stl"), M_BIN, (4 * PITCH, 3 * PITCH, BIN_SEAT))
-bin1 = load(os.path.join(BINS, "gridfinity-bin-1x1x1u-mag.stl"), M_BIN, (4 * PITCH, 1 * PITCH, BIN_SEAT))
+bin3 = load(os.path.join(BINS, "gridfinity-bin-1x1x3u-mag.stl"), M_BIN,
+            (SOCKETS[0][0] + 0.25, SOCKETS[0][1] + 0.25, BIN_SEAT))
+bin1 = load(os.path.join(BINS, "gridfinity-bin-1x1x1u-mag.stl"), M_BIN,
+            (SOCKETS[2][0] + 0.25, SOCKETS[2][1] + 0.25, BIN_SEAT))
 upper = load(os.path.join(OUT, "gridfinity-tray-6x5x4u.stl"), M_TRAY, (0, 0, STACK_Z + 45.0))
 upper.hide_render = True
 
@@ -121,6 +127,6 @@ camera(Vector((0.48, -0.36, 0.30)), look=Vector((125.75, 104.75, 40)) * S, lens=
 shoot("stack.png")
 upper.hide_render = True
 bin1.hide_render = bin3.hide_render = True
-cam = camera(centre + Vector((0, 0, 0.6)), ortho=0.30)
+cam = camera(centre + Vector((0, 0, 0.6)), ortho=0.34)
 cam.rotation_euler = (0, 0, 0)
 shoot("top.png")

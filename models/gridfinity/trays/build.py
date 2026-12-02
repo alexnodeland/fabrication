@@ -2,15 +2,16 @@
 
 Run headless:
     /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd build.py
+    HOLLOW_FEET=0 freecadcmd build.py        # solid feet (heavier; the bottom grips the bed more)
 
 Writes out/gridfinity-tray-6x5x4u.stl and .step, and out/report.json; exits 1 if any check fails.
 
-The tray is itself a big Gridfinity bin: standard feet under all 30 cells (so it sits on a baseplate or on the tray
-below), a stacking lip on top (our snug fit), and a shallow organiser inside. Its layout follows the Rugged Ultimate
-MakerTray's (MakerWorld 1356496): measured from that file, rebuilt here from scratch, none of its geometry used.
-What's ours: it is 4U tall instead of 23 mm, and its three Gridfinity sockets sit on the tray's own grid one column in
-from the edge, so a 3U bin stands in a socket with its top just under the tray's lip and the next tray's foot hangs
-over it without touching.
+The tray is itself a big Gridfinity bin: Gridfinity feet underneath, our stacking lip along the sides and back, a
+shallow organiser inside. Its layout follows the Rugged Ultimate MakerTray's (MakerWorld 1356496): measured from that
+file, rebuilt here from scratch, none of its geometry used. Like it: a back row of compartments, a ridged slot, a big
+bay, a right column of three Gridfinity spots over two magnet trays, scoops at the front of the bay and the front
+magnet tray, a front wall cut down and chamfered, and a lattice in the walls. What's ours: it is 4U tall instead of
+23 mm, and its Gridfinity sockets are sunk low enough that a 3U bin stands in one under the next tray.
 """
 
 import json
@@ -46,48 +47,56 @@ RIM_Z = NU * UNIT_H  # 28.0
 LIP_TOP = RIM_Z + LIP_H  # 32.4
 LIP_FIT = float(os.environ.get("LIP_FIT", "0.10"))  # our standard stacking fit (STANDARDS.md)
 LIP_V = FOOT_BAND - LIP_FIT
-# Where the tray above sits. A standard lip comes to a knife edge and a foot seats on its chamfers 0.35 under the
-# rim; ours stops at a 0.5 mm flat land (so it prints), and a foot's top chamfer meets that land's inner edge first,
-# 0.5 higher: at the rim + 0.15. The same goes for a bin stacked in one of our bins.
-STACK_Z = RIM_Z + LIP_H - FOOT_TOP + LIP_LAND
+# Where the tray above sits: our lip stops at a 0.5 mm flat land, which a foot's top chamfer meets at the rim + 0.15
+# (STANDARDS.md).
+STACK_Z = RIM_Z + LIP_H - FOOT_TOP + LIP_LAND  # 28.15
 WALL = 2.0  # the outer wall below the rim: a tray is big, so thicker than a bin's 1.2
 FLOOR = 6.5  # the compartments' floor, as the MakerTray's (6.5 to 7.0); 1.75 over the gaps between feet
+DECK = 11.35  # the dividers' top (the MakerTray's 11.7): compartments 4.85 deep
 
-# A 3U bin stands in a socket with its top this far under the tray's lip top, so the tray above rests on the tray,
-# never on the bin, and its foot over the socket hangs in the bin's lip without touching.
+# The sockets are in the right edge column, inset from the walls like the MakerTray's spots, so they can't line up
+# with the feet of the tray above. A 3U bin in one must therefore end under that tray's bottom: its seat is sunk.
 BIN_H = 3 * UNIT_H + LIP_H  # 25.4
-STACK_GAP = 0.3
-BIN_SEAT = LIP_TOP - BIN_H - STACK_GAP  # 6.7: a bin's bottom, on the socket's floor
-DECK = BIN_SEAT + SOCKET_DEPTH  # 11.35: the sockets' top, and the dividers' (the MakerTray's are 11.7)
+BIN_CLEAR = 0.5  # between a 3U bin's top and the bottom of the tray above
+BIN_SEAT = STACK_Z - BIN_CLEAR - BIN_H  # 2.25: a bin's bottom, on the socket's floor
+SOCKET_TOP = BIN_SEAT + SOCKET_DEPTH  # 6.9
+
+# Front: the wall cut down to FRONT_H, the side walls chamfered down to it at 45 degrees, scoops behind it.
+FRONT_H = FLOOR + 8.7  # 15.2: the MakerTray's front wall is 8.7 over its floor
+FRONT_D = WALL + 3.0  # the front wall's flat top, 5 mm deep as the MakerTray's
+SCOOP_R = FRONT_H - FLOOR  # 8.7: a quarter round from the wall's top down to the floor
+
+# The wall lattice: staggered diamonds through the side and back walls, between a solid band and the lip.
+LAT_Z0, LAT_Z1 = DECK + 2.0, RIM_Z - 1.5  # 13.35 .. 26.5: under the wall's 45 degree step to the lip
+LAT_PITCH = 6.0  # along the wall; rows LAT_PITCH / 2 apart, alternate rows offset by half a pitch
+LAT_HALF = 2.2  # a diamond's half-diagonal: bars between them (6/2 - 2.2) * sqrt 2 = 1.13 mm wide
+LAT_END = 10.0  # no holes within this of a corner, or of where the side walls are chamfered down
+
+HOLLOW_FEET = os.environ.get("HOLLOW_FEET", "1") == "1"  # feet as 1.2 mm shells, open underneath (lighter)
+FOOT_SHELL = 1.2
 
 # Layout, in mm from the tray's front-left corner (x right, y back). Columns are cells 0..5, rows 0..4.
-M = 3.0  # frame between a compartment and the wall, and the dividers between compartments
-R_COMP = 3.0  # compartments' corner radius in plan
+M = 3.0  # frame and dividers
+R_COMP = 3.0
 CHAMFER = 1.5  # a 45 degree foot at each compartment's floor edge, so parts slide out
-SOCKET_COL, SOCKET_ROWS = 4, (1, 2, 3)  # one column in from the right edge, the middle three rows: on the grid,
-# a socket in an edge cell would take the whole cell and leave no wall
 IN0, IN1 = WALL + M, TRAY_X - WALL - M  # 5.0 .. 246.5
 JN0, JN1 = WALL + M, TRAY_Y - WALL - M  # 5.0 .. 204.5
-SX0, SX1 = SOCKET_COL * PITCH - 0.25, SOCKET_COL * PITCH + CELL + 0.25  # 167.75 .. 209.75: the sockets' column
-LEFT_X1 = SX0 - M  # 164.75: the left area's right edge
-COL6_X0 = SX1 + M  # 212.75: the outer column's left edge
+EDGE_GAP = 1.0  # between the sockets' well and the inside of the wall
+COL_X1 = TRAY_X - WALL - EDGE_GAP  # 248.5: the right column's outer edge
+COL_X0 = COL_X1 - PITCH  # 206.5: one 42 mm socket wide
+WELL_Y1 = TRAY_Y - WALL - EDGE_GAP  # 206.5
+SOCKETS = [(COL_X0, WELL_Y1 - (k + 1) * PITCH, COL_X1, WELL_Y1 - k * PITCH) for k in range(3)]  # back to front
+WELL = (COL_X0, SOCKETS[-1][1], COL_X1, WELL_Y1)  # 206.5, 80.5 .. 248.5, 206.5
+LEFT_X1 = COL_X0 - M  # 203.5: the main area's right edge
+MAG_TRAY_D = (WELL[1] - M - JN0 - M) / 2  # two magnet trays in front of the well
 
-
-def socket_box(row):
-    return (SX0, row * PITCH - 0.25, SX1, row * PITCH + CELL + 0.25)
-
-
-SOCKETS = [socket_box(r) for r in SOCKET_ROWS]
-BACK_ROW_Y = SOCKETS[-1][3] + M  # 170.75
-FRONT_ROW_Y = SOCKETS[0][1] - M  # 38.75
-
-# The left area keeps the MakerTray's proportions: a back row (large, 2x2 small, medium), the long slot, the big bay.
+# The main area keeps the MakerTray's proportions: a back row (large, 2x2 small, medium), the slot, the big bay.
 TOP_D, SLOT_D = 52.0, 28.0  # the MakerTray's back-row and slot depths
 TOP_Y0 = JN1 - TOP_D  # 152.5
-SLOT_Y1 = TOP_Y0 - M  # 149.5
-SLOT_Y0 = SLOT_Y1 - SLOT_D  # 121.5
-BIG_Y1 = SLOT_Y0 - M  # 118.5
-_avail = (LEFT_X1 - IN0) - 3 * M  # four across with three dividers
+SLOT_Y1 = TOP_Y0 - M
+SLOT_Y0 = SLOT_Y1 - SLOT_D
+BIG_Y1 = SLOT_Y0 - M
+_avail = (LEFT_X1 - IN0) - 3 * M
 SMALL_W = _avail / (2 + 2 * 52.0 / 34.0)  # the MakerTray's large:small widths, 52:34
 LARGE_W = SMALL_W * 52.0 / 34.0
 _x = [IN0]
@@ -104,24 +113,21 @@ COMPARTMENTS = {
     "medium": (_x[3], TOP_Y0, LEFT_X1, JN1),
     "slot": (IN0, SLOT_Y0, LEFT_X1, SLOT_Y1),
     "big": (IN0, JN0, LEFT_X1, BIG_Y1),
-    "socket-col-front": (SX0, JN0, SX1, FRONT_ROW_Y),
-    "socket-col-back": (SX0, BACK_ROW_Y, SX1, JN1),
-    "dish-back": (COL6_X0, BACK_ROW_Y, IN1, JN1),
-    "dish": (COL6_X0, SOCKETS[2][1] + M, IN1, SOCKETS[2][3] - M),
-    "outer-tray": (COL6_X0, JN0, IN1, SOCKETS[2][1]),
+    "magnet-back": (COL_X0, JN0 + MAG_TRAY_D + M, COL_X1, WELL[1] - M),
+    "magnet-front": (COL_X0, JN0, COL_X1, JN0 + MAG_TRAY_D),
 }
-DISHES = ("dish-back", "dish")
-RIDGE_R = 1.5  # two rounded ridges along the slot make three channels for screwdrivers and pens
+SCOOPED = ("big", "magnet-front")  # the compartments that meet the front
+MAGNET_TRAYS = ("magnet-back", "magnet-front")
+RIDGES, RIDGE_R, RIDGE_UP = 3, 1.2, 0.8  # low rounded ridges along the slot, as the MakerTray's
 
 # Magnets, 6 x 2 mm, as the bins' (STANDARDS.md): kennetek's hole, 8 crush ribs to 5.9 mm.
-MAG_D, MAG_T = 6.0, 2.0
 MAG_HOLE_D, MAG_DEPTH = 6.5, 2.4
 MAG_OFF = 13.0
 RIBS, RIB_IN_D, RIB_R = 8, 5.9, 0.5
 MAG_ENTRY = 0.5
-DISH_MAGNETS = 3  # under each dish, pushed up from below to sit 1 mm under its floor
-DISH_SKIN = 1.0
-DISH_PITCH = 9.5
+TRAY_MAGNETS = 3  # under each magnet tray, pushed up from below to sit 1 mm under its floor
+TRAY_SKIN = 1.0
+TRAY_MAG_PITCH = 9.5
 
 NAME = "gridfinity-tray-6x5x4u"
 REPORT = {"part": NAME, "checks": []}
@@ -167,21 +173,71 @@ def fuse_all(shapes):
     return out.removeSplitter()
 
 
-def envelope(nx, ny, rim, lip_v):
-    """Gridfinity feet under every cell, the body to the rim, and the stacking lip (straight band lip_v in)."""
-    bx, by = nx * PITCH - (PITCH - CELL), ny * PITCH - (PITCH - CELL)
-    feet = []
-    for i in range(nx):
-        for j in range(ny):
-            cell = (i * PITCH, j * PITCH, i * PITCH + CELL, j * PITCH + CELL)
-            feet.append(Part.makeLoft([inset_box(cell, ins, R_OUT, z) for ins, z in FOOT], True, True))
-    body = Part.Face(rrect(0, 0, bx, by, R_OUT, FOOT_TOP)).extrude(V(0, 0, rim - FOOT_TOP))
-    top = rim + LIP_H
-    ring = Part.Face(rrect(0, 0, bx, by, R_OUT, rim)).extrude(V(0, 0, LIP_H))
-    prof = [(LIP_IN + 0.01, rim - 0.01), (lip_v, rim + (LIP_IN - lip_v)), (lip_v, top - lip_v),
-            (LIP_LAND, top - LIP_LAND), (LIP_LAND, top + 0.1)]
-    inner = Part.makeLoft([inset_box((0, 0, bx, by), ins, R_OUT, z) for ins, z in prof], True, True)
-    return fuse_all(feet + [body, ring.cut(inner)])
+def foot(box, profile=FOOT):
+    return Part.makeLoft([inset_box(box, ins, R_OUT, z) for ins, z in profile], True, True)
+
+
+def cell_box(i, j):
+    return (i * PITCH, j * PITCH, i * PITCH + CELL, j * PITCH + CELL)
+
+
+def cell_centre(i, j):
+    return i * PITCH + CELL / 2, j * PITCH + CELL / 2
+
+
+# Under the sockets the floor is only BIN_SEAT thick and straddles the gaps between feet, so the cells under the well
+# share one merged foot: the Gridfinity profile round its outside, flat and solid underneath. Columns 4 and 5, rows 1
+# to 4: the front socket's floor reaches past row 2's front edge.
+MERGED = (4 * PITCH, 1 * PITCH, TRAY_X, TRAY_Y)
+MERGED_CELLS = {(i, j) for i in (4, 5) for j in (1, 2, 3, 4)}
+
+
+def corner_magnets():
+    """Under the feet at the tray's outer corners, as the bins'; not the back-right one, under a socket's thin floor."""
+    return [V(cell_centre(i, j)[0] + sx * MAG_OFF, cell_centre(i, j)[1] + sy * MAG_OFF, 0)
+            for i, sx in ((0, -1), (NX - 1, 1)) for j, sy in ((0, -1), (NY - 1, 1)) if (i, j) not in MERGED_CELLS]
+
+
+def tray_magnets():
+    """In a row under each magnet tray, at the centre of the foot below it, pushed up from below."""
+    out = []
+    for name in MAGNET_TRAYS:
+        x0, y0, x1, y1 = COMPARTMENTS[name]
+        i = round(((x0 + x1) / 2 - CELL / 2) / PITCH)
+        j = round(((y0 + y1) / 2 - CELL / 2) / PITCH)
+        cx, cy = cell_centre(i, j)
+        out += [V(cx + (k - (TRAY_MAGNETS - 1) / 2) * TRAY_MAG_PITCH, cy, 0) for k in range(TRAY_MAGNETS)]
+    return out
+
+
+def magnet_cells():
+    cells = set()
+    for c in corner_magnets() + tray_magnets():
+        cells.add((int(c.x // PITCH), int(c.y // PITCH)))
+    return cells
+
+
+def feet():
+    out = [foot(MERGED)]
+    for i in range(NX):
+        for j in range(NY):
+            if (i, j) in MERGED_CELLS:
+                continue
+            out.append(foot(cell_box(i, j)))
+    return out
+
+
+def hollows():
+    """1.2 mm shells: each plain foot hollowed from below, its ceiling at the foot's top, under the floor."""
+    out = []
+    for i in range(NX):
+        for j in range(NY):
+            if (i, j) in MERGED_CELLS or (i, j) in magnet_cells():
+                continue
+            prof = [(ins + FOOT_SHELL, z) for ins, z in FOOT[:-1]] + [(FOOT_SHELL, FOOT_TOP)]
+            prof = [(prof[0][0], -1.0)] + prof
+            out.append(foot(cell_box(i, j), prof))
+    return out
 
 
 def lip_inset(dz):
@@ -204,38 +260,6 @@ def magnet_hole(c, depth=MAG_DEPTH, ribbed=MAG_DEPTH):
     return fuse_all([bore.cut(fuse_all(ribs)), lead])
 
 
-def cell_centre(i, j):
-    return i * PITCH + CELL / 2, j * PITCH + CELL / 2
-
-
-def corner_magnets():
-    """Under the feet at the tray's four outer corners, as the bins'."""
-    return [V(cell_centre(i, j)[0] + sx * MAG_OFF, cell_centre(i, j)[1] + sy * MAG_OFF, 0)
-            for i, sx in ((0, -1), (NX - 1, 1)) for j, sy in ((0, -1), (NY - 1, 1))]
-
-
-def socket_magnets():
-    """Four in each socket's floor at kennetek's places, pressed in from above."""
-    out = []
-    for x0, y0, x1, y1 in SOCKETS:
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        out += [V(cx + sx * MAG_OFF, cy + sy * MAG_OFF, BIN_SEAT) for sx in (-1, 1) for sy in (-1, 1)]
-    return out
-
-
-def dish_magnets():
-    """In a row under each dish, pushed up from below through a free bore into ribs 1 mm under the floor. They go
-    at the centre of the foot under the dish, never over a gap between feet, where there is no plastic to hold them."""
-    out = []
-    for name in DISHES:
-        x0, y0, x1, y1 = COMPARTMENTS[name]
-        i = round(((x0 + x1) / 2 - CELL / 2) / PITCH)
-        j = round(((y0 + y1) / 2 - CELL / 2) / PITCH)
-        cx, cy = cell_centre(i, j)
-        out += [V(cx + (k - (DISH_MAGNETS - 1) / 2) * DISH_PITCH, cy, 0) for k in range(DISH_MAGNETS)]
-    return out
-
-
 def compartment(box):
     """A compartment's cutter: from the floor, with a 45 degree foot at its edges, up through the deck."""
     return Part.makeLoft([inset_box(box, CHAMFER, R_COMP, FLOOR), inset_box(box, 0, R_COMP, FLOOR + CHAMFER),
@@ -243,49 +267,130 @@ def compartment(box):
 
 
 def socket(box):
-    """A baseplate socket down from the deck, kennetek's profile, its top the 42 mm pitch around a cell."""
-    return Part.makeLoft([inset_box(box, ins, SOCKET_R, DECK + dz) for ins, dz in [(0.0, 1.0)] + SOCKET[:]][::-1],
-                         True, True)
+    """A baseplate socket down from SOCKET_TOP, kennetek's profile, its top the 42 mm pitch around a bin."""
+    secs = [(0.0, 0.5)] + SOCKET
+    return Part.makeLoft([inset_box(box, ins, SOCKET_R, SOCKET_TOP + dz) for ins, dz in secs][::-1], True, True)
+
+
+def front_cut():
+    """Everything over the front wall's height in front, and a 45 degree chamfer back up to the full height."""
+    rise = LIP_TOP + 2.0 - FRONT_H
+    pts = [V(0, -1.0, FRONT_H), V(0, FRONT_D, FRONT_H), V(0, FRONT_D + rise, FRONT_H + rise), V(0, -1.0, FRONT_H + rise)]
+    face = Part.Face(Part.makePolygon(pts + [pts[0]]))
+    face.translate(V(-1.0, 0, 0))
+    return face.extrude(V(TRAY_X + 2.0, 0, 0))
+
+
+def scoop(box):
+    """A quarter round behind the front wall, from its top down to the floor, across the compartment."""
+    x0, _, x1, _ = box
+    x0, x1 = x0 + R_COMP, x1 - R_COMP
+    block = Part.makeBox(x1 - x0, FRONT_D + SCOOP_R - WALL, FRONT_H - FLOOR + 0.01, V(x0, WALL, FLOOR - 0.01))
+    hollow = Part.makeCylinder(SCOOP_R, x1 - x0 + 2, V(x0 - 1, FRONT_D + SCOOP_R, FLOOR + SCOOP_R), V(1, 0, 0))
+    return block.cut(hollow)
+
+
+def diamond(c, axis):
+    """A diamond hole through a wall: a square turned 45 degrees in the wall's plane, `axis` through the wall."""
+    a = LAT_HALF
+    if axis == "x":  # through the left or right wall, the diamond in the y-z plane
+        pts = [V(0, c.y - a, c.z), V(0, c.y, c.z - a), V(0, c.y + a, c.z), V(0, c.y, c.z + a)]
+        d = V(WALL + 2.0, 0, 0)
+        shift = V(c.x - 1.0, 0, 0)
+    else:  # through the back wall, the diamond in the x-z plane
+        pts = [V(c.x - a, 0, c.z), V(c.x, 0, c.z - a), V(c.x + a, 0, c.z), V(c.x, 0, c.z + a)]
+        d = V(0, WALL + 2.0, 0)
+        shift = V(0, c.y - 1.0, 0)
+    face = Part.Face(Part.makePolygon(pts + [pts[0]]))
+    face.translate(shift)
+    return face.extrude(d)
+
+
+def lattice_holes():
+    """Staggered rows of diamonds in the left, right and back walls, clear of the corners and the front chamfer."""
+    rows = []
+    z = LAT_Z0 + LAT_HALF
+    k = 0
+    while z + LAT_HALF <= LAT_Z1 + 1e-9:
+        rows.append((z, k % 2))
+        z += LAT_PITCH / 2
+        k += 1
+    holes = []
+    side_y0 = FRONT_D + (LIP_TOP - FRONT_H) + LAT_END  # past the chamfer down to the front wall
+    for z, odd in rows:
+        y = side_y0 + odd * LAT_PITCH / 2
+        while y <= TRAY_Y - LAT_END:
+            holes += [diamond(V(0.0, y, z), "x"), diamond(V(TRAY_X - WALL, y, z), "x")]
+            y += LAT_PITCH
+        x = LAT_END + odd * LAT_PITCH / 2
+        while x <= TRAY_X - LAT_END:
+            holes.append(diamond(V(x, TRAY_Y - WALL, z), "y"))
+            x += LAT_PITCH
+    return holes, rows
 
 
 def tray():
-    env = envelope(NX, NY, RIM_Z, LIP_V)
+    body = Part.Face(rrect(0, 0, TRAY_X, TRAY_Y, R_OUT, FOOT_TOP)).extrude(V(0, 0, RIM_Z - FOOT_TOP))
+    ring = Part.Face(rrect(0, 0, TRAY_X, TRAY_Y, R_OUT, RIM_Z)).extrude(V(0, 0, LIP_H))
+    prof = [(LIP_IN + 0.01, RIM_Z - 0.01), (LIP_V, RIM_Z + (LIP_IN - LIP_V)), (LIP_V, LIP_TOP - LIP_V),
+            (LIP_LAND, LIP_TOP - LIP_LAND), (LIP_LAND, LIP_TOP + 0.1)]
+    inner = Part.makeLoft([inset_box((0, 0, TRAY_X, TRAY_Y), ins, R_OUT, z) for ins, z in prof], True, True)
+    t = fuse_all(feet() + [body, ring.cut(inner)])
     # The interior: open from the floor up, the wall stepping in at 45 degrees to the lip's opening at the rim.
     chamfer_z = RIM_Z - (LIP_IN - WALL)
     open_ = Part.makeLoft([inset_box((0, 0, TRAY_X, TRAY_Y), ins, R_OUT, z) for ins, z in
                            [(WALL, FLOOR), (WALL, chamfer_z), (LIP_IN, RIM_Z), (LIP_IN, LIP_TOP + 1.0)]], True, True)
     deck = Part.Face(inset_box((0, 0, TRAY_X, TRAY_Y), WALL, R_OUT, FLOOR)).extrude(V(0, 0, DECK - FLOOR))
-    t = env.cut(open_).fuse(deck)
-    cutters = [compartment(b) for b in COMPARTMENTS.values()] + [socket(b) for b in SOCKETS]
+    t = t.cut(open_).fuse(deck)
+    t = t.fuse([scoop(COMPARTMENTS[n]) for n in SCOOPED] + [front_block()])
+    well = Part.Face(inset_box(WELL, 0, SOCKET_R, SOCKET_TOP)).extrude(V(0, 0, DECK + 1.0 - SOCKET_TOP))
+    cutters = [compartment(b) for b in COMPARTMENTS.values()] + [socket(b) for b in SOCKETS] + [well]
     t = t.cut(fuse_all(cutters))
+    t = t.fuse([scoop(COMPARTMENTS[n]) for n in SCOOPED])  # the compartments' cutters took the scoops' ends
     x0, y0, x1, y1 = COMPARTMENTS["slot"]
     ridges = []
-    for k in (1, 2):
-        y = y0 + k * (y1 - y0) / 3
-        ridges.append(Part.makeCylinder(RIDGE_R, (x1 - x0) - 2 * (CHAMFER + 1.0), V(x0 + CHAMFER + 1.0, y, FLOOR),
-                                        V(1, 0, 0)))
+    for k in range(1, RIDGES + 1):
+        y = y0 + k * (y1 - y0) / (RIDGES + 1)
+        ridges.append(Part.makeCylinder(RIDGE_R, (x1 - x0) - 2 * (CHAMFER + 1.0),
+                                        V(x0 + CHAMFER + 1.0, y, FLOOR + RIDGE_UP - RIDGE_R), V(1, 0, 0)))
     t = t.fuse(ridges)
-    holes = [magnet_hole(c) for c in corner_magnets()]
-    flip = []
-    for c in socket_magnets():
-        h = magnet_hole(V(c.x, c.y, 0))
-        h = h.mirror(V(0, 0, 0), V(0, 0, 1))  # mouth up, going down
-        h.translate(V(0, 0, c.z))
-        flip.append(h)
-    dish_depth = FLOOR - DISH_SKIN
-    holes += [magnet_hole(c, depth=dish_depth, ribbed=MAG_DEPTH) for c in dish_magnets()]
-    return t.cut(fuse_all(holes + flip)).removeSplitter()
+    t = t.cut(front_cut())
+    holes, _ = lattice_holes()
+    t = t.cut(Part.makeCompound(holes))
+    mags = [magnet_hole(c) for c in corner_magnets()]
+    mags += [magnet_hole(c, depth=FLOOR - TRAY_SKIN, ribbed=MAG_DEPTH) for c in tray_magnets()]
+    t = t.cut(fuse_all(mags))
+    if HOLLOW_FEET:
+        t = t.cut(fuse_all(hollows()))
+    return t.removeSplitter()
 
 
-def bin_standin(i, j):
-    """A 1x1x3U bin with the standard lip, as built in ../bins: feet, body, lip, and its open top."""
-    b = envelope(1, 1, 3 * UNIT_H, FOOT_BAND - 0.25)
+def front_block():
+    """The front wall, solid from the floor to its top, across the inside, so the scoops have a wall behind them."""
+    return Part.makeBox(TRAY_X - 2 * WALL, FRONT_D - WALL, FRONT_H - FLOOR, V(WALL, WALL, FLOOR))
+
+
+def bin_standin(box):
+    """A 1x1x3U bin with the standard lip, as built in ../bins, in a socket's box: its open top included."""
     rim = 3 * UNIT_H
+    b = fuse_all([foot((0, 0, CELL, CELL)),
+                  Part.Face(rrect(0, 0, CELL, CELL, R_OUT, FOOT_TOP)).extrude(V(0, 0, rim - FOOT_TOP))])
+    ring = Part.Face(rrect(0, 0, CELL, CELL, R_OUT, rim)).extrude(V(0, 0, LIP_H))
+    lip = [(LIP_IN + 0.01, rim - 0.01), (1.9, rim + 0.7), (1.9, rim + 2.5), (LIP_LAND, rim + 3.9),
+           (LIP_LAND, rim + LIP_H + 0.1)]
+    b = b.fuse(ring.cut(Part.makeLoft([inset_box((0, 0, CELL, CELL), i, R_OUT, z) for i, z in lip], True, True)))
     pocket = Part.makeLoft([inset_box((0, 0, CELL, CELL), ins, R_OUT, z) for ins, z in
                             [(1.2, 5.75), (1.2, rim - 1.4), (LIP_IN, rim), (LIP_IN, rim + LIP_H + 1)]], True, True)
     b = b.cut(pocket)
-    b.translate(V(i * PITCH, j * PITCH, BIN_SEAT))
+    b.translate(V(box[0] + 0.25, box[1] + 0.25, BIN_SEAT))
     return b
+
+
+def probe(t, x, y0, y1, z):
+    """The solid's extent along y at (x, z), from a thin bar between y0 and y1: (ymin, ymax) or None."""
+    bar = Part.makeBox(0.1, y1 - y0, 0.02, V(x - 0.05, y0, z - 0.01))
+    c = t.common(bar)
+    return None if c.Volume < 1e-6 else (c.BoundBox.YMin, c.BoundBox.YMax)
 
 
 def main():
@@ -296,75 +401,80 @@ def main():
           and abs(bb.ZLength - LIP_TOP) < 0.01 and abs(bb.ZMin) < 1e-6 and max(bb.XLength, bb.YLength) <= 256,
           f"{bb.XLength:.2f} x {bb.YLength:.2f} x {bb.ZLength:.2f}")
 
-    dzs = (0.35, 1.5, LIP_H - LIP_V - 0.1, 3.5)
+    # The lip along the back wall, between the lattice's columns of holes (above the lattice anyway).
     errs = []
+    dzs = (0.35, 1.5, LIP_H - LIP_V - 0.1, 3.5)
     for dz in dzs:
-        inner = min(t.slice(V(0, 0, 1), RIM_Z + dz), key=lambda w: w.BoundBox.XLength)
-        errs.append(abs(inner.BoundBox.XMin - lip_inset(dz)))
-    check(f"stacking lip, straight band {LIP_V:.2f} in (fit {LIP_FIT:.2f} a side), at 4 heights", max(errs) < 0.02,
+        ext = probe(t, TRAY_X / 2, TRAY_Y - 6.0, TRAY_Y + 1.0, RIM_Z + dz)
+        errs.append(9.9 if ext is None else abs((TRAY_Y - ext[0]) - lip_inset(dz)))
+    check(f"stacking lip along the back, straight band {LIP_V:.2f} in (fit {LIP_FIT:.2f} a side)", max(errs) < 0.02,
           ", ".join(f"+{dz:.2f}:{e:.3f}" for dz, e in zip(dzs, errs)))
 
-    # Every 3U bin seats in its socket: no overlap, and resting on the floor (lowered 0.05 it would overlap).
-    bins = [bin_standin(SOCKET_COL, r) for r in SOCKET_ROWS]
+    bins = [bin_standin(b) for b in SOCKETS]
     clash = max(t.common(b).Volume for b in bins)
     rests = []
     for b in bins:
         low = b.copy()
         low.translate(V(0, 0, -0.05))
         rests.append(t.common(low).Volume)
-    check("a 3U bin seats in each socket, on its floor, touching nothing else",
+    check("a 3U bin seats in each sunk socket, on its floor, touching nothing else",
           clash < 1e-3 and min(rests) > 1e-3, f"overlap {clash:.4f} mm3; lowered 0.05: {min(rests):.2f} mm3")
     top = max(b.BoundBox.ZMax for b in bins)
-    check(f"the bin's top is {STACK_GAP} under the tray's lip top", abs(LIP_TOP - top - STACK_GAP) < 1e-6,
-          f"bin top {top:.2f}, lip top {LIP_TOP:.2f}")
+    check(f"a 3U bin's top is {BIN_CLEAR} under the next tray's bottom", abs(STACK_Z - top - BIN_CLEAR) < 1e-6,
+          f"bin top {top:.2f}, next tray from {STACK_Z:.2f}")
 
-    # The next tray stacks: it rests on this one's lip (lowered 0.05 it would overlap), and touches no bin.
     up = t.copy()
     up.translate(V(0, 0, STACK_Z))
     on_tray = up.common(t).Volume
     on_bins = max(up.common(b).Volume for b in bins)
     low = t.copy()
     low.translate(V(0, 0, STACK_Z - 0.05))
-    check("a second tray stacks on the lip, clear of the 3U bins",
-          on_tray < 0.05 and on_bins < 1e-3 and low.common(t).Volume > 0.05,
-          f"tray on tray {on_tray:.3f} mm3, on bins {on_bins:.4f} mm3, lowered 0.05: {low.common(t).Volume:.2f} mm3")
+    rest = low.common(t).Volume
+    check("a second tray stacks on the lip (sides and back), clear of the 3U bins",
+          on_tray < 0.05 and on_bins < 1e-3 and rest > 0.05,
+          f"tray on tray {on_tray:.3f} mm3, on bins {on_bins:.4f} mm3, lowered 0.05: {rest:.2f} mm3")
 
-    # Walls, floor, dividers.
-    walls = []
-    for z in (FLOOR + 0.5, (DECK + RIM_Z) / 2, RIM_Z - 1.0):
-        w = t.slice(V(0, 0, 1), z)
-        outer = max(w, key=lambda x: x.BoundBox.DiagonalLength)
-        nxt = max((x for x in w if x is not outer), key=lambda x: x.BoundBox.DiagonalLength)
-        walls.append(outer.distToShape(nxt)[0])
-    check(f"outer wall >= {WALL} all round, below the rim", min(walls[1:]) >= WALL - 1e-3,
-          ", ".join(f"{w:.2f}" for w in walls) + " mm")
-    check("floor >= 1.5 over the gaps between feet", FLOOR - FOOT_TOP >= 1.5, f"{FLOOR - FOOT_TOP:.2f} mm")
-    boxes = list(COMPARTMENTS.values()) + SOCKETS
+    # The front: cut down to FRONT_H, with a scoop behind it into the big bay and the front magnet tray.
+    mid = (COMPARTMENTS["big"][0] + COMPARTMENTS["big"][2]) / 2
+    front_top = probe(t, mid, -1.0, FRONT_D + 0.5, FRONT_H - 0.05) is not None and \
+        probe(t, mid, -1.0, FRONT_D + 0.5, FRONT_H + 0.05) is None
+    s = FRONT_D + SCOOP_R * (1 - math.cos(math.radians(45)))  # halfway round the scoop: solid under it, air over it
+    zs = FLOOR + SCOOP_R * (1 - math.sin(math.radians(45)))
+    scooped = all(probe(t, (COMPARTMENTS[n][0] + COMPARTMENTS[n][2]) / 2, s - 0.2, s + 0.2, zs - 0.5) is not None
+                  and probe(t, (COMPARTMENTS[n][0] + COMPARTMENTS[n][2]) / 2, s - 0.2, s + 0.2, zs + 0.5) is None
+                  for n in SCOOPED)
+    side = probe(t, 0.25, -1.0, TRAY_Y + 1.0, LIP_TOP - 0.3)  # the left lip's land, where the chamfer lets it start
+    check(f"front wall cut down to {FRONT_H:.1f}, sides chamfered to it, scoops into the bay and the front magnet tray",
+          front_top and scooped and side is not None and side[0] > FRONT_D + (LIP_TOP - FRONT_H) - 1.0,
+          f"the left lip starts at y {side[0] if side else 0:.1f}")
+
+    holes, rows = lattice_holes()
+    bar = (LAT_PITCH / 2 - LAT_HALF) * math.sqrt(2)
+    check(f"wall lattice: {len(holes)} diamond holes in {len(rows)} rows, bars {bar:.2f} mm wide (>= 1.0)",
+          bar >= 1.0 and len(rows) >= 3 and LAT_Z1 < RIM_Z - (LIP_IN - WALL), f"z {LAT_Z0:.2f} .. {LAT_Z1:.2f}")
+
+    boxes = list(COMPARTMENTS.values()) + [WELL]
     gaps = []
     for a in range(len(boxes)):
         for b in range(a + 1, len(boxes)):
             p, q = boxes[a], boxes[b]
             dx, dy = max(q[0] - p[2], p[0] - q[2]), max(q[1] - p[3], p[1] - q[3])
-            if max(dx, dy) >= 0:  # boxes that don't overlap: the divider between them
+            if max(dx, dy) >= 0:
                 gaps.append(max(dx, dy) if min(dx, dy) < 0 else math.hypot(dx, dy))
-    adjacent_sockets = sum(1 for g in gaps if g < 1e-6)
-    check(f"dividers >= {M} between compartments (sockets meet at a ridge, as on a baseplate)",
-          min(g for g in gaps if g > 1e-6) >= M - 1e-6 and adjacent_sockets == len(SOCKETS) - 1,
-          f"narrowest {min(g for g in gaps if g > 1e-6):.2f} mm, {adjacent_sockets} socket ridges")
-    check(f"compartments {DECK - FLOOR:.2f} deep (the MakerTray's 4.7 to 5.2)", 4.0 <= DECK - FLOOR <= 5.5,
-          f"floor {FLOOR:.2f}, deck {DECK:.2f}")
-
-    # Magnets: every hole cut, none breaking into another or through a floor.
-    holes = corner_magnets() + socket_magnets() + dish_magnets()
-    check(f"{len(holes)} magnet holes: 4 corners, 4 in each socket, {DISH_MAGNETS} under each dish",
-          len(holes) == 4 + 4 * len(SOCKETS) + DISH_MAGNETS * len(DISHES), "")
-    # Each dish magnet hole must sit inside a foot: a slice just above the tray's bottom shows the feet.
-    under = [c for c in dish_magnets()
-             if any(abs(c.x - cell_centre(i, 0)[0]) <= 17.8 - MAG_HOLE_D / 2 - MAG_ENTRY for i in range(NX))
-             and any(abs(c.y - cell_centre(0, j)[1]) <= 17.8 - MAG_HOLE_D / 2 - MAG_ENTRY for j in range(NY))]
-    check(f"dish magnets inside a foot, {DISH_SKIN} mm under the floor; socket magnets' holes end inside the foot",
-          len(under) == len(dish_magnets()) and BIN_SEAT - MAG_DEPTH > 1.0,
-          f"{len(under)}/{len(dish_magnets())} inside; socket hole bottom at {BIN_SEAT - MAG_DEPTH:.2f}")
+    check(f"dividers >= {M} between compartments and the sockets' well", min(gaps) >= M - 1e-6,
+          f"narrowest {min(gaps):.2f} mm")
+    check("floor >= 1.5 over the gaps between feet, >= 2.0 under the sockets",
+          FLOOR - FOOT_TOP >= 1.5 and BIN_SEAT >= 2.0, f"{FLOOR - FOOT_TOP:.2f}, {BIN_SEAT:.2f} mm")
+    reach = 17.8 - MAG_HOLE_D / 2 - MAG_ENTRY  # a foot's bottom is 35.6 across: a hole's mouth must sit inside it
+    inside = []
+    for c in corner_magnets() + tray_magnets():
+        i, j = int(c.x // PITCH), int(c.y // PITCH)
+        cx, cy = cell_centre(i, j)
+        if (i, j) in MERGED_CELLS or (abs(c.x - cx) <= reach and abs(c.y - cy) <= reach):
+            inside.append(c)
+    total = len(corner_magnets()) + len(tray_magnets())
+    check(f"{total} magnet holes: {len(corner_magnets())} corners, {TRAY_MAGNETS} under each magnet tray, each in "
+          f"solid plastic (never under a socket's floor)", len(inside) == total, f"hollow feet: {HOLLOW_FEET}")
 
     stl = os.path.join(OUT, NAME + ".stl")
     m = MeshPart.meshFromShape(Shape=t, LinearDeflection=0.02, AngularDeflection=0.15, Relative=False)
@@ -372,7 +482,8 @@ def main():
     check("STL one watertight body", Mesh.Mesh(stl).isSolid() and m.countComponents() == 1)
     t.exportStep(os.path.join(OUT, NAME + ".step"))
     REPORT["dims"] = {"outside_mm": [TRAY_X, TRAY_Y, LIP_TOP], "deck_mm": DECK, "floor_mm": FLOOR,
-                      "bin_seat_mm": BIN_SEAT, "stack_z_mm": STACK_Z, "solid_cm3": round(t.Volume / 1000, 1),
+                      "bin_seat_mm": BIN_SEAT, "stack_z_mm": STACK_Z, "front_h_mm": FRONT_H,
+                      "hollow_feet": HOLLOW_FEET, "solid_cm3": round(t.Volume / 1000, 1),
                       "compartments": {k: [round(v, 2) for v in b] for k, b in COMPARTMENTS.items()},
                       "sockets": [[round(v, 2) for v in b] for b in SOCKETS]}
     with open(os.path.join(OUT, "report.json"), "w") as f:
