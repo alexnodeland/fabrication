@@ -31,7 +31,7 @@ check: lint scrub ## Lint and scrub, then every bin we use, the X2D parts and th
 	NU=1 $(MAKE) --no-print-directory bins
 	NU=2 $(MAKE) --no-print-directory bins
 	NU=3 $(MAKE) --no-print-directory bins
-	NX=3 NY=1 NU=3 LIP_FIT=0.10 $(MAKE) --no-print-directory bins
+	NX=3 NY=1 NU=3 LIP_FIT=0.05 $(MAKE) --no-print-directory bins
 	$(MAKE) --no-print-directory x2d
 	$(MAKE) --no-print-directory trays
 	@echo "check: all green"

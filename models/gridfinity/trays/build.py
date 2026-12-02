@@ -48,7 +48,7 @@ TRAY_Y = NY * PITCH - (PITCH - CELL)  # 209.5
 WALL = 2.0  # the outer wall below the rim: a tray is big, so thicker than a bin's 1.2
 FLOOR = 6.5  # the compartments' floor, as the MakerTray's (6.5 to 7.0); 1.75 over the gaps between feet
 DECK = 11.35  # the dividers' top (the MakerTray's 11.7): compartments 4.85 deep
-LIP_FIT = float(os.environ.get("LIP_FIT", "0.10"))  # our standard stacking fit (STANDARDS.md)
+LIP_FIT = float(os.environ.get("LIP_FIT", "0.05"))  # our standard stacking fit (STANDARDS.md)
 LIP_V = FOOT_BAND - LIP_FIT
 # Where the tray above sits, over the rim: our lip stops at a 0.5 mm flat land, which a foot's top chamfer meets at
 # the rim + 0.15 (STANDARDS.md).

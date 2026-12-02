@@ -71,7 +71,7 @@ room for a 1U bin at most.
 | Scoops | a quarter round of 8.7 mm from the front wall's top to the floor | into the big bay and the front magnet tray |
 | Lattice | 471 diamonds, 4.4 mm across, 6 mm apart, in 5 staggered rows (z 13.35 to 31.0); bars 1.13 mm | under the wall's step to the lip, 10 mm clear of corners and the front chamfer |
 | Walls, dividers, frame | 2.0, 3.0, 3.0 mm | |
-| Stacking fit | `LIP_FIT` 0.10 a side, along the sides and back | our standard snug lip; the front is cut away |
+| Stacking fit | `LIP_FIT` 0.05 a side, along the sides and back | our standard snug lip; the front is cut away |
 | Magnets (6 x 2) | 4 under the corner feet; 4 in each socket's floor, from above; 3 under each magnet tray, from below | 22 |
 
 The back row keeps the MakerTray's 52:34 widths, in a main area 198.5 mm wide (the MakerTray's is 186.6). The slot

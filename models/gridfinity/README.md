@@ -30,7 +30,7 @@ for `bins/slice.sh`.
 
 ```sh
 make bins                                   # the default bin, 1x1x3U with magnets, and its checks
-NX=3 NY=1 NU=3 LIP_FIT=0.10 make bins       # another size and stacking fit
+NX=3 NY=1 NU=3 LIP_FIT=0.05 make bins       # another size and stacking fit
 make x2d                                    # the X2D parts
 make trays                                  # the trays
 make check                                  # lint, scrub, then every build with its checks

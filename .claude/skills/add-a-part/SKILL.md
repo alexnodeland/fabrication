@@ -12,7 +12,7 @@ the general know-how; this is what this repository adds.
 ## A bin: a size or a variant of the plain bin
 
 1. Build it from `bins/build.py`, parameters in the environment: `NX`, `NY`, `NU`, `MAGNETS`, `LIP_FIT`
-   (`cd bins && NX=2 NY=1 NU=3 LIP_FIT=0.10 freecadcmd build.py`). Read `out/report.json`: freecadcmd may not print
+   (`cd bins && NX=2 NY=1 NU=3 LIP_FIT=0.05 freecadcmd build.py`). Read `out/report.json`: freecadcmd may not print
    when its output goes to a file. Every check must pass.
 2. A new feature of the bin goes into `bins/build.py` with a check that proves it, and a dated line in
    STANDARDS.md if it changes what every bin does.

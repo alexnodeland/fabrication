@@ -14,8 +14,8 @@ bins/out/*
 !bins/out/gridfinity-bin-1x1x2u-mag.step
 !bins/out/gridfinity-bin-1x1x3u-mag.stl
 !bins/out/gridfinity-bin-1x1x3u-mag.step
-!bins/out/gridfinity-bin-3x1x3u-mag-fit0.10.stl
-!bins/out/gridfinity-bin-3x1x3u-mag-fit0.10.step
+!bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.stl
+!bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.step
 !bins/out/gridfinity-lip-coupon-fit*.stl
 !bins/out/gridfinity-bin-1x1x3u-mag-x1.3mf
 !bins/out/gridfinity-bins-1u-2u-mag-x4.3mf

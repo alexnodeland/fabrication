@@ -23,7 +23,7 @@ part here: the `add-a-part` skill.
 
 ```sh
 make check    # ruff, shellcheck, the scrub, then every bin we use and the X2D parts, each with its checks
-make bins     # one bin; NX=3 NY=1 NU=3 LIP_FIT=0.10 make bins for another
+make bins     # one bin; NX=3 NY=1 NU=3 LIP_FIT=0.05 make bins for another
 make x2d      # the X2D parts
 make trays    # the trays
 ```

@@ -59,7 +59,7 @@ One 1x1x3U magnet bin: 10.5 g, 25 min.
 | 2026-12-02 | 1x1x3U magnets #1, black | printed, 25 min, 10.49 g. The magnet fit is still to report |
 | 2026-12-02 | 1x1x3U magnets #2, black | printed, 25 min |
 | 2026-12-02 | 2x 1x1x1U + 2x 1x1x2U magnets, black, one plate | printed, 1h5m, 32.8 g |
-| 2026-12-02 | 2x 3x1x3U magnets (corners), snug lip 0.10 | printing; the test of the snug stacking fit |
+| 2026-12-02 | 2x 3x1x3U magnets (corners), snug lip 0.10 | stacked snugly, but could be snugger: our fit is now 0.05. The magnets pressed in and hold |
 
 **The magnet fit is the thing to check on the first bin.** Press a magnet in with a flat tool. Too tight (cracks the
 foot, or won't go in): lower `RIB_R`'s reach by raising `RIB_IN_D` to 5.95-6.0. Too loose (falls out upside down):

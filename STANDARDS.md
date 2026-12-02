@@ -11,7 +11,7 @@ everything below, and new X2D parts should too.
   height units, kennetek's feet and stacking lip. The **feet never change**, so every bin fits any standard
   baseplate and stacks on any standard bin.
 - **Names (bins):** `gridfinity-bin-<NX>x<NY>x<NU>u`, then `-mag` with magnet holes, then `-fit<gap>` when the lip's
-  stacking fit isn't the standard 0.25 (`gridfinity-bin-3x1x3u-mag-fit0.10`).
+  stacking fit isn't the standard 0.25 (`gridfinity-bin-3x1x3u-mag-fit0.05`).
 
 ## Sizes we use
 
@@ -48,9 +48,10 @@ opening, so nothing overhangs. A 1U bin is too short for the whole step, so its 
   standard knife-edge lip: their bottom 0.15 above the rim, not 0.35 under it. Stack heights use that
   (trays/build.py's `STACK_Z`).
 - **Stacked bins grip each other by friction** (2026-12-02), rather than magnets on top or a click bump. Only the lip's straight band moves in; the feet stay standard. The gap between a stacked bin's feet
-  and the lip, each side, is `LIP_FIT`: the standard is 0.25, loose; **ours is 0.10**, chosen without a coupon
+  and the lip, each side, is `LIP_FIT`: the standard is 0.25, loose; **ours is 0.05** (2026-12-02), chosen without a coupon
   because a bin that comes out loose still stacks: printing the bin wastes nothing.
-  **Confirmed** (2026-12-02): the first 3x1x3U pair stacks snugly at 0.10.
+  The first 3x1x3U pair, at 0.10, stacked snugly but could be snugger (2026-12-02), so we went to 0.05. **Provisional**
+  until a pair at 0.05 is stacked; at 0 the printed feet would bind.
 
 ## Printing
 
@@ -60,4 +61,4 @@ names, `COUNT` of each).
 
 ## Still to settle
 
-Nothing yet.
+- The snugger stacking fit (`LIP_FIT` 0.05): the next bins with the lip are its test.
