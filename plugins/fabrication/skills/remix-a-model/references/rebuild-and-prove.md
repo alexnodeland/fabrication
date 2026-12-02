@@ -5,12 +5,15 @@ All of this ran under freecadcmd 1.1.4 against the pcie-box source 3MF on 2026-1
 ## The source as a solid, read straight from the 3MF
 
 Copy `probe_3mf.py` beside `build.py` and import it; freecadcmd's Python has the standard library it needs. The build
-then proves the copy on every run, from the original file.
+then proves the copy on every run, from the original file. That file stays in its scratch folder, outside the project:
+the build takes its path from the environment (`REF_3MF=/path/to/scratch/model.3mf freecadcmd build.py`).
 
 ```python
 import sys
 sys.path.insert(0, HERE)
 import probe_3mf
+
+REF_3MF = os.environ["REF_3MF"]                    # the download's copy, in its scratch folder
 
 
 def source_solid(path3mf, object_id=None):

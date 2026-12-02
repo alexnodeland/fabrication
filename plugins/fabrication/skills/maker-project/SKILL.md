@@ -16,14 +16,14 @@ One folder per thing being made. Plain files, rebuilt from code: anyone can dele
   bambu_presets.py, project_presets.py   copied from the plugin, so slice.sh runs on its own
   render/         render.py and the PNGs it makes (render-and-review)
   out/            generated: STL and STEP per part, test-plate/, slice/, presets/, report.json
-  ref/            sources: the model being remixed, datasheets, measured photos
+  ref/            sources: datasheets, measured photos, links to the models it follows
   local/          private captures: photos of the printer, the bed, people's things
   README.md
 ```
 
 - `out/` is generated. Never edit it by hand.
-- `ref/` keeps where things came from. A licensed source (a MakerWorld download, say) is never published, and
-  neither is anything made from it.
+- `ref/` keeps where things came from. A downloaded model never goes in the project: it stays in its own scratch
+  folder, and what's made from it is shared only as its licence allows (`remix-a-model`).
 - `local/` is never published or shared. Camera snapshots of the printer go here.
 - A git repository is optional. Without one, the README is the record.
 

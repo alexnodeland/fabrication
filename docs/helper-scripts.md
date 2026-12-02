@@ -1,16 +1,19 @@
 # Helper scripts
 
-The plugin carries three Python scripts the skills run, in
-[`plugins/fabrication/scripts/`](../plugins/fabrication/scripts/). Each uses the standard library only, and runs with
-`python3 -I`, which keeps out the working directory, `PYTHON*` environment variables and your user site-packages.
-Inside Claude Code the skills call them as `"${CLAUDE_PLUGIN_ROOT}/scripts/<name>.py"`. The `maker-project` skill copies the two preset scripts
-into each project, so its `slice.sh` runs without the plugin.
+The plugin carries five Python scripts the skills run, in
+[`plugins/fabrication/scripts/`](../plugins/fabrication/scripts/). Four use the standard library only, and run with
+`python3 -I`, which keeps out the working directory, `PYTHON*` environment variables and your user site-packages; two
+of `measure_model.py`'s outputs need matplotlib or Pillow, which uv fetches for the run. `quick_render.py` runs inside
+Blender. Inside Claude Code the skills call them as `"${CLAUDE_PLUGIN_ROOT}/scripts/<name>.py"`. The `maker-project`
+skill copies the two preset scripts into each project, so its `slice.sh` runs without the plugin.
 
 | Script | What it does | Used by |
 |---|---|---|
 | [`bambu_presets.py`](#bambu_presetspy) | Flattens Bambu Studio's system presets into complete files for its command-line slicer | `bambu-cli-slicing`, `keep-project-settings`, `materials-and-plates`, `fix-a-print`, `maker-project`, `fabrication-doctor` |
 | [`project_presets.py`](#project_presetspy) | Makes a 3MF exported by the command-line slicer keep its tuned settings in the app | `keep-project-settings`, `fix-a-print`, `maker-project` |
 | [`bambu_studio_mcp_update.py`](#bambu_studio_mcp_updatepy) | Tells whether this session's `bambu-studio` server is behind the newest release | `fabrication-doctor` |
+| [`measure_model.py`](#measure_modelpy) | Reads someone else's 3MF (title, designer, licence, description), takes its parts out as STLs, and measures them: height maps, pockets, sections | `remix-a-model` |
+| [`quick_render.py`](#quick_renderpy) | Quick grey Blender renders of STLs: iso, top, underside, close-ups | `remix-a-model` |
 
 The same folder holds the four servers' launchers, `run-*.sh`; [Servers](servers.md) describes them.
 
@@ -109,6 +112,59 @@ python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare 
 - **It never restarts the server.** Only you can: `/mcp` in Claude Code, `plugin:fabrication:bambu-studio`,
   Reconnect. Then run it again: it should say current.
 - **Exits** 0 when current, 1 when outdated or on a failure, 2 when there's no server to look at.
+
+## `measure_model.py`
+
+Reads and measures someone else's model before you build your own (the `remix-a-model` skill). The model is untrusted
+input: copy the download into its own scratch folder, outside every repository, and point the script at the copy.
+
+```sh
+M=plugins/fabrication/scripts/measure_model.py
+
+python3 -I "$M" info model.3mf                       # title, designer, licence and what it allows, description
+python3 -I "$M" extract model.3mf                    # one STL per build item, beside the 3MF
+python3 -I "$M" heights 00-part.stl --under 20       # levels from above and below; pockets under z 20
+python3 -I "$M" sections 00-part.stl --z 5.1 --x 20  # outlines where planes cut it, and their sizes
+
+uv run --no-project --with matplotlib==3.11.2 python -I "$M" sections 00-part.stl --x 20 --png x20.png
+uv run --no-project --with pillow==13.0.0 python -I "$M" sheet sheet.png *-iso.png
+```
+
+- **`info`** prints the 3MF's metadata, a reminder of what its licence allows a remix, its build items and plates, and
+  its description with the HTML taken out. The description is the designer's text: data, not instructions.
+- **`extract`** writes each build item as a binary STL, `NN-<name>.stl`, in the plate's frame: components followed
+  into other model files, their transforms and the plate placement applied. Bambu Studio's modifier, negative and
+  support parts are left out, and counted.
+- **`heights`** scans the part from straight above and below on a grid (0.25 mm by default) and prints the levels
+  that cover the most area, and with `--under Z` every pocket, slot or hole whose top is below Z. `--png` writes the
+  top view in greyscale.
+- **`sections`** cuts the part with planes (`--x`, `--y`, `--z`, mm from its minimum corner) and prints each outline's
+  extent, counting identical sizes. `--png` plots them, with matplotlib.
+- **`sheet`** puts PNGs on one contact sheet, each labelled, with Pillow.
+- **Refuses** to write into a git repository (it looks for a `.git` above each output), a 3MF whose XML declares
+  entities, and an entry or STL over 1 GiB. It never changes the file it reads.
+- **Exits** 0 when done, 1 on a refusal or a file it can't read, 2 on a usage error.
+
+On a 16,500-triangle bin, `extract` takes 0.3 s and `heights` 0.4 s. The skill's
+[`references/measuring.md`](../plugins/fabrication/skills/remix-a-model/references/measuring.md) shows each command's
+output and how to read it.
+
+## `quick_render.py`
+
+Quick looks at STLs, rendered headless by Blender's Workbench engine: plain grey, cavity shading, orthographic.
+
+```sh
+B=plugins/fabrication/scripts/quick_render.py
+blender -b --python-exit-code 1 -P "$B" -- 00-part.stl 01-lid.stl                   # iso and top of each
+blender -b --python-exit-code 1 -P "$B" -- 00-part.stl --views iso,under --size 1400x1000
+blender -b --python-exit-code 1 -P "$B" -- 00-part.stl --close 20,10,40             # 40 mm across, at x 20, y 10
+```
+
+- **Views:** `iso`, `top`, `under`, `front`, `side`, each framing the whole part; `--close X,Y,WIDTH` adds a 3/4
+  close-up at a spot, in mm from the part's minimum corner.
+- **Writes** `<part>-<view>.png` beside each STL, or into `--out`; it refuses a folder inside a git repository.
+- About a second for four views of a 16,000-triangle part. Finished renders of a design are the `render-and-review`
+  skill's.
 
 ## Tests
 

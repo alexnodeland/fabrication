@@ -45,15 +45,19 @@ Models a part as one parametric FreeCAD script, `build.py`, run headless by `fre
 
 ### `remix-a-model`
 
-Starts a design from someone else's 3MF or STL: reads the mesh, turns it into exact feature coordinates, rebuilds it
-as parametric code, proves the copy matches the source solid for solid, then changes it, within the model's license.
+Starts a design from someone else's 3MF or STL. It copies the download to a scratch folder, reads its licence, takes
+its parts out, looks at them and measures them, then builds your own: from scratch, taking ideas and layout but no
+geometry, for anything shared; or as an exact copy for a private remix, proven solid for solid, then changed.
 
-- **Starts when** someone says "remix this", "modify this model", "make this bigger", "add a lid to this", hands over
-  a `.3mf` or `.stl`, or links a model page.
-- **Produces** the license written into the project's README; a `build.py` with the source's version and the changed
-  one; a check, kept in the build, that the copy matches the source; region checks that what should stay did.
-- **Uses** `templates/probe_3mf.py` (objects, parts, sizes and distinct vertex values out of a 3MF), FreeCAD through
-  `freecad-build`, and `references/rebuild-and-prove.md`.
+- **Starts when** someone says "remix this", "make one like this", "modify this model", "make this bigger", "add a
+  lid to this", hands over a `.3mf` or `.stl`, or links a model page.
+- **Produces** the licence written into the project's README and every measured source credited in its NOTICE;
+  measurements, STLs and renders of the source in scratch, never in the project; a `build.py` sized from standards
+  and the real contents, or, for a private copy, one with the source's version and the changed one, a check that the
+  copy matches the source, and region checks that what should stay did.
+- **Uses** the plugin's `measure_model.py` (licence, parts, height maps, pockets, sections) and `quick_render.py`
+  (quick Blender renders), `templates/probe_3mf.py` (distinct vertex values, for an exact copy), FreeCAD through
+  `freecad-build`, `references/measuring.md` and `references/rebuild-and-prove.md`.
 
 ### `design-for-fdm`
 

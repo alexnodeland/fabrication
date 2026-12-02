@@ -46,7 +46,9 @@ CADCraft (cadcraft-cli)
 Applications the skills run
   FreeCAD (freecadcmd), Blender, and Bambu Studio (including its command-line
   slicer) are installed by the user and run on their machine. The plugin
-  contains none of their code.
+  contains none of their code. The measure_model.py helper's plots and
+  contact sheet run matplotlib and Pillow, which uv fetches on the user's
+  machine for the run; the plugin contains none of their code either.
 
 Sources of numbers
   The gridfinity skill takes its baseplate, magnet and screw-hole dimensions

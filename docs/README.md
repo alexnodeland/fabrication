@@ -11,7 +11,7 @@ written to be read on GitHub. The [README](../README.md) is the short version; w
 | [Servers](servers.md) | The four MCP servers: their tools, what they need, where they come from, their pins, and how to update them |
 | [Printing safely](printing-safely.md) | Every check between "print this" and a running print, and what has run on a real print so far |
 | [A first project](a-first-project.md) | A walkthrough from an idea to a printed part, through every stage |
-| [Helper scripts](helper-scripts.md) | The preset flattener, the project-settings fixer and the update check, with their usage |
+| [Helper scripts](helper-scripts.md) | The preset flattener, the project-settings fixer, the update check, and the tools that measure and render someone else's model, with their usage |
 | [Troubleshooting](troubleshooting.md) | Servers that won't connect, add-ons, permissions, duplicate tools, slicer traps, error codes |
 
 Start with [getting started](getting-started.md), then [a first project](a-first-project.md). Before your first print,

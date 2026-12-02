@@ -137,7 +137,7 @@ The preview refuses with `PRINTER_BUSY` while a print is printing, preparing or 
 |---|---|---|
 | Design | `measure-from-photos` | Dimensions without calipers: from product photos, open models and spec drawings, each number marked measured, scaled or estimated |
 | | `freecad-build` | One parametric FreeCAD script per part, run headless: named parameters, checks, STL and STEP, a non-zero exit on any failure |
-| | `remix-a-model` | Someone else's 3MF or STL rebuilt parametrically, proven solid for solid, then changed, within its license |
+| | `remix-a-model` | Someone else's 3MF or STL measured from a scratch copy (licence, parts, heights, sections), then rebuilt from scratch, or copied exactly for a private remix and proven solid for solid |
 | | `design-for-fdm` | Printability: overhangs, holes, bridges, orientation, walls, elephant's foot, fitting the bed |
 | | `fits-and-tolerances` | Clearances that print, and coupons with the same settings before the big print |
 | | `mechanisms` | Clasps, snap fits, hinges, detents and magnet catches, with motion checks and strain estimates |
@@ -162,8 +162,10 @@ The preview refuses with `PRINTER_BUSY` while a print is printing, preparing or 
 - **`bambu_presets.py`** flattens Bambu Studio's system presets into the complete files its command-line slicer needs, with your overrides.
 - **`project_presets.py`** makes a project exported by that slicer keep its tuned settings when the app opens it.
 - **`bambu_studio_mcp_update.py`** tells whether the running bambu-studio server is behind the newest release, and fetches it.
+- **`measure_model.py`** reads someone else's 3MF (title, designer, licence, description), takes its parts out as STLs, and measures them: height maps, pockets, sections.
+- **`quick_render.py`** renders STLs in Blender for a quick look: iso, top, underside, close-ups.
 
-They're standard-library Python, run with `python3 -I`. [Helper scripts](docs/helper-scripts.md) has their usage.
+They're standard-library Python, run with `python3 -I`, except two of `measure_model.py`'s outputs (plots with matplotlib, a contact sheet with Pillow, fetched by uv) and `quick_render.py`, which runs in Blender. [Helper scripts](docs/helper-scripts.md) has their usage.
 
 ## ⚙️ Options
 
@@ -231,7 +233,7 @@ claude --plugin-dir plugins/fabrication   # load your working copy into a sessio
 - 🔌 [Servers](docs/servers.md): the four MCP servers, their tools, pins and updates.
 - 🛡️ [Printing safely](docs/printing-safely.md): every check between a request and a running print.
 - 🧱 [A first project](docs/a-first-project.md): from an idea to a printed part, step by step.
-- 🛠️ [Helper scripts](docs/helper-scripts.md): presets for the command-line slicer, and the update check.
+- 🛠️ [Helper scripts](docs/helper-scripts.md): presets for the command-line slicer, the update check, and measuring someone else's model.
 - 🩺 [Troubleshooting](docs/troubleshooting.md): servers that won't connect, add-ons, permissions, updates.
 
 ## 🤝 Contributing
