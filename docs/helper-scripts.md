@@ -168,5 +168,7 @@ blender -b --python-exit-code 1 -P "$B" -- 00-part.stl --close 20,10,40         
 
 ## Tests
 
-`tests/test_presets.py` and `tests/test_update.py` cover these scripts, and `tests/test_plugin_scripts.py` the
-launchers and the print guard. `make test` runs them.
+`tests/test_presets.py` and `tests/test_update.py` cover the preset and update scripts, `tests/test_measure_model.py`
+the measuring and rendering scripts (on a small 3MF it builds, with the plots and the contact sheet only where
+matplotlib or Pillow is installed), `tests/test_templates.py` the `freecad-build` template's STEP pin, and
+`tests/test_plugin_scripts.py` the launchers and the print guard. `make test` runs them.

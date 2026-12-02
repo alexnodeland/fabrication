@@ -36,12 +36,14 @@ Models a part as one parametric FreeCAD script, `build.py`, run headless by `fre
 
 - **Starts when** someone asks to model, design or CAD a part, write or fix a `build.py`, export STL or STEP, add a
   geometry check, or when a FreeCAD build passes when it shouldn't.
-- **Produces** `build.py` with every dimension a named parameter; STL and STEP per part in its print pose;
-  `out/report.json` with every check; meshes for the renders; exit 0 only when every check passes, 1 on a failed
-  check, 2 on an error.
+- **Produces** `build.py` with every dimension a named parameter; STL and STEP per part in its print pose, each STEP
+  with its export time pinned so a rebuild of an unchanged part changes nothing; `out/report.json` with every check,
+  deleted when a build starts; meshes for the renders; exit 0 only when every check passes, 1 on a failed check, 2 on
+  an error.
 - **Uses** FreeCAD's `freecadcmd`; `templates/build.py` (a holder with a pocket, a notch, a chamfered foot, a fit
-  coupon and 12 checks); `references/checks.md` and `references/traps.md`. The `freecad` server, when FreeCAD is
-  open, for a quick look at the result.
+  coupon and 12 checks); `references/checks.md` (including a raster test of whether a disc fits through a gap, and
+  checks proven to fail) and `references/traps.md`. The `freecad` server, when FreeCAD is open, for a quick look at
+  the result.
 
 ### `remix-a-model`
 

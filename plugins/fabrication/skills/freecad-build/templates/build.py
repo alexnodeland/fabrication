@@ -4,13 +4,15 @@ Run headless (about 2 s):
     /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd build.py
 
 It builds the part and a fit coupon, checks them, writes STL + STEP and out/report.json, and exits
-non-zero on any failed check or exception. Every dimension is a named parameter below. Say where each
-measured number came from in its comment (datasheet, calipers, photo-scaled, estimate).
+non-zero on any failed check or exception. Read out/report.json for the result: freecadcmd's stdout can
+lose lines. Every dimension is a named parameter below. Say where each measured number came from in its
+comment (datasheet, calipers, photo-scaled, estimate).
 """
 
 import json
 import math
 import os
+import re
 import sys
 import traceback
 
@@ -21,6 +23,7 @@ import Part
 V = App.Vector
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
 OUT = os.path.join(HERE, "out")
+REPORT_PATH = os.path.join(OUT, "report.json")
 os.makedirs(OUT, exist_ok=True)
 
 # ---------------------------------------------------------------------------
@@ -113,6 +116,22 @@ def mesh_of(shape, path):
     return m
 
 
+STEP_STAMP = "2000-01-01T00:00:00"
+
+
+def pin_step(path):
+    """Replace the export time in a STEP file's FILE_NAME header with STEP_STAMP, so rebuilding the same shape
+    writes the same bytes and git shows only real changes."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    head, sep, rest = data.partition(b"ENDSEC;")
+    pinned = re.sub(rb"(FILE_NAME\s*\(\s*'(?:[^']|'')*'\s*,\s*')[^']*(')",
+                    lambda m: m.group(1) + STEP_STAMP.encode() + m.group(2), head, count=1)
+    if pinned != head:
+        with open(path, "wb") as fh:
+            fh.write(pinned + sep + rest)
+
+
 # ---------------------------------------------------------------------------
 # parts
 # ---------------------------------------------------------------------------
@@ -158,6 +177,8 @@ def interference(a, b):
 
 
 def main():
+    if os.path.exists(REPORT_PATH):  # a run that dies early must not leave the last run's report to be read
+        os.remove(REPORT_PATH)
     part, item, coupon = build_part(), build_item(), build_coupon()
     check("part valid, one solid", part.isValid() and len(part.Solids) == 1, f"{part.Volume / 1000:.1f} cm3")
     check("coupon valid, one solid", coupon.isValid() and len(coupon.Solids) == 1)
@@ -183,6 +204,7 @@ def main():
 
     for name, s in poses.items():
         s.exportStep(os.path.join(OUT, name + ".step"))
+        pin_step(os.path.join(OUT, name + ".step"))
         m = mesh_of(s, os.path.join(OUT, name + ".stl"))
         ok = m.isSolid() and not m.hasNonManifolds() and m.countComponents() == 1
         check(f"{name}.stl watertight, one body", ok, f"{m.CountFacets} facets")
@@ -193,7 +215,7 @@ def main():
         "solid_volume_cm3": round(part.Volume / 1000, 2),
         "params": {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float))},
     }
-    with open(os.path.join(OUT, "report.json"), "w") as fh:
+    with open(REPORT_PATH, "w") as fh:
         json.dump(REPORT, fh, indent=2)
     fails = [c for c in REPORT["checks"] if not c["ok"]]
     print(f"\n{len(REPORT['checks']) - len(fails)}/{len(REPORT['checks'])} checks passed")
@@ -201,7 +223,8 @@ def main():
 
 
 # freecadcmd runs this file as a module named after it (so no `if __name__ == "__main__"`), and an uncaught
-# exception prints one line, runs the file a second time and still exits 0. Catch everything, flush, os._exit.
+# exception prints one line, runs the file a second time and still exits 0, so `make` carries on. sys.exit(rc)
+# does return rc, but loses the lines still buffered on stdout. Catch everything, flush, os._exit.
 try:
     rc = main()
 except Exception:
