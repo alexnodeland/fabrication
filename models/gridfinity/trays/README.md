@@ -106,4 +106,4 @@ screwdriver until it stops in the ribs, 1 mm under the tray's floor.
 |------|--------|
 | 2026-12-02 | v1: 4U, sockets one column in, an outer column of dishes, solid walls (260 g). Not printed |
 | 2026-12-02 | v2, after a review: the right column, sunk sockets over a merged foot, scoops, the cut-down front, the lattice, hollow feet (212 g). Not printed |
-| 2026-12-02 | v3, this one: Gridfinity feet under every cell, so taller (36.9 mm), sockets flush with the dividers with magnets (215 g). Not printed yet |
+| 2026-12-02 | v3, this one: Gridfinity feet under every cell, so taller (36.9 mm), sockets flush with the dividers with magnets (215 g). Printing from 17:37 in marble PLA (the project's colour `#E8E0D8` maps it to that spool), lip fit 0.05 |
