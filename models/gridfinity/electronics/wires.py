@@ -29,17 +29,18 @@ import gridfinity as gf  # noqa: E402
 V = App.Vector
 OUT = os.path.join(HERE, "out")
 
-# The contents (estimated: 26-28 AWG jumpers and 2.54 mm pin housings, no wire measured yet).
+# The contents. The wire's diameter and the housing's section are estimated (26-28 AWG jumpers, 2.54 mm housings).
 WIRE_D = 1.2  # insulation across, nominal
 WIRE_D_MIN, WIRE_D_MAX = 1.0, 1.4  # the range we design for
-HOUSING_W, HOUSING_L = 2.6, 14.0  # a housing's square section and length (male pins add about 6 more)
-# A length is measured housing tip to housing tip (our assumption): the bare wire is 28 mm shorter. If a seller means
-# the wire alone, the bare wire is 28 mm longer: the combs still sit inside it, and the housings come nearer the ends.
+# A jumper's length is the wire alone, and each plug adds about half an inch, pins included (measured with a ruler,
+# 2026-12-02): a 20 cm jumper is 225.4 mm tip to tip.
+HOUSING_W, HOUSING_L = 2.6, 12.7
 
-# The holders: (nominal length, cells across). Two cells deep: the combs run along the depth. The cells across hold
-# the whole wire, housings included (2026-12-02): nothing hangs past the ends, so any bin can stand beside one.
+# The holders: (wire length, cells across). Two cells deep: the combs run along the depth. The cells hold the wire
+# and the combs; the plugs reach the ends, or past them by up to PLUG_PAST_MAX (the smaller sizes, chosen
+# 2026-12-02): the cell beyond each end must stay clear of anything taller than the plate.
 HOLDERS = [(100.0, 3), (150.0, 4), (200.0, 5)]
-END_CLEAR = 1.0  # at least this between a housing's tip and the bin's end
+PLUG_PAST_MAX = 8.5  # a plug's tip at most this past the bin's end
 NY = 2
 
 # The comb. Fins are straight and upright, thin across the comb (y), COMB_T long along the wire (x).
@@ -231,7 +232,8 @@ def standin_check(rep, title, b, shapes):
 def holder(rep, length, nx):
     gbin = gf.Bin(nx, NY, 1, lip=False)  # for its feet, outline and corner magnets; no rim and no lip
     name = f"gridfinity-wires-{length / 10:.0f}cm-{nx}x{NY}"
-    bare = length - 2 * HOUSING_L
+    bare = length  # the wire alone
+    tip = length + 2 * HOUSING_L  # plug tip to plug tip
     span = bare - 2 * MARGIN  # the outer combs' outsides
     cx = gbin.x / 2
     outer = [cx - span / 2, cx + span / 2 - COMB_T]
@@ -252,11 +254,13 @@ def holder(rep, length, nx):
 
     gf.check_solid(rep, name, b, gbin.x, gbin.y, top)
     check_feet(rep, name, b, gbin)
-    # The cells hold the whole wire, housings included, and the combs clear the corner radius.
-    inside = (gbin.x - length) / 2
-    rep.check(f"{name}: {nx} cells across hold the whole {length:.0f} mm wire, housings >= {END_CLEAR} inside the ends",
-              inside >= END_CLEAR and outer[0] >= gf.R_OUT - 1e-9 and gbin.x - (outer[1] + COMB_T) >= gf.R_OUT - 1e-9,
-              f"housing tips {inside:.2f} inside each end; combs {outer[0]:.2f} in ({span:.1f} outside to outside)")
+    # The cells hold the wire and the combs, clear of the corner radius; the plugs reach at most PLUG_PAST_MAX past.
+    past = (tip - gbin.x) / 2
+    rep.check(f"{name}: {nx} cells across hold the {length:.0f} mm wire; its plugs ({tip:.1f} tip to tip) reach at most "
+              f"{PLUG_PAST_MAX} past the ends",
+              bare <= gbin.x and past <= PLUG_PAST_MAX and outer[0] >= gf.R_OUT - 1e-9
+              and gbin.x - (outer[1] + COMB_T) >= gf.R_OUT - 1e-9,
+              f"plug tips {past:+.2f} past each end; combs {outer[0]:.2f} in ({span:.1f} outside to outside)")
     pinch_w, plain_w = check_combs(rep, name, b, combs_x, seat, starts, 0.0, pinched)
     rep.check(f"{name}: the outer combs' pinch, {PINCH} on the solid, holds the thinnest wire ({WIRE_D_MIN}) and lets "
               f"the thickest ({WIRE_D_MAX}) past (>= {PINCH_FRAC:.0%} of it); middle combs plain",
@@ -313,10 +317,10 @@ def holder(rep, length, nx):
     gf.export(rep, name, b, OUT, name)
     check_overhangs(rep, name, os.path.join(OUT, name + ".stl"), gf.FLOOR_Z,
                     (0.0, gf.MAG_ENTRY, gf.MAG_DEPTH, gf.FOOT_TOP))
-    rep.part(name, outside_mm=[round(gbin.x, 2), round(gbin.y, 2), round(top, 2)], length_mm=length,
+    rep.part(name, outside_mm=[round(gbin.x, 2), round(gbin.y, 2), round(top, 2)], length_mm=round(tip, 2),
              bare_wire_mm=bare, combs_x_mm=[round(x, 2) for x in combs_x], middle_combs=n_mid, gaps=len(starts),
              gap_mm=GAP, pitch_mm=PITCH, pinch_mm=PINCH, seat_z_mm=round(seat, 2), wires_per_gap=N_HOLD,
-             housing_inside_mm=round((gbin.x - length) / 2, 2), solid_cm3=round(b.Volume / 1000, 2),
+             plug_past_end_mm=round(past, 2), solid_cm3=round(b.Volume / 1000, 2),
              gap_y_mm=[round(g + GAP / 2, 3) for g in starts])
 
 

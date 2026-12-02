@@ -9,7 +9,7 @@ snug stacking lip (0.05 a side) on every bin.
 | Script | Builds |
 |--------|--------|
 | `resistors.py` | Resistor bins, 4x2x3U (15 slots) and 3x2x3U (7 slots), with a blank label shelf |
-| `breadboards.py` | A 1x5x3U holder for three full-size and three mini breadboards on edge |
+| `breadboards.py` | A 1x5x3U holder for two full-size and two mini breadboards on edge, with spare slots |
 | `wires.py` | Jumper wire holders for 10, 15 and 20 cm wires (3x2, 4x2, 5x2), and a coupon for their grip |
 | `pinboard.py` | A 2x2x4U pin board that stores through-hole parts by their leads, and a coupon for its slot width |
 
@@ -48,16 +48,18 @@ Printing (X2D, PLA, Textured PEI, CLI estimates): the 4x2 2h20, 90 g; the 3x2 1h
 
 ## Breadboard holder
 
-![Three full-size breadboards and three minis standing in the holder](render/breadboards.png)
+![Two full-size breadboards and two minis standing in the holder](render/breadboards.png)
 
-Three full-size (830-point) breadboards in long slots down the bin, and three minis (170-point) in short slots
-across its back, all standing on edge.
+Two full-size (830-point) breadboards in long slots down the bin, and two minis (170-point) in short slots across
+its back, all standing on edge. Ours are just under half an inch thick, so three don't fit across one cell; the room
+left over in each section is a narrow spare slot, for tweezers or a bundle of jumpers.
 
 | What | Value | Why |
 |------|-------|-----|
 | Size | 1x5x3U, 41.5 x 209.5 x 25.4 mm | the boards' length fits five cells |
-| Long slots | 3, 11.30 wide, 166.1 long | a full-size board, 165.1 x 54.6 x 10 with its backing (estimated), 0.5 clear at each end |
-| Short slots | 3, 11.53 wide, 36.3 long | a mini, 46.5 x 34.5 x 10 (estimated), stands on its short side |
+| Long slots | 2, 13.5 wide, 166.1 long | a full-size board: 6.5 in (165.1) long and 12.5 thick with its backing (measured with a ruler), 54.6 tall (estimated); 1.0 of play, 0.5 clear at each end |
+| Short slots | 2, 13.5 wide, 36.3 long | a mini, 46.5 x 34.5 (estimated), as thick as the full-size; it stands on its short side |
+| Spare slots | 6.9 wide between the long ones, 7.6 at the back | what the boards leave over |
 | Slots laid out | in the opening at the rim | the narrowest place: under it the wall steps in to the lip at 45 degrees |
 | Dividers | 1.2 mm, up to the rim | |
 
@@ -71,19 +73,20 @@ Printing: 1h24, 53 g.
 Holders for breadboard jumper wires ("Dupont" wires, a 2.54 mm housing at each end) in 10, 15 and 20 cm lengths.
 Each wire lies straight across the holder, sorted by colour, one colour to a gap. Combs of straight upright fins
 hold each wire near both ends; a detent near the top of each fin narrows its gap to a pinch, so a wire pushed past it
-stays put, even upside down. Each holder takes the whole wire, housings included, so any bin can stand beside it.
+stays put, even upside down. Each holder takes the whole wire; the plugs reach the ends, or a little past them, so
+keep the cell beyond each end clear of anything taller than the holder's plate.
 
 **Print the coupon first** (`gridfinity-wires-coupon`, 1.2 g, 11 min): it settles the pinch.
 
 | What | Value | Why |
 |------|-------|-----|
-| Holders | 10 cm: 3x2, 15 cm: 4x2, 20 cm: 5x2; 19.7 mm tall | the whole wire inside, the housings' tips 12.75 / 8.75 / 4.75 in from the ends |
-| Wire | 1.2 mm insulation (designed for 1.0 to 1.4), housings 2.6 x 2.6 x 14 | estimated: 26-28 AWG jumpers |
-| Length | housing tip to housing tip | assumed |
+| Holders | 10 cm: 3x2, 15 cm: 4x2, 20 cm: 5x2; 19.7 mm tall | the wire inside; the plug tips at the ends (10 cm), 4.0 and 8.0 past them (15, 20 cm) |
+| Wire | 1.2 mm insulation (designed for 1.0 to 1.4), housings 2.6 x 2.6 | estimated: 26-28 AWG jumpers |
+| Length | the wire alone; each plug adds 12.7, pins included | measured with a ruler: a 20 cm jumper is 225.4 tip to tip |
 | Gaps | 27 per comb, 1.8 wide, 3.0 pitch; 5 wires each | one colour of a 40-wire ribbon (10 colours x 4) and a spare; the pitch at least a housing's width |
 | Pinch | 0.9 (provisional) | under the thinnest wire, at least 60 % of the thickest |
 | Fins | 1.2 thick, a 45 degree detent, 0.8 at the tip | prints without supports |
-| Combs | 6 mm inside the housings; plain middle combs at most 60 mm apart | room for a gap's housings to fan out |
+| Combs | 6 mm inside the housings; plain middle combs at most 60 mm apart (1, 2 and 3 of them) | room for a gap's housings to fan out |
 | Gap bottoms | z 10.25 | a gap's fanned housings clear the plate |
 | Base | standard feet, a plate, 4 corner magnets, no lip | the combs stand above any rim |
 
@@ -97,7 +100,7 @@ gap mark its pinch: 1 dot = 0.7, 2 = 0.8, 3 = 0.9, 4 = 1.0. With the thinnest an
 Then set `PINCH` to the winner; if the roots crack, a taller `HOLD_H` softens the fins. The grip forces and the
 fins' strain in `out/wires.json` are model estimates, not measurements.
 
-Printing: the 3x2 1h19, 39 g; the 4x2 1h46, 53 g; the 5x2 2h12, 66 g.
+Printing: the 3x2 1h30, 42 g; the 4x2 1h56, 56 g; the 5x2 2h23, 69 g.
 
 ## Pin board
 

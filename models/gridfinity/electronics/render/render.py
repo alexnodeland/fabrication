@@ -97,18 +97,22 @@ if load("gridfinity-resistors-4x2x3u", RES4):
         rod(2.5, 6.5, (cx, 1.5 + 31.25, FLOOR_Z + 1.25))
     loaded.append("resistors")
 load("gridfinity-resistors-3x2x3u", RES3)
-if load("gridfinity-breadboards-1x5x3u", BREAD):
-    # The build's slot layout: three long slots from the front, three short ones across the back.
-    for k in range(3):
-        block((10.0, 165.1, 54.6), (BREAD[0] + 2.6 + 0.65 + k * 12.5, BREAD[1] + 3.1, FLOOR_Z))
-        block((34.5, 10.0, 46.5), (BREAD[0] + 3.5, BREAD[1] + 170.3 + 0.77 + k * 12.73, FLOOR_Z))
+report = os.path.join(OUT, "breadboards.json")
+if load("gridfinity-breadboards-1x5x3u", BREAD) and os.path.exists(report):
+    # A board standing in the middle of each of the build's slots: long ones from the front, short ones at the back.
+    bb = json.load(open(report))["parts"]["gridfinity-breadboards-1x5x3u"]
+    for x0, y0, x1, y1 in bb["long_slots"]:
+        block((12.5, 165.1, 54.6), (BREAD[0] + (x0 + x1) / 2 - 6.25, BREAD[1] + (y0 + y1) / 2 - 82.55, FLOOR_Z))
+    for x0, y0, x1, y1 in bb["short_slots"]:
+        block((34.5, 12.5, 46.5), (BREAD[0] + (x0 + x1) / 2 - 17.25, BREAD[1] + (y0 + y1) / 2 - 6.25, FLOOR_Z))
     loaded.append("breadboards")
 
 report = os.path.join(OUT, "wires.json")
 if os.path.exists(report) and load("gridfinity-wires-10cm-3x2", WIRES):
     # Jumpers in every third gap, housing tip to housing tip, centred: the build's own gap positions and seat.
-    w = json.load(open(report))["parts"]["gridfinity-wires-10cm-3x2"]
-    length, bare, seat = w["length_mm"], w["bare_wire_mm"], w["seat_z_mm"]
+    parts = json.load(open(report))["parts"]
+    w = parts["gridfinity-wires-10cm-3x2"]
+    bare, seat, plug = w["bare_wire_mm"], w["seat_z_mm"], parts["design"]["housing_mm"][2]
     cx = WIRES[0] + w["outside_mm"][0] / 2
     for k, gy in enumerate(w["gap_y_mm"]):
         if k % 3:
@@ -118,8 +122,8 @@ if os.path.exists(report) and load("gridfinity-wires-10cm-3x2", WIRES):
                                             rotation=(0, math.radians(90), 0))
         bpy.context.object.data.materials.append(M_THING)
         for sx in (-1, 1):
-            hx = cx + sx * (bare / 2 + 7.0)
-            block((14.0, 2.6, 2.6), (hx - 7.0, y - 1.3, z - 1.3))
+            hx = cx + sx * (bare / 2 + plug / 2)
+            block((plug, 2.6, 2.6), (hx - plug / 2, y - 1.3, z - 1.3))
     loaded.append("wires")
 
 report = os.path.join(OUT, "pinboard.json")
