@@ -4,6 +4,9 @@ __pycache__/
 x2d/render/render.log
 trays/render/render.log
 trays/out/slice/
+electronics/out/*.json
+electronics/out/*.log
+electronics/out/slice/
 
 # bins/out: only the current bins and the plates we print. The rest (slicer logs, flattened Bambu presets, old
 # experiments) is rebuilt by build.py and slice.sh.

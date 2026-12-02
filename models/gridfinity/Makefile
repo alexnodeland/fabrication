@@ -20,6 +20,11 @@ trays: ## The trays and their checks
 	cd trays && "$(FREECADCMD)" build.py
 	python3 scripts/pin_step.py trays/out
 
+.PHONY: electronics
+electronics: ## The electronics parts (so far the resistor bins and their funnel) and their checks
+	cd electronics && "$(FREECADCMD)" resistors.py
+	python3 scripts/pin_step.py electronics/out
+
 .PHONY: lint
 lint: ## ruff on the Python, shellcheck on the shell
 	ruff check .
@@ -30,11 +35,12 @@ scrub: ## No home folder in any tracked file, .3mf projects included (this repos
 	scripts/scrub.sh
 
 .PHONY: check
-check: lint scrub ## Lint and scrub, then every bin we use, the X2D parts and the trays, each with its checks
+check: lint scrub ## Lint and scrub, then every bin we use, the X2D parts, the trays and the electronics parts, each with its checks
 	NU=1 $(MAKE) --no-print-directory bins
 	NU=2 $(MAKE) --no-print-directory bins
 	NU=3 $(MAKE) --no-print-directory bins
 	NX=3 NY=1 NU=3 LIP_FIT=0.05 $(MAKE) --no-print-directory bins
 	$(MAKE) --no-print-directory x2d
 	$(MAKE) --no-print-directory trays
+	$(MAKE) --no-print-directory electronics
 	@echo "check: all green"
