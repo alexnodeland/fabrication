@@ -455,7 +455,7 @@ def main():
         if "views" in WHAT:
             views(m)
     if "drawer" in WHAT:
-        for place in CAT["drawer"]["places"]:
+        for place in [pl for c in CAT["collections"] if c.get("drawer") for pl in c["drawer"]["places"]]:
             mid, vid = place["variant"].split("/")
             if not ONLY or mid in ONLY:
                 m = next(x for x in CAT["models"] if x["id"] == mid)

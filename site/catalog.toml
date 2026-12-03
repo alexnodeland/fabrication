@@ -18,7 +18,7 @@ name = "make"
 url = "https://make.alexnodeland.com/"
 repo = "alexnodeland/make"
 branch = "main"
-description = "Gridfinity bins, trays and holders, each designed in code: a FreeCAD script that builds the part, checks it against the standard and its own fits, and writes STL, STEP and a ready-to-print Bambu Studio project."
+description = "Organizers, storage, holders and printer parts, each designed in code: a script that builds the part, checks it against its standard and its own fits, and writes STL, STEP and a ready-to-print Bambu Studio project."
 
 # One look for every picture and the 3D view: grey parts, blue stand-ins for what they hold (a pair that stays apart
 # for red-green colour blindness).
@@ -34,29 +34,27 @@ plate = "Textured PEI"
 material = "PLA"
 settings = "210 °C (215 for the first layer), the bed at 65 °C, 0.20 mm layers, 3 walls, 15 % infill."
 
-[[families]]
-id = "bins"
-title = "Bins"
-blurb = "Plain open bins in any size, with corner magnets and a stacking lip that grips the bin above."
+# Collections: sets of models that work together, each with a page of its own (what it is, what it follows, its
+# families) and, for a grid system, a drawer of every part at true scale. Every family belongs to one collection.
+[[collections]]
+id = "gridfinity"
+title = "Gridfinity"
+blurb = "Bins, trays and holders on Gridfinity's 42 mm grid: they drop into any Gridfinity baseplate, hold magnets in their feet and stack with our snug lip."
+image = "tray-6x5"
+credits = ["gridfinity", "kennetek"]
+description = """
+[Gridfinity](https://gridfinity.xyz) is Zack Freedman's open storage system: bins on a 42 mm grid, with feet that
+drop into a baseplate and a lip on top that takes the bin stacked on them. Ours keep its envelope exactly (the feet,
+the lip and the magnet holes follow kennetek's gridfinity-rebuilt-openscad), so they fit any Gridfinity baseplate and
+stack on any Gridfinity bin.
 
-[[families]]
-id = "trays"
-title = "Trays"
-blurb = "Organiser trays that sit on a baseplate, take bins in their sockets and stack."
+What's ours is written down in the standards: a snugger stacking lip, 6 × 2 mm magnets pressed into the outer corners,
+feet that are always solid, and the sizes we use.
+"""
 
-[[families]]
-id = "electronics"
-title = "Electronics"
-blurb = "An electronics bench: resistors, breadboards, jumper wires and through-hole parts, each held by what it is."
-
-[[families]]
-id = "x2d"
-title = "X2D parts"
-blurb = "Holders for the Bambu Lab X2D's quick-swap hotends and nozzle socks."
-
-# The library as one drawer: every part from above, at true scale, on a baseplate of `cols` x `rows` cells. Each place
-# is a variant (model/variant) and its top-left cell, counted from 0.
-[drawer]
+# The collection as one drawer: every part from above, at true scale, on a baseplate of `cols` x `rows` cells. Each
+# place is a variant (model/variant) and its top-left cell, counted from 0.
+[collections.drawer]
 cols = 12
 rows = 8
 places = [
@@ -77,6 +75,30 @@ places = [
 ]
 
 # ---------------------------------------------------------------------------------------------------------- bins --
+
+[[families]]
+id = "bins"
+collection = "gridfinity"
+title = "Bins"
+blurb = "Plain open bins in any size, with corner magnets and a stacking lip that grips the bin above."
+
+[[families]]
+id = "trays"
+collection = "gridfinity"
+title = "Trays"
+blurb = "Organiser trays that sit on a baseplate, take bins in their sockets and stack."
+
+[[families]]
+id = "electronics"
+collection = "gridfinity"
+title = "Electronics"
+blurb = "An electronics bench: resistors, breadboards, jumper wires and through-hole parts, each held by what it is."
+
+[[families]]
+id = "x2d"
+collection = "gridfinity"
+title = "X2D parts"
+blurb = "Holders for the Bambu Lab X2D's quick-swap hotends and nozzle socks."
 
 [[models]]
 id = "bin"

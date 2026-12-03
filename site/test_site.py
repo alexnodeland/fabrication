@@ -206,8 +206,23 @@ class Catalog(unittest.TestCase):
                     self.assertGreater(info["seconds"], 0)
                     self.assertGreater(info["grams"], 0)
 
+    def test_collections(self):
+        """Every family belongs to a collection, and every collection has families and a picture."""
+        ids = {c["id"] for c in CAT["collections"]}
+        for f in CAT["families"]:
+            self.assertIn(f.get("collection"), ids, f["id"])
+        for c in CAT["collections"]:
+            self.assertTrue(any(f["collection"] == c["id"] for f in CAT["families"]), c["id"])
+            self.assertIn(c["image"], {m["id"] for m in CAT["models"]})
+            self.assertTrue(c["blurb"].strip() and c["description"].strip())
+
     def test_drawer(self):
-        d, taken = CAT["drawer"], {}
+        for c in CAT["collections"]:
+            if "drawer" in c:
+                self.drawer(c["drawer"])
+
+    def drawer(self, d):
+        taken = {}
         models = {m["id"]: m for m in CAT["models"]}
         for place in d["places"]:
             mid, vid = place["variant"].split("/")
@@ -228,7 +243,7 @@ class Built(unittest.TestCase):
 
     def test_pages_exist(self):
         for rel in ["index.html", "standards/index.html", "about/index.html", "404.html", "data/catalog.json"] + [
-                "parts/%s/index.html" % m["id"] for m in CAT["models"]]:
+                "parts/%s/index.html" % m["id"] for m in CAT["models"]] + ["%s/index.html" % c["id"] for c in CAT["collections"]]:
             self.assertTrue((OUT / rel).is_file(), rel)
         self.assertEqual((OUT / "CNAME").read_text().strip(), CAT["site"]["url"].split("//")[1].strip("/"))
         self.assertIn('<base href="/">', (OUT / "404.html").read_text(encoding="utf-8"))
