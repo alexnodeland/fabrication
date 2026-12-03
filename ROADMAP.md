@@ -43,6 +43,12 @@ model that shares its numbers, held to it by a parity test. With Manifold we kee
 segment count on every circle that must fit another, faces that meet pushed 0.01 mm into each other, and collapsed
 triangles dropped before an STL is written. Until a model matches, its FreeCAD build stays the reference.
 
+## The portal and the standards (decided, 2026-12-03)
+
+The website becomes the documentation portal for the whole workshop, built with Astro and Starlight, and our
+standards become data every build, skill and page reads, with local settings in config files templated here. The
+plan, and the order it lands in: [docs/design/portal-and-standards.md](docs/design/portal-and-standards.md).
+
 ## 3. The library, ported, and builders on the website
 
 The shared shapes first: the Gridfinity envelope and our lip, magnet holes with crush ribs, the window-clipped
