@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-TEMPLATE = (Path(__file__).resolve().parent.parent / "plugins" / "fabrication" / "skills" / "freecad-build"
+TEMPLATE = (Path(__file__).resolve().parent.parent / "plugins" / "workshop" / "skills" / "freecad-build"
             / "templates" / "build.py")
 
 STEP = """ISO-10303-21;

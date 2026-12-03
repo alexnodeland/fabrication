@@ -103,7 +103,7 @@ that the bed is clear. Nothing else stands in for either.
 | `PRINTER_BUSY` | A print is running, preparing or paused, or the state can't be read | Nothing can be sent: wait for `bambu_status` to say finished, then preview again |
 | `NOT_READY` | A warning in the dialog, or Send disabled | Tell the person what it says |
 | `DECLINED` | The person said no in the macOS dialog (shell sends) | Stop and ask |
-| `PERMISSION_*` | Accessibility or Screen Recording missing | `fabrication-doctor` |
+| `PERMISSION_*` | Accessibility or Screen Recording missing | `doctor` |
 
 As of 2026-12-02, open, status, slice, preview and send had all run through the tools on real prints
 (bambu-studio-mcp 0.3.3, the first full send approved in Claude Code), and `bambu_close` (0.4.0) had closed

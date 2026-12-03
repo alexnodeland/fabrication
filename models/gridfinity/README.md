@@ -17,11 +17,11 @@ line. Every number has a reason, written next to it.
 | [`electronics/`](electronics/) | An electronics bench: resistor bins with label shelves, a breadboard holder, jumper wire holders, a pin board |
 | [`x2d/`](x2d/) | Gridfinity parts for the Bambu Lab X2D and its spares. So far: 2x1x3U holders for two quick-swap hotends and three silicone nozzle socks |
 | [`STANDARDS.md`](../../STANDARDS.md) | What every bin here follows: the grid, the sizes we use, magnets, stacking, printing |
-| [`site/`](../../site/) | The website, [make.alexnodeland.com](https://make.alexnodeland.com): a library of every model, with its pictures, a 3D view, its numbers, checks and downloads, built from [`site/catalog.toml`](../../site/catalog.toml) |
+| [`site/`](../../site/) | The website, [workshop.alexnodeland.com](https://workshop.alexnodeland.com): a library of every model, with its pictures, a 3D view, its numbers, checks and downloads, built from [`site/catalog.toml`](../../site/catalog.toml) |
 
 ## Print one
 
-Download them from each model's page on [make.alexnodeland.com](https://make.alexnodeland.com): `.stl` and `.step`
+Download them from each model's page on [workshop.alexnodeland.com](https://workshop.alexnodeland.com): `.stl` and `.step`
 for any slicer, and `.3mf` projects ready for Bambu Studio (X2D, Textured PEI, PLA). Git doesn't hold them: they are
 a release's assets, pinned by [`site/models.lock.json`](../../site/models.lock.json). Print flat on the feet, without supports: every cavity opens upward and every
 overhang is 45 degrees or less.
@@ -43,7 +43,7 @@ make serve                                  # the website, built into _site/, on
 ```
 
 Working on it with [Claude Code](https://claude.com/claude-code)? [`CLAUDE.md`](CLAUDE.md) and
-[`.claude/`](../../.claude/) set it up: the fabrication plugin, from this repository's marketplace, for modelling,
+[`.claude/`](../../.claude/) set it up: the workshop plugin, from this repository's marketplace, for modelling,
 slicing and printing, and a skill for adding a part.
 
 Each build writes its checks to `out/report.json` and exits non-zero if any fails: the outline and lip against the

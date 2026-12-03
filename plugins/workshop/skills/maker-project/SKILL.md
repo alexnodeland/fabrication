@@ -1,6 +1,6 @@
 ---
 name: maker-project
-description: Start a new 3D-printing or fabrication project as a plain folder - build.py, render/, out/, ref/, local/, README.md and slice.sh - with coupons first and every decision and measured number written down. Use when someone says "let's make a ...", "new print project", "design me a holder/box/bracket", "remix this model", or work on a part has no folder yet.
+description: Start a new 3D-printing or maker project as a plain folder - build.py, render/, out/, ref/, local/, README.md and slice.sh - with coupons first and every decision and measured number written down. Use when someone says "let's make a ...", "new print project", "design me a holder/box/bracket", "remix this model", or work on a part has no folder yet.
 ---
 
 # Start a maker project

@@ -1,11 +1,11 @@
-# make: context for coding agents
+# workshop: context for coding agents
 
 One public repository (MIT) for making things:
 
-- the **fabrication plugin** and the Claude Code plugin marketplace it ships in, for 3D modeling and printing (18 skills, four MCP servers and a print guard);
+- the **workshop plugin** and the Claude Code plugin marketplace it ships in, for 3D modeling and printing (18 skills, four MCP servers and a print guard);
 - a **library of 3D models** we print: organizers, storage, holders, baseplates and printer parts, each built by a script that checks it;
 - the **standards** those models follow;
-- the **website** made from them (make.alexnodeland.com).
+- the **website** made from them (workshop.alexnodeland.com).
 
 Projects with their own electronics, firmware, software, release cycle or licence (a game, a camera) stay in their
 own repositories. People read the [README](README.md) and [`docs/`](docs/README.md); contributors read
@@ -17,12 +17,12 @@ for agents.
 | Path | What it is |
 | --- | --- |
 | `.claude-plugin/marketplace.json` | The marketplace: its own version, and the plugins under `plugins/` with theirs. |
-| `plugins/fabrication/.claude-plugin/plugin.json` | The plugin's manifest and its options (`userConfig`). |
-| `plugins/fabrication/.mcp.json` | Its MCP servers: `bambu-studio`, `freecad`, `cadcraft`, `blender`. |
-| `plugins/fabrication/scripts/` | The MCP launchers (`run-*.sh`), the bambu-studio server's supervisor (`mcp-supervisor.mjs`) and the helper scripts the skills run (the models' `slice.sh` runs its preset scripts too). |
-| `plugins/fabrication/hooks/` | `guard-print.sh`: refuses agent commands that skip a person's confirmation of a print. |
-| `plugins/fabrication/skills/<name>/` | One skill each: `SKILL.md`, optional `references/` and `templates/`. |
-| `plugins/fabrication/README.md` | The plugin's own short README; it travels with the installed plugin, so its links are absolute. |
+| `plugins/workshop/.claude-plugin/plugin.json` | The plugin's manifest and its options (`userConfig`). |
+| `plugins/workshop/.mcp.json` | Its MCP servers: `bambu-studio`, `freecad`, `cadcraft`, `blender`. |
+| `plugins/workshop/scripts/` | The MCP launchers (`run-*.sh`), the bambu-studio server's supervisor (`mcp-supervisor.mjs`) and the helper scripts the skills run (the models' `slice.sh` runs its preset scripts too). |
+| `plugins/workshop/hooks/` | `guard-print.sh`: refuses agent commands that skip a person's confirmation of a print. |
+| `plugins/workshop/skills/<name>/` | One skill each: `SKILL.md`, optional `references/` and `templates/`. |
+| `plugins/workshop/README.md` | The plugin's own short README; it travels with the installed plugin, so its links are absolute. |
 | `models/<family>/` | The models, one folder per family. `models/gridfinity/`: bins, trays, electronics parts and X2D holders, with their own [notes](models/gridfinity/CLAUDE.md), Makefile and `lib/`. |
 | `models/**/out/` | What builds make (STL, STEP, 3MF, reports). Not in git: see "Model files" below. |
 | `STANDARDS.md` | The grid, the sizes we use, magnets, stacking, printing. A change is a dated decision. The website renders it. |
@@ -48,7 +48,7 @@ assets and pins them in `site/models.lock.json`: commit the lock with the change
    changed, `make models` too (every build exits non-zero when a check fails), then publish its files.
 2. **This repository is public.** No printer, account or people's names, device IDs or home folders in any file, model
    files and their 3MF and STEP headers included. `make scrub` checks home folders, and private names from a list kept
-   outside the repository (`~/.config/make/scrub-words`). Captures of a real machine stay in `local/` (gitignored).
+   outside the repository (`~/.config/workshop/scrub-words`). Captures of a real machine stay in `local/` (gitignored).
    Write "we".
 3. **Only what we may share.** A model that started from someone else's file comes in only rebuilt from scratch
    (their ideas and layout, none of their geometry) or when its licence allows sharing a remix, credited in `NOTICE`.
@@ -68,7 +68,7 @@ assets and pins them in `site/models.lock.json`: commit the lock with the change
 10. **The docs follow the code, in the same commit.** A change to a skill, a server, an option, a launcher or a helper
     script updates the README's tables, `docs/skills.md`, `docs/servers.md`, `docs/getting-started.md`,
     `docs/helper-scripts.md`, and `NOTICE` for a server's source or license. The skills and servers counts appear in
-    the README's badges and tables, `plugins/fabrication/README.md`, `docs/` and this file. A change to a model
+    the README's badges and tables, `plugins/workshop/README.md`, `docs/` and this file. A change to a model
     updates its README, its entry in `site/catalog.toml` and `site/reports.json`.
 11. **Claims in the docs are checked against the files**, and against a third party's own source for its versions and
     licenses. What can't be verified stays out.

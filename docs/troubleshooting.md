@@ -1,12 +1,12 @@
 # Troubleshooting
 
-Start with the doctor: `/fabrication:fabrication-doctor` in Claude Code, or ask it to check your fabrication setup.
+Start with the doctor: `/workshop:doctor` in Claude Code, or ask it to check your workshop setup.
 It runs every check below that can be run read-only, and says what to fix first. This page is for what it finds, and
 for what it can't.
 
 ## A server won't connect
 
-Claude Code's `/mcp` lists the plugin's servers as `plugin:fabrication:<server>`, and marks the ones that failed.
+Claude Code's `/mcp` lists the plugin's servers as `plugin:workshop:<server>`, and marks the ones that failed.
 Each launcher, when it can't start its server, says why on stderr and exits:
 
 | Message | Fix |
@@ -118,9 +118,9 @@ run from the session (the doctor does). It has npx fetch the new release, restar
 while a print is being sent. Right after a release, npm can answer "no matching version" for a minute; the script
 retries.
 
-It says to reconnect (`/mcp`, `plugin:fabrication:bambu-studio`, Reconnect) when it can't ask the supervisor:
+It says to reconnect (`/mcp`, `plugin:workshop:bambu-studio`, Reconnect) when it can't ask the supervisor:
 
-- the server was started without the supervisor: by a plugin older than 0.7.0, or with `FABRICATION_MCP_SUPERVISOR=0`;
+- the server was started without the supervisor: by a plugin older than 0.7.0, or with `WORKSHOP_MCP_SUPERVISOR=0`;
 - the shell can't signal the supervisor, as a sandboxed shell may not.
 
 Two other answers need no reconnect. If the new version didn't start, the old one keeps serving and the message says
@@ -137,7 +137,7 @@ for up to 11 minutes, and answers one still running then with this error rather 
 state before repeating anything that changes it: for a send, `bambu_status` first, then a fresh `bambu_preview`.
 
 If the server keeps crashing, its own messages are in Claude Code's MCP logs, beside the supervisor's, which start
-with `mcp-supervisor[bambu-studio]`. To rule the supervisor out, start Claude Code with `FABRICATION_MCP_SUPERVISOR=0`
+with `mcp-supervisor[bambu-studio]`. To rule the supervisor out, start Claude Code with `WORKSHOP_MCP_SUPERVISOR=0`
 in its environment: the launcher then runs the server directly, as before 0.7.0.
 
 ## The slicer's output went missing, or landed in the wrong place

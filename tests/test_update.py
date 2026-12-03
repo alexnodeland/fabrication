@@ -20,7 +20,7 @@ from pathlib import Path
 
 from test_supervisor import Client
 
-SCRIPT = Path(__file__).resolve().parent.parent / "plugins" / "fabrication" / "scripts" / "bambu_studio_mcp_update.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "plugins" / "workshop" / "scripts" / "bambu_studio_mcp_update.py"
 
 # A supervisor stand-in: writes its state file as mcp-supervisor.mjs does, and on SIGHUP records it and answers
 # as told: "ok" (restarted onto 0.1.1), "fail" (the new server didn't start), "ignore" (no answer), or

@@ -21,7 +21,7 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "plugins" / "fabrication" / "scripts"
+SCRIPTS = Path(__file__).resolve().parent.parent / "plugins" / "workshop" / "scripts"
 MEASURE = SCRIPTS / "measure_model.py"
 RENDER = SCRIPTS / "quick_render.py"
 

@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-PLUGIN = Path(__file__).resolve().parent.parent / "plugins" / "fabrication"
+PLUGIN = Path(__file__).resolve().parent.parent / "plugins" / "workshop"
 GUARD = PLUGIN / "hooks" / "scripts" / "guard-print.sh"
 BAMBU = PLUGIN / "scripts" / "run-bambu-studio-mcp.sh"
 SUPERVISOR = PLUGIN / "scripts" / "mcp-supervisor.mjs"
@@ -77,7 +77,7 @@ class BambuStudioLauncher(unittest.TestCase):
         fake(self.tmp / "bin" / "npx", 'echo "npx $*"')
         self.path = f"{self.tmp / 'bin'}:/usr/bin:/bin"
         # The supervisor, with its state folder in TMPDIR, where its command line shows it to the update script.
-        self.supervisor = f"node {SUPERVISOR} --name bambu-studio --state-dir {self.tmp}/fabrication-mcp-{os.getuid()} --"
+        self.supervisor = f"node {SUPERVISOR} --name bambu-studio --state-dir {self.tmp}/workshop-mcp-{os.getuid()} --"
 
     def launch(self, **env):
         return run(BAMBU, {"PATH": self.path, "TMPDIR": f"{self.tmp}/", **env})
@@ -107,18 +107,18 @@ class BambuStudioLauncher(unittest.TestCase):
 
     def test_keeps_the_state_folder_in_tmp_without_a_tmpdir(self):
         r = run(BAMBU, {"PATH": self.path})
-        self.assertIn(f"--state-dir /tmp/fabrication-mcp-{os.getuid()} --", r.stdout)
+        self.assertIn(f"--state-dir /tmp/workshop-mcp-{os.getuid()} --", r.stdout)
 
     def test_passes_the_environment_on(self):
         r = self.launch(BAMBU_STUDIO_MCP_CAMERA_HOST="printer.example")
         self.assertIn("camera=printer.example", r.stderr)
 
     def test_runs_the_server_without_the_supervisor_when_told_to(self):
-        r = self.launch(FABRICATION_MCP_SUPERVISOR="0")
+        r = self.launch(WORKSHOP_MCP_SUPERVISOR="0")
         self.assertEqual(r.stdout.strip(), "npx -y bambu-studio-mcp@0 serve")
         (self.tmp / "checkout" / "dist").mkdir(parents=True)
         (self.tmp / "checkout" / "dist" / "bin.js").write_text("")
-        r = self.launch(FABRICATION_MCP_SUPERVISOR="0", BAMBU_STUDIO_MCP_DIR=str(self.tmp / "checkout"))
+        r = self.launch(WORKSHOP_MCP_SUPERVISOR="0", BAMBU_STUDIO_MCP_DIR=str(self.tmp / "checkout"))
         self.assertEqual(r.stdout.strip(), f"node {self.tmp / 'checkout' / 'dist' / 'bin.js'} serve")
 
     @unittest.skipIf(SYSTEM_NODE, "Node.js is in /usr/bin or /bin")

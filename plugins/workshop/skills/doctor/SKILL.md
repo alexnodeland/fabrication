@@ -1,9 +1,9 @@
 ---
-name: fabrication-doctor
-description: Check that the fabrication setup works - Bambu Studio and its permissions, the bambu-studio, freecad, cadcraft and blender MCP servers, FreeCAD, Blender and its MCP add-on, the plugin's options, and MCP servers registered twice. Use when someone says "check my setup", "why doesn't the printer tool work", "the freecad tools are missing", "set up the fabrication plugin", or when a fabrication tool fails to connect.
+name: doctor
+description: Check that the workshop setup works - Bambu Studio and its permissions, the bambu-studio, freecad, cadcraft and blender MCP servers, FreeCAD, Blender and its MCP add-on, the plugin's options, and MCP servers registered twice. Use when someone says "check my setup", "why doesn't the printer tool work", "the freecad tools are missing", "set up the workshop plugin", or when a workshop tool fails to connect.
 ---
 
-# Fabrication doctor
+# Workshop doctor
 
 Every check here is read-only. Changing permissions, settings or MCP registrations is the person's to do or
 approve.
@@ -41,7 +41,7 @@ Run them in order and report one line each: ok, missing, or wrong, with the fix.
    If the new version didn't start, the old one keeps serving: report the reason, and don't ask for a
    reconnect, which would only start the failing version. If a call in flight holds the restart up, it
    finishes by itself: check again later. Ask the person to reconnect (`/mcp`, then
-   `plugin:fabrication:bambu-studio`, then Reconnect) only when the script says to: a server started without
+   `plugin:workshop:bambu-studio`, then Reconnect) only when the script says to: a server started without
    the supervisor (by a plugin older than 0.7.0), or a supervisor it can't signal. A changed plugin option, or
    a plugin update that changes the launcher or the supervisor, also takes a reconnect. Never stop the
    server's process from the shell: the `bambu_*` tools go away until the person reconnects. Never ask for a

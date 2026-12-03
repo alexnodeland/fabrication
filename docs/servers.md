@@ -1,9 +1,9 @@
 # Servers
 
-The plugin declares four MCP servers in [`plugins/fabrication/.mcp.json`](../plugins/fabrication/.mcp.json). It bundles
-none of them: each is started by a short launcher in [`plugins/fabrication/scripts/`](../plugins/fabrication/scripts/)
+The plugin declares four MCP servers in [`plugins/workshop/.mcp.json`](../plugins/workshop/.mcp.json). It bundles
+none of them: each is started by a short launcher in [`plugins/workshop/scripts/`](../plugins/workshop/scripts/)
 that finds or fetches the server, pinned where it can be, and says on stderr what's missing when it can't start.
-Claude Code's `/mcp` lists them as `plugin:fabrication:<server>`.
+Claude Code's `/mcp` lists them as `plugin:workshop:<server>`.
 
 | Server | Launcher | Comes from | Version | License |
 |---|---|---|---|---|
@@ -51,8 +51,8 @@ There is no pause, stop, home or move. [Printing safely](printing-safely.md) exp
   Calls in flight finish on the old server first, for up to 11 minutes (a slice may take 10); one still running then
   is answered with an error that says its outcome is unknown. If the new server doesn't start, the old one keeps
   serving. If the server crashes, it's started again, with backoff. The supervisor writes its pid and state to
-  `fabrication-mcp-<uid>/bambu-studio-<pid>.json` in the temporary folder, and its log lines on stderr start with
-  `mcp-supervisor[bambu-studio]`. `FABRICATION_MCP_SUPERVISOR=0` in Claude Code's environment runs the server without
+  `workshop-mcp-<uid>/bambu-studio-<pid>.json` in the temporary folder, and its log lines on stderr start with
+  `mcp-supervisor[bambu-studio]`. `WORKSHOP_MCP_SUPERVISOR=0` in Claude Code's environment runs the server without
   it.
 - **Configured:** `BAMBU_STUDIO_MCP_CONFIRM=client`. The server then relies on Claude Code's approval prompt, which
   comes before every `bambu_send`, instead of also asking in a macOS dialog.
@@ -121,7 +121,7 @@ start; if you've registered it yourself, it isn't a duplicate of this one.
 
 A server keeps running the version it started with. `/reload-plugins` loads a new plugin version, but keeps the live
 connection of any server whose configuration didn't change. To restart one: `/mcp` in Claude Code, pick the server
-(`plugin:fabrication:freecad`, say), then Reconnect. Only you can: for `bambu-studio` it was checked that stopping the
+(`plugin:workshop:freecad`, say), then Reconnect. Only you can: for `bambu-studio` it was checked that stopping the
 server's process from inside the session only takes its tools away until you reconnect. The `bambu-studio` server is
 the exception: its supervisor restarts it in place.
 
@@ -135,14 +135,14 @@ the exception: its supervisor restarts it in place.
 For `bambu-studio`, [`bambu_studio_mcp_update.py`](helper-scripts.md#bambu_studio_mcp_updatepy) tells whether the
 server is behind the newest release. With `--prepare` it has npx fetch the release, then signals the server's
 supervisor, which starts the new version, swaps it in, and has Claude Code fetch the tools again: no reconnect. The
-`fabrication-doctor` skill runs it. Don't restart it while a print is being sent.
+`doctor` skill runs it. Don't restart it while a print is being sent.
 
 The `bambu-studio` server still needs a reconnect:
 
 - after you change one of the plugin's options: the supervisor, and each server it starts, keep the environment
   Claude Code started it with;
 - after a plugin update that changes its launcher or the supervisor itself, which isn't restarted in place;
-- when it was started without the supervisor: by a plugin older than 0.7.0, or with `FABRICATION_MCP_SUPERVISOR=0`.
+- when it was started without the supervisor: by a plugin older than 0.7.0, or with `WORKSHOP_MCP_SUPERVISOR=0`.
 
 When the new version doesn't start, the old one keeps serving and the update script says why; a reconnect would only
 start the failing version again. When a call in flight holds the restart up, it finishes by itself once the call ends.
@@ -150,6 +150,6 @@ start the failing version again. When a call in flight holds the restart up, it 
 ## Servers registered twice
 
 If your own Claude Code config also registers `freecad`, `cadcraft`, `blender` or `bambu-studio`, their tools appear
-twice under two prefixes, and the model has to guess between them. The `fabrication-doctor` skill lists the names it
+twice under two prefixes, and the model has to guess between them. The `doctor` skill lists the names it
 finds in `~/.claude.json` (never their values, which may hold tokens). Removing one copy is your call, for example
 `claude mcp remove freecad -s user`.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" role="img" aria-labelledby="title desc">
-<title id="title">fabrication: 3D modeling and 3D printing, from a part in code to its first layer</title>
+<title id="title">workshop: 3D modeling and 3D printing, from a part in code to its first layer</title>
 <desc id="desc">Five line drawings of one part, a block with a hole, joined by arrows: a dimensioned wireframe (design), a section with a pin in the hole and its 0.2 clearance (check), a shaded view (render), the same block in layer lines with a toolpath on top (slice), and a nozzle laying the current layer on a plate (print). A dashed line runs back from print to design.</desc>
 <defs>
   <clipPath id="frame"><rect width="1280" height="480" rx="24"/></clipPath>
@@ -18,7 +18,7 @@
 </defs>
 <rect width="1280" height="480" rx="24" fill="#0E1419"/>
 <g clip-path="url(#frame)">
-<text x="640" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="#D7E0E6" text-anchor="middle" letter-spacing="-1">fabrication</text>
+<text x="640" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" fill="#D7E0E6" text-anchor="middle" letter-spacing="-1">workshop</text>
 <text x="640" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#93A2AD" text-anchor="middle">3D modeling and 3D printing: a part in code, checked, rendered, sliced and printed</text>
 <g id="design">
   <polygon points="149.2,206 225,249.8 170.8,281 95,237.2" fill="none" stroke="#D7E0E6" stroke-width="1.8" stroke-linejoin="round"/>

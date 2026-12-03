@@ -6,7 +6,7 @@ Where this repository is going, in the order we mean to do it. Each step lands a
 
 Passive printed parts built to our standards: organizers, storage boxes, holders, baseplates, printer accessories,
 covers and plugs. The mechanisms we reuse across them: hinges, clasps, the friction stacking lip, magnets, lattices.
-The standards themselves, the fabrication plugin, and the website.
+The standards themselves, the workshop plugin, and the website.
 
 What doesn't: projects with their own electronics, firmware or software, their own release cycle, or a different
 licence (a chess set, a camera). They keep their own repositories, and the website can link to them.
@@ -17,9 +17,9 @@ ideas and layout, none of their geometry.
 
 ## 1. One repository (done, 2026-12-03)
 
-The fabrication plugin's repository became `make`, and the Gridfinity models, their standards and their website moved
+The plugin's repository, once called `workshop`, became `workshop`, and the Gridfinity models, their standards and their website moved
 in with their history. Model files (STL, STEP, 3MF) left git for release assets, so the marketplace stays light to
-clone. The website moves to make.alexnodeland.com.
+clone. The website moves to workshop.alexnodeland.com.
 
 ## 2. A CAD kernel in the browser (decided, 2026-12-03)
 

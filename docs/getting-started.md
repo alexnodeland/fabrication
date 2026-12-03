@@ -24,17 +24,17 @@ window.
 Add the marketplace, then install the plugin from it:
 
 ```sh
-claude plugin marketplace add alexnodeland/make
-claude plugin install fabrication@fabrication
+claude plugin marketplace add alexnodeland/workshop
+claude plugin install workshop@workshop
 ```
 
 Or in one step. Inside Claude Code 2.1.275 or later:
 
 ```text
-/plugin install fabrication --marketplace alexnodeland/make
+/plugin install workshop --marketplace alexnodeland/workshop
 ```
 
-From the shell, with Claude Code 2.1.292 or later: `claude plugin install fabrication --marketplace alexnodeland/make`.
+From the shell, with Claude Code 2.1.292 or later: `claude plugin install workshop --marketplace alexnodeland/workshop`.
 
 `claude plugin install` installs for your user by default; `--scope project` or `--scope local` installs it for one
 project instead.
@@ -132,11 +132,11 @@ Blender.
 | `cadcraft_cli` | The `cadcraft-cli` binary | `cadcraft-cli` on PATH, then `~/.local/bin` |
 | `blender_path` | The Blender the `blender` server runs in the background | `blender` on PATH, then `/opt/homebrew/bin/blender`, then `/Applications/Blender.app` |
 
-All three can stay blank. To set them, run `/plugin configure fabrication` inside Claude Code, or pipe a JSON object
+All three can stay blank. To set them, run `/plugin configure workshop` inside Claude Code, or pipe a JSON object
 to the CLI (options you leave out keep their values):
 
 ```sh
-echo '{"cadcraft_cli": "~/bin/cadcraft-cli"}' | claude plugin configure fabrication --values-stdin
+echo '{"cadcraft_cli": "~/bin/cadcraft-cli"}' | claude plugin configure workshop --values-stdin
 ```
 
 A leading `~` is expanded by the launchers. Restart Claude Code, or reconnect the server in `/mcp`, for the servers to
@@ -148,10 +148,10 @@ restarts in place too.
 In Claude Code:
 
 ```text
-/fabrication:fabrication-doctor
+/workshop:doctor
 ```
 
-Or ask in words: "check my fabrication setup". The `fabrication-doctor` skill checks, in order: Bambu Studio and its
+Or ask in words: "check my workshop setup". The `doctor` skill checks, in order: Bambu Studio and its
 permissions, the `bambu-studio` server and whether it is the newest release, the command-line slicer, FreeCAD, the
 `freecad` server and its add-on, Blender and the `blender` server with its add-on, `cadcraft-cli`, MCP servers
 registered twice, and the print guard. Every check is read-only. It ends with a table and the one thing to fix
@@ -168,8 +168,8 @@ It never opens anything in Bambu Studio to test it, and never sends a print.
 ## 5. Keep it current
 
 ```sh
-claude plugin marketplace update fabrication
-claude plugin update fabrication@fabrication
+claude plugin marketplace update workshop
+claude plugin update workshop@workshop
 ```
 
 The new version loads in your next session, or after `/reload-plugins` in a running one. A server that is already

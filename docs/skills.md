@@ -2,11 +2,11 @@
 
 The plugin has 18 skills, in four stages. A skill is a page of instructions Claude Code loads when the work calls for
 it: you don't need to name one. Each starts when its description matches what you ask, and you can start one by name
-too, as `/fabrication:<skill>`.
+too, as `/workshop:<skill>`.
 
 Each skill is a `SKILL.md` of at most 200 lines, with longer material in its `references/` and starting code in its
 `templates/`. Paths below are inside the skill's folder, under
-[`plugins/fabrication/skills/`](../plugins/fabrication/skills/). Many numbers in them come from real prints on one
+[`plugins/workshop/skills/`](../plugins/workshop/skills/). Many numbers in them come from real prints on one
 printer, a Bambu Lab X2D, and say so: on another printer, take them as starting points.
 
 | Stage | Skills |
@@ -14,7 +14,7 @@ printer, a Bambu Lab X2D, and say so: on another printer, take them as starting 
 | [Design](#design) | `measure-from-photos`, `freecad-build`, `remix-a-model`, `design-for-fdm`, `fits-and-tolerances`, `mechanisms`, `boxes-and-enclosures`, `gridfinity`, `render-and-review` |
 | [Slice](#slice) | `bambu-cli-slicing`, `keep-project-settings`, `ams-and-colour`, `materials-and-plates` |
 | [Print](#print) | `print-a-plate`, `watch-a-print`, `fix-a-print` |
-| [Run](#run) | `maker-project`, `fabrication-doctor` |
+| [Run](#run) | `maker-project`, `doctor` |
 
 ## Design
 
@@ -228,13 +228,13 @@ number written down.
 - **Uses** `references/slice-sh.md`, and copies `bambu_presets.py` and `project_presets.py` into the project so
   `slice.sh` runs on its own.
 
-### `fabrication-doctor`
+### `doctor`
 
 Checks that the setup works: Bambu Studio and its permissions, the four servers, FreeCAD, Blender and its add-on, the
 plugin's options, and MCP servers registered twice.
 
 - **Starts when** someone says "check my setup", "why doesn't the printer tool work", "the freecad tools are
-  missing", "set up the fabrication plugin", or when a fabrication tool fails to connect.
+  missing", "set up the workshop plugin", or when a workshop tool fails to connect.
 - **Produces** a table of check, result and fix, and the one thing to do first. Every check is read-only.
 - **Uses** `bambu_doctor`, `bambu_studio_mcp_update.py`, `bambu_presets.py --list`, `freecadcmd`, `blender`,
   `cadcraft-cli --version`, `lsof` for the add-ons' ports, and the names (never the values) of the MCP servers in

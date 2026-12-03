@@ -13,8 +13,8 @@ It looks at the servers this Claude Code session started, and at every server un
 session, since they all share npx's cache. It signals a supervisor only when ps shows it running and its state
 file names the same pid. If the new version doesn't start, the old one keeps serving, and it says why; if a call
 in flight holds the restart up past --wait, the restart finishes by itself. A server started without the
-supervisor (by an older plugin, or with FABRICATION_MCP_SUPERVISOR=0), or whose supervisor can't be signalled,
-can't be restarted from a session: only the person can, with /mcp, then plugin:fabrication:bambu-studio, then
+supervisor (by an older plugin, or with WORKSHOP_MCP_SUPERVISOR=0), or whose supervisor can't be signalled,
+can't be restarted from a session: only the person can, with /mcp, then plugin:workshop:bambu-studio, then
 Reconnect, and it says so. Stopping its process doesn't work (checked 2026-12-01: it only takes the bambu_*
 tools away until the person reconnects), so this never stops a server.
 
@@ -48,7 +48,7 @@ NPX_BIN = re.compile(r"(\S+/_npx/[0-9a-f]+)/node_modules/\.bin/" + PACKAGE + r"\
 SUPERVISOR = re.compile(r"\bmcp-supervisor\.mjs\s.*--name\s+bambu-studio\b")
 STATE_DIR = re.compile(r"\s--state-dir\s+(\S+)")
 NAME = "bambu-studio"
-RECONNECT = "to restart it, the person runs /mcp in Claude Code, picks plugin:fabrication:bambu-studio, then Reconnect"
+RECONNECT = "to restart it, the person runs /mcp in Claude Code, picks plugin:workshop:bambu-studio, then Reconnect"
 
 
 def die(msg: str, code: int = 1) -> NoReturn:
@@ -216,7 +216,7 @@ def warm(spec, version, tries=12, wait=15):
 def state_path(procs, supervisor):
     """The supervisor's state file: in the folder its command line names, else where it would put it by default."""
     m = STATE_DIR.search(procs[supervisor]["command"])
-    folder = m.group(1) if m else os.path.join(tempfile.gettempdir(), "fabrication-mcp-%d" % os.getuid())
+    folder = m.group(1) if m else os.path.join(tempfile.gettempdir(), "workshop-mcp-%d" % os.getuid())
     return os.path.join(folder, "%s-%d.json" % (NAME, supervisor))
 
 
@@ -284,7 +284,7 @@ def main(argv=None):
             die("not run from a Claude Code session, and no server runs under the supervisor: run it through "
                 "Claude Code's shell tool", 2)
         die("this Claude Code session (pid %d) runs no bambu-studio server: the person starts it with /mcp, "
-            "plugin:fabrication:bambu-studio, Reconnect (or /reload-plugins)" % claude, 2)
+            "plugin:workshop:bambu-studio, Reconnect (or /reload-plugins)" % claude, 2)
 
     latest = newest() if any(s["kind"] == "npx" for s in found) else None
     outdated = []

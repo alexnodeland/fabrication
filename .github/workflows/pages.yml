@@ -1,5 +1,5 @@
 name: pages
-# Publishes the website (make.alexnodeland.com) to GitHub Pages. site/build.py makes it from the catalog, the model
+# Publishes the website (workshop.alexnodeland.com) to GitHub Pages. site/build.py makes it from the catalog, the model
 # files site/models.lock.json pins (a release's assets, fetched here), site/reports.json, STANDARDS.md and the
 # committed pictures, with Python alone: FreeCAD and Blender run locally (`make models`, `make renders`), so nothing
 # here needs them. The site test runs on the built site before it is uploaded, and a failure stops the deploy.

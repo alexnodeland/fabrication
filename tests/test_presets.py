@@ -15,7 +15,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "plugins" / "fabrication" / "scripts"
+SCRIPTS = Path(__file__).resolve().parent.parent / "plugins" / "workshop" / "scripts"
 PRESETS = SCRIPTS / "bambu_presets.py"
 PROJECT = SCRIPTS / "project_presets.py"
 

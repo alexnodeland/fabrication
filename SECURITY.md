@@ -3,13 +3,13 @@
 ## Supported versions
 
 The plugin is pre-release (0.x). Fixes are made on `main` and ship in its next version, which people get with
-`claude plugin marketplace update fabrication` and `claude plugin update fabrication@fabrication`. Only the latest
+`claude plugin marketplace update workshop` and `claude plugin update workshop@workshop`. Only the latest
 version gets fixes.
 
 ## Reporting a vulnerability
 
 Please don't open a public issue. Report it privately through GitHub's
-[private vulnerability reporting](https://github.com/alexnodeland/make/security/advisories/new).
+[private vulnerability reporting](https://github.com/alexnodeland/workshop/security/advisories/new).
 
 Include what you can of:
 
@@ -42,7 +42,7 @@ package on PyPI has the same name.
 outside its target, or lose the target's other contents, is a vulnerability, as is any way for a preset or a 3MF to
 make `bambu_presets.py` or `project_presets.py` run code.
 
-**Secrets and private captures.** The `fabrication-doctor` skill lists the names of MCP servers in your own config and
+**Secrets and private captures.** The `doctor` skill lists the names of MCP servers in your own config and
 never their values, which can hold tokens. A skill or script that reads, logs or sends such values, or anything that
 puts a camera frame, a printer's name or serial number, or a local path into a place it's shared from, is in scope.
 

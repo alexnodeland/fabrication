@@ -3,10 +3,10 @@
 # in the files named on the command line (scripts/models_release.py passes what it's about to publish), inside .3mf
 # projects too.
 # Printer, account and people's names can't be listed in a public check. Put them, one a line, in a file outside the
-# repository (SCRUB_WORDS, default ~/.config/make/scrub-words); when it's there, every file is searched for them too.
+# repository (SCRUB_WORDS, default ~/.config/workshop/scrub-words); when it's there, every file is searched for them too.
 set -euo pipefail
 pattern='/(Users|home)/[A-Za-z]'
-words="${SCRUB_WORDS:-$HOME/.config/make/scrub-words}"
+words="${SCRUB_WORDS:-$HOME/.config/workshop/scrub-words}"
 fail=0
 
 # Tracked text files.

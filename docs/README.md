@@ -1,6 +1,6 @@
-# fabrication's documentation
+# workshop's documentation
 
-These pages are for people using the `fabrication` plugin, and for anyone deciding whether to. They're plain Markdown,
+These pages are for people using the `workshop` plugin, and for anyone deciding whether to. They're plain Markdown,
 written to be read on GitHub. The [README](../README.md) is the short version; working on the plugin itself is in
 [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -22,11 +22,11 @@ read [printing safely](printing-safely.md).
 | Path | What it is |
 |---|---|
 | `.claude-plugin/marketplace.json` | The marketplace, which lists the one plugin |
-| `plugins/fabrication/.claude-plugin/plugin.json` | The plugin's manifest and its options |
-| `plugins/fabrication/.mcp.json` | The four MCP servers, each started by a launcher in `scripts/` |
-| `plugins/fabrication/skills/` | One folder per skill: `SKILL.md`, and `references/` and `templates/` where it has them |
-| `plugins/fabrication/hooks/` | The print guard |
-| `plugins/fabrication/scripts/` | The launchers (`run-*.sh`), the `bambu-studio` server's supervisor and the helper scripts |
+| `plugins/workshop/.claude-plugin/plugin.json` | The plugin's manifest and its options |
+| `plugins/workshop/.mcp.json` | The four MCP servers, each started by a launcher in `scripts/` |
+| `plugins/workshop/skills/` | One folder per skill: `SKILL.md`, and `references/` and `templates/` where it has them |
+| `plugins/workshop/hooks/` | The print guard |
+| `plugins/workshop/scripts/` | The launchers (`run-*.sh`), the `bambu-studio` server's supervisor and the helper scripts |
 | `docs/assets/readme/` | The README's images |
 
 These pages describe the plugin as it is on `main`. When a skill, a server or an option changes, the page that

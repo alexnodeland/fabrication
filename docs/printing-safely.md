@@ -89,7 +89,7 @@ The token lasts 10 minutes. The send clicks Send once and never retries. Its res
 
 ### 5. The print guard
 
-The plugin's PreToolUse hook, [`guard-print.sh`](../plugins/fabrication/hooks/scripts/guard-print.sh), reads every
+The plugin's PreToolUse hook, [`guard-print.sh`](../plugins/workshop/hooks/scripts/guard-print.sh), reads every
 shell command Claude Code is about to run. It refuses one that would skip a person's confirmation:
 
 - `bambu-studio-mcp ... send ... --yes`, or the same through a local build's `bin.js`;
@@ -111,7 +111,7 @@ printer's screen or in Bambu Studio's Device tab.
 ### 7. No driving around the tools
 
 The skills never click, type or press Return in Bambu Studio themselves, and stop at any dialog they don't recognise.
-The `fabrication-doctor` skill never opens anything in Bambu Studio to test it, and never sends a print.
+The `doctor` skill never opens anything in Bambu Studio to test it, and never sends a print.
 
 ## What you can do
 
