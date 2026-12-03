@@ -36,6 +36,14 @@ A flat ceiling over a gap prints as a bridge. Keep it short and anchored at both
 sag. Sealing a pocket at a print pause is a bridge too (xiangqi seals magnets and steel discs this way, still
 unprinted). When in doubt, put the span in the coupon.
 
+**Never hollow a part from the plate side.** A pocket open to the bed leaves a ceiling over air and less of the
+first layer on the plate. Real case, 2026-12-03: a 6x5 Gridfinity tray's feet were shells open underneath, to save
+10 % of its filament. Each foot's ceiling was a 39 mm bridge that sagged into strings, and the plate held the feet
+only by rings 1.2 mm wide. In the build, check that the part's bottom is whole on the plate (a 0.1 mm slab at z 0,
+intersected with the solid, against the footprint) and that no flat face facing down above the plate is wider than
+about 8 mm (rasterise each one and erode it until it's empty: the widest circle that fits). A 6.5 mm magnet hole's
+ceiling prints fine.
+
 ## Orientation
 
 1. **Strength:** layers are the weak direction. Let a part bend along its layers, never peel them apart. The pcie-box
@@ -71,6 +79,7 @@ The first layer squashes out. The preset compensates 0.15 mm (`elefant_foot_comp
 - Web solid blocks: its tray rails became 3.2 mm webs with 45° flares (`RAIL_WEB`; stiffness goes with the web's
   width cubed), stopped at 140 mm, and lost their end wall.
 - Coarser layers: 0.24 instead of 0.20 saved 0.7 h.
+- Not by hollowing from the plate side: see Bridges. Lighten walls (a lattice through them) and tops instead.
 - Together: 463 g and 8.4 h down to 345 g and 6.0 h. Know when to stop: a smaller box would have saved only 28 g more.
 
 ## Fit the bed, plan the plates
