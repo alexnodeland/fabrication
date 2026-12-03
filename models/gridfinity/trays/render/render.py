@@ -76,9 +76,9 @@ def load(path, material, offset=(0, 0, 0)):
 
 
 tray = load(os.path.join(OUT, "gridfinity-tray-6x5.stl"), M_TRAY)
-bin3 = load(os.path.join(BINS, "gridfinity-bin-1x1x3u-mag.stl"), M_BIN,
+bin3 = load(os.path.join(BINS, "gridfinity-bin-1x1x3u-mag-fit0.05.stl"), M_BIN,
             (SOCKETS[0][0] + 0.25, SOCKETS[0][1] + 0.25, BIN_SEAT))
-bin1 = load(os.path.join(BINS, "gridfinity-bin-1x1x1u-mag.stl"), M_BIN,
+bin1 = load(os.path.join(BINS, "gridfinity-bin-1x1x1u-mag-fit0.05.stl"), M_BIN,
             (SOCKETS[2][0] + 0.25, SOCKETS[2][1] + 0.25, BIN_SEAT))
 upper = load(os.path.join(OUT, "gridfinity-tray-6x5.stl"), M_TRAY, (0, 0, STACK_Z + 45.0))
 upper.hide_render = True

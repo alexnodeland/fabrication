@@ -21,8 +21,9 @@ The full symptom table, with the preset keys, is in `references/symptoms.md`.
 1. **Wash the plate.** Textured PEI: dish soap and warm water, rinse well, dry with a clean paper towel. Hold
    it by the edges from then on: skin oil on the surface is the usual cause. Wiping with IPA between washes
    is fine for dust, but it spreads oil around rather than removing it. When parts stop sticking, wash.
-2. **Bed temperature.** PLA on Textured PEI: 55 °C stock; 60 °C, with 65 °C for the first layer, fixed the
-   2026-12-01 test plate (`textured_plate_temp`, `textured_plate_temp_initial_layer`).
+2. **Bed temperature.** PLA on Textured PEI: 55 °C stock. Our tuned setting is 65 °C throughout
+   (`textured_plate_temp`, `textured_plate_temp_initial_layer`); the 2026-12-01 test plate that first fixed adhesion
+   ran 60 °C with 65 for the first layer (below).
 3. **Slow the first layer.** `initial_layer_speed` 50 → 30 mm/s, `initial_layer_infill_speed` 105 → 60.
 4. **Brim.** `brim_type=outer_only`, `brim_width=5`, for small footprints, tall parts and coupons. Keep the
    brim off the bed edge (`bambu-cli-slicing`, plate layout).

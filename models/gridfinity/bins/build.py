@@ -42,7 +42,7 @@ LIP_TOP = RIM_Z + LIP_H
 # cell's edge) and this bin's lip. The standard's 0.25 leaves stacked bins loose; less makes the lip grip them
 # (2026-12-02: snug friction, see STANDARDS.md). Only the lip's straight band moves in, so the feet stay standard and fit any
 # baseplate. Printed walls come out a little fat, so the value is settled by coupons (COUPON=1), not by sums.
-LIP_FIT = float(os.environ.get("LIP_FIT", "0.25"))
+LIP_FIT = float(os.environ.get("LIP_FIT", "0.05"))  # ours (STANDARDS.md); Gridfinity's own is 0.25
 FOOT_BAND = 2.15
 LIP_V = FOOT_BAND - LIP_FIT  # the lip's straight inner band, in from the outside (1.9 at the standard fit)
 
