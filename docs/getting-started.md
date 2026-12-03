@@ -49,7 +49,8 @@ says so and exits, and that server shows as failed in Claude Code's `/mcp`. The 
 1. Install [Bambu Studio](https://github.com/bambulab/BambuStudio/releases) in `/Applications`, log in, and select
    your printer.
 2. Set its language to **English**: the server reads its labels.
-3. Install [Node.js](https://nodejs.org) 20 or later. The server runs from npm through `npx`.
+3. Install [Node.js](https://nodejs.org) 20 or later. The server runs from npm through `npx`, under a small Node
+   supervisor that lets it be restarted onto a new release without a reconnect.
 4. Give the app that runs Claude Code (your terminal, or the Claude app) two permissions, in System Settings >
    Privacy & Security:
    - **Accessibility**, to press keys and click;
@@ -138,7 +139,9 @@ to the CLI (options you leave out keep their values):
 echo '{"cadcraft_cli": "~/bin/cadcraft-cli"}' | claude plugin configure fabrication --values-stdin
 ```
 
-A leading `~` is expanded by the launchers. Restart Claude Code for the servers to pick up a change.
+A leading `~` is expanded by the launchers. Restart Claude Code, or reconnect the server in `/mcp`, for the servers to
+pick up a change: a running server keeps the environment it started with, through the `bambu-studio` server's
+restarts in place too.
 
 ## 4. Run the doctor
 
@@ -170,7 +173,8 @@ claude plugin update fabrication@fabrication
 ```
 
 The new version loads in your next session, or after `/reload-plugins` in a running one. A server that is already
-running keeps the version it started with until you restart it: `/mcp`, pick the server, Reconnect.
+running keeps the version it started with until you restart it: `/mcp`, pick the server, Reconnect. The
+`bambu-studio` server is the exception: the doctor restarts it onto a new release in place.
 [Servers](servers.md#updating-a-server) has the details for each one.
 
 ## Next

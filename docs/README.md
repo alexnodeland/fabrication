@@ -26,7 +26,7 @@ read [printing safely](printing-safely.md).
 | `plugins/fabrication/.mcp.json` | The four MCP servers, each started by a launcher in `scripts/` |
 | `plugins/fabrication/skills/` | One folder per skill: `SKILL.md`, and `references/` and `templates/` where it has them |
 | `plugins/fabrication/hooks/` | The print guard |
-| `plugins/fabrication/scripts/` | The launchers (`run-*.sh`) and the helper scripts |
+| `plugins/fabrication/scripts/` | The launchers (`run-*.sh`), the `bambu-studio` server's supervisor and the helper scripts |
 | `docs/assets/readme/` | The README's images |
 
 These pages describe the plugin as it is on `main`. When a skill, a server or an option changes, the page that

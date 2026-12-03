@@ -42,6 +42,18 @@ There is no pause, stop, home or move. [Printing safely](printing-safely.md) exp
   launcher runs `npx -y bambu-studio-mcp@0 serve`: a 0.x release from npm, normally the newest, though npx can hold on
   to an older one; the update check says when it has. With the `bambu_studio_mcp_dir`
   option set, it runs that checkout's `dist/bin.js` instead, and refuses to start if the checkout isn't built.
+- **Supervised:** the launcher runs the server under `mcp-supervisor.mjs` (Node, standard library only), which holds
+  Claude Code's connection for the whole session and passes every message through as it is, except that the server's
+  answer to `initialize` declares `listChanged` for its tools (and prompts and resources, if it has them), since the
+  supervisor sends those notices. On SIGHUP, which
+  `bambu_studio_mcp_update.py --prepare` sends, it starts the server again beside the running one, replays the
+  session's `initialize` to it, swaps the two once the new one answers, and tells Claude Code to fetch the tools again.
+  Calls in flight finish on the old server first, for up to 11 minutes (a slice may take 10); one still running then
+  is answered with an error that says its outcome is unknown. If the new server doesn't start, the old one keeps
+  serving. If the server crashes, it's started again, with backoff. The supervisor writes its pid and state to
+  `fabrication-mcp-<uid>/bambu-studio-<pid>.json` in the temporary folder, and its log lines on stderr start with
+  `mcp-supervisor[bambu-studio]`. `FABRICATION_MCP_SUPERVISOR=0` in Claude Code's environment runs the server without
+  it.
 - **Configured:** `BAMBU_STUDIO_MCP_CONFIRM=client`. The server then relies on Claude Code's approval prompt, which
   comes before every `bambu_send`, instead of also asking in a macOS dialog.
 - **Tested on:** Bambu Studio 02.09.02.62 and macOS 27.2.1, with a Bambu Lab X2D, according to its README.
@@ -109,19 +121,31 @@ start; if you've registered it yourself, it isn't a duplicate of this one.
 
 A server keeps running the version it started with. `/reload-plugins` loads a new plugin version, but keeps the live
 connection of any server whose configuration didn't change. To restart one: `/mcp` in Claude Code, pick the server
-(`plugin:fabrication:bambu-studio`, say), then Reconnect. Only you can: for `bambu-studio` it was checked that
-stopping the server's process from inside the session only takes its tools away until you reconnect.
+(`plugin:fabrication:freecad`, say), then Reconnect. Only you can: for `bambu-studio` it was checked that stopping the
+server's process from inside the session only takes its tools away until you reconnect. The `bambu-studio` server is
+the exception: its supervisor restarts it in place.
 
 | Server | A new version arrives | Then |
 |---|---|---|
-| `bambu-studio` | when bambu-studio-mcp publishes a 0.x release; no plugin update needed | `bambu_studio_mcp_update.py --prepare`, then Reconnect |
+| `bambu-studio` | when bambu-studio-mcp publishes a 0.x release; no plugin update needed | `bambu_studio_mcp_update.py --prepare`: it fetches the release and restarts the server in place |
 | `freecad` | in a plugin release that moves the pin | Update the plugin and the add-on, then Reconnect |
 | `blender` | in a plugin release that moves the commit | Update the plugin and the add-on, then Reconnect |
 | `cadcraft` | when you install a new `cadcraft-cli` | Reconnect |
 
 For `bambu-studio`, [`bambu_studio_mcp_update.py`](helper-scripts.md#bambu_studio_mcp_updatepy) tells whether the
-session's server is behind the newest release, and with `--prepare` has npx fetch it first, so the reconnect starts
-it at once. The `fabrication-doctor` skill runs it. Never reconnect it while a print is being sent.
+server is behind the newest release. With `--prepare` it has npx fetch the release, then signals the server's
+supervisor, which starts the new version, swaps it in, and has Claude Code fetch the tools again: no reconnect. The
+`fabrication-doctor` skill runs it. Don't restart it while a print is being sent.
+
+The `bambu-studio` server still needs a reconnect:
+
+- after you change one of the plugin's options: the supervisor, and each server it starts, keep the environment
+  Claude Code started it with;
+- after a plugin update that changes its launcher or the supervisor itself, which isn't restarted in place;
+- when it was started without the supervisor: by a plugin older than 0.7.0, or with `FABRICATION_MCP_SUPERVISOR=0`.
+
+When the new version doesn't start, the old one keeps serving and the update script says why; a reconnect would only
+start the failing version again. When a call in flight holds the restart up, it finishes by itself once the call ends.
 
 ## Servers registered twice
 

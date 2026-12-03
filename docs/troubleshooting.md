@@ -12,6 +12,7 @@ Each launcher, when it can't start its server, says why on stderr and exits:
 | Message | Fix |
 |---|---|
 | `bambu-studio-mcp: no build at <dir>/dist/bin.js` | Build that checkout, or clear the `bambu_studio_mcp_dir` option to use the published package |
+| `bambu-studio-mcp: node not found` | Install [Node.js](https://nodejs.org) 20 or later |
 | `freecad: uv not found` | Install [uv](https://docs.astral.sh/uv/) |
 | `blender: uv not found` | Install [uv](https://docs.astral.sh/uv/) |
 | `blender: no Blender at <path>` | Fix the `blender_path` option, or clear it |
@@ -106,15 +107,38 @@ plugin's off in `/mcp`.
 
 `/reload-plugins` loads a new plugin version, but keeps the live connection of a server whose configuration didn't
 change, and a running server keeps the version it started with. The `bambu-studio` server's configuration doesn't
-change between its releases (it asks npx for any 0.x), so a new release needs a reconnect:
+change between its releases (it asks npx for any 0.x), so it runs under a supervisor that restarts it in place:
 
 ```sh
 python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare
 ```
 
-run from the session (the doctor does), then `/mcp`, `plugin:fabrication:bambu-studio`, Reconnect, then the check
-again. Not while a print is being sent. Right after a release, npm can answer "no matching version" for a minute; the
-script retries.
+run from the session (the doctor does). It has npx fetch the new release, restarts the server, and says
+`restarted 1 server: now <version>`. The `bambu_*` tools stay connected; Claude Code fetches their list again. Not
+while a print is being sent. Right after a release, npm can answer "no matching version" for a minute; the script
+retries.
+
+It says to reconnect (`/mcp`, `plugin:fabrication:bambu-studio`, Reconnect) when it can't ask the supervisor:
+
+- the server was started without the supervisor: by a plugin older than 0.7.0, or with `FABRICATION_MCP_SUPERVISOR=0`;
+- the shell can't signal the supervisor, as a sandboxed shell may not.
+
+Two other answers need no reconnect. If the new version didn't start, the old one keeps serving and the message says
+why: a reconnect would only start the failing version again, so run the check later (npm may need a minute after a
+release). If a call in flight holds the restart up, the restart finishes by itself when the call ends.
+
+A reconnect is also what loads a changed option, or a plugin update that changes the launcher or the supervisor: the
+supervisor keeps the environment and the code it started with.
+
+## A bambu-studio call says its outcome is unknown
+
+The server was restarted, or crashed, while the call ran. Before a restart, the supervisor lets calls in flight finish,
+for up to 11 minutes, and answers one still running then with this error rather than leave it hanging. Check the
+state before repeating anything that changes it: for a send, `bambu_status` first, then a fresh `bambu_preview`.
+
+If the server keeps crashing, its own messages are in Claude Code's MCP logs, beside the supervisor's, which start
+with `mcp-supervisor[bambu-studio]`. To rule the supervisor out, start Claude Code with `FABRICATION_MCP_SUPERVISOR=0`
+in its environment: the launcher then runs the server directly, as before 0.7.0.
 
 ## The slicer's output went missing, or landed in the wrong place
 

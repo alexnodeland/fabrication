@@ -28,7 +28,7 @@ You need:
 - **[uv](https://docs.astral.sh/uv/)**, which runs the pinned ruff (without uv, `make` uses the `ruff` on your PATH);
 - **ShellCheck** and **shfmt**, for the shell scripts;
 - **actionlint**, for the GitHub workflow;
-- **Node.js**, whose `npx` runs the pinned markdownlint-cli2;
+- **Node.js** 20 or later, whose `npx` runs the pinned markdownlint-cli2, and which runs the supervisor's tests;
 - **the `claude` CLI**, for `claude plugin validate`.
 
 On macOS, Homebrew has all of them: `brew install uv shellcheck shfmt actionlint node`, and
@@ -63,7 +63,7 @@ pull request and every push to `main`.
 | `make python` | Every Python file passes ruff, pinned at 0.17.6, with the repository's `ruff.toml` | Check |
 | `make workflows` | The GitHub workflow passes actionlint | Check |
 | `make markdown` | Every Markdown file passes markdownlint-cli2 0.18.1, with `.markdownlint-cli2.jsonc` | Check |
-| `make test` | The unit tests pass: the print guard, the launchers, the manifests, the helper scripts | Check |
+| `make test` | The unit tests pass: the print guard, the launchers, the supervisor, the manifests, the helper scripts | Check |
 | `make check` | All of the above | Check |
 
 `make help` lists every target. Markdown is linted with markdownlint's defaults, except line length, inline HTML and a
@@ -115,7 +115,8 @@ entry in [`docs/skills.md`](docs/skills.md) too.
 A server is an entry in `plugins/fabrication/.mcp.json` and a launcher in `plugins/fabrication/scripts/`.
 
 1. **Write the launcher**, `run-<name>-mcp.sh`: Bash, `set -euo pipefail`, executable, with a shebang. Find what it
-   needs, say on stderr what's missing, and `exec` the server.
+   needs, say on stderr what's missing, and `exec` the server. `run-bambu-studio-mcp.sh` `exec`s `mcp-supervisor.mjs`
+   with the server's command instead, so the server can be restarted in place.
 2. **Pin it**: a version for a package, a commit for a source. Never run a package by a name it shares with an
    unrelated one.
 3. **Never use `uvx`**: use `uv tool run`. A version manager's `uvx` shim can run plain uv, which rejects uvx's
@@ -168,7 +169,8 @@ new version number. Bump it in the same commit as a change people should get, or
    ```
 
    and then a new session, or `/reload-plugins` in a running one. A server that's already running keeps its version
-   until they reconnect it in `/mcp`.
+   until they reconnect it in `/mcp`. That includes the bambu-studio server's supervisor: a release that changes the
+   launcher or the supervisor reaches a running session only with a reconnect.
 
 The README's version badge reads `plugin.json` on `main`, so it follows by itself. The skills and servers badges are
 counts: update them by hand.

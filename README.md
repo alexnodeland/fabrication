@@ -161,7 +161,7 @@ The preview refuses with `PRINTER_BUSY` while a print is printing, preparing or 
 - **The print guard** is a PreToolUse hook on the shell. It refuses a command that would send a print without the person's confirmation: `send --yes`, or the server's confirmation settings. It's a backstop: the main safeguard is Claude Code's own prompt before every send.
 - **`bambu_presets.py`** flattens Bambu Studio's system presets into the complete files its command-line slicer needs, with your overrides.
 - **`project_presets.py`** makes a project exported by that slicer keep its tuned settings when the app opens it.
-- **`bambu_studio_mcp_update.py`** tells whether the running bambu-studio server is behind the newest release, and fetches it.
+- **`bambu_studio_mcp_update.py`** tells whether the running bambu-studio server is behind the newest release, fetches it, and restarts the server onto it without a reconnect.
 - **`measure_model.py`** reads someone else's 3MF (title, designer, licence, description), takes its parts out as STLs, and measures them: height maps, pockets, sections.
 - **`quick_render.py`** renders STLs in Blender for a quick look: iso, top, underside, close-ups.
 
@@ -185,7 +185,7 @@ Set them with `/plugin configure fabrication` in Claude Code, or from the shell:
 echo '{"blender_path": "/Applications/Blender.app/Contents/MacOS/Blender"}' | claude plugin configure fabrication --values-stdin
 ```
 
-Restart Claude Code for the servers to see a change.
+Restart Claude Code, or reconnect the server in `/mcp`, for the servers to see a change. A running server keeps the environment it started with, and the bambu-studio server's restarts in place (below) keep it too.
 
 ## 🔄 Updating
 
@@ -194,7 +194,9 @@ claude plugin marketplace update fabrication
 claude plugin update fabrication@fabrication
 ```
 
-The new version loads in your next session, or after `/reload-plugins` in a running one. A server that is already running keeps the version it started with: to restart it, run `/mcp`, pick it (`plugin:fabrication:bambu-studio`, say), and choose Reconnect. The bambu-studio server runs a 0.x release from npm, normally the newest, so its releases reach you without a plugin update. `fabrication-doctor` runs `bambu_studio_mcp_update.py` to tell you when it's behind.
+The new version loads in your next session, or after `/reload-plugins` in a running one. A server that is already running keeps the version it started with: to restart it, run `/mcp`, pick it (`plugin:fabrication:freecad`, say), and choose Reconnect.
+
+The bambu-studio server is the exception. It runs a 0.x release from npm, normally the newest, so its releases reach you without a plugin update, and it runs under a small supervisor that holds Claude Code's connection for the session. `fabrication-doctor` runs `bambu_studio_mcp_update.py`, which tells you when the server is behind; with `--prepare` it fetches the new release and restarts the server onto it in place. Its tools stay connected, and Claude Code fetches their list again. It still takes a reconnect after you change an option, after a plugin update that changes the server's launcher or its supervisor, and for a server started by a plugin older than 0.7.0, which had no supervisor.
 
 ## 🧪 How it's built
 
@@ -202,7 +204,7 @@ The new version loads in your next session, or after `/reload-plugins` in a runn
 |:-:|---|
 | ✅ | **Claude Code's own validation** (`claude plugin validate`) of the marketplace and the plugin |
 | 📏 | **A skills check**: frontmatter, the name matching the folder, the description's length, at most 200 lines a skill, every file and sibling skill it names existing, and the plugin's version matching the marketplace's |
-| 🧪 | **Unit tests** for the print guard, the four launchers, the manifests, the preset scripts and the update check |
+| 🧪 | **Unit tests** for the print guard, the four launchers, the bambu-studio server's supervisor (run by Node against a fake MCP server), the manifests, the preset scripts and the update check |
 | 🐚 | **ShellCheck and shfmt** on every shell script, **ruff** on every Python file, **actionlint** on the workflow, **markdownlint** on every Markdown file |
 | 📌 | **Pinned servers**: freecad-mcp at 0.1.27, and Blender's MCP server at the commit of its v1.0.3 release, never the unrelated `blender-mcp` on PyPI. bambu-studio-mcp follows its 0.x releases |
 | 🚫 | **No `uvx`**: the servers run through `uv tool run`, because a version manager's `uvx` shim can run plain uv. A test fails on any server started through `uvx` |

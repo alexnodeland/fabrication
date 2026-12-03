@@ -11,11 +11,12 @@ skill copies the two preset scripts into each project, so its `slice.sh` runs wi
 |---|---|---|
 | [`bambu_presets.py`](#bambu_presetspy) | Flattens Bambu Studio's system presets into complete files for its command-line slicer | `bambu-cli-slicing`, `keep-project-settings`, `materials-and-plates`, `fix-a-print`, `maker-project`, `fabrication-doctor` |
 | [`project_presets.py`](#project_presetspy) | Makes a 3MF exported by the command-line slicer keep its tuned settings in the app | `keep-project-settings`, `fix-a-print`, `maker-project` |
-| [`bambu_studio_mcp_update.py`](#bambu_studio_mcp_updatepy) | Tells whether this session's `bambu-studio` server is behind the newest release | `fabrication-doctor` |
+| [`bambu_studio_mcp_update.py`](#bambu_studio_mcp_updatepy) | Tells whether the `bambu-studio` server is behind the newest release, and restarts it onto it | `fabrication-doctor` |
 | [`measure_model.py`](#measure_modelpy) | Reads someone else's 3MF (title, designer, licence, description), takes its parts out as STLs, and measures them: height maps, pockets, sections | `remix-a-model` |
 | [`quick_render.py`](#quick_renderpy) | Quick grey Blender renders of STLs: iso, top, underside, close-ups | `remix-a-model` |
 
-The same folder holds the four servers' launchers, `run-*.sh`; [Servers](servers.md) describes them.
+The same folder holds the four servers' launchers, `run-*.sh`, and `mcp-supervisor.mjs`, which runs the `bambu-studio`
+server so that it can be restarted in place; [Servers](servers.md) describes them.
 
 ## `bambu_presets.py`
 
@@ -94,24 +95,32 @@ Run it again after every re-slice: each `--export-3mf` writes a fresh, empty lis
 
 ## `bambu_studio_mcp_update.py`
 
-A running MCP server keeps the version it started with. This script finds the `bambu-studio` server that this Claude
-Code session started, and says whether it is older than the newest bambu-studio-mcp.
+A running MCP server keeps the version it started with. This script finds the `bambu-studio` server, says whether it
+is older than the newest bambu-studio-mcp, and with `--prepare` restarts it onto the newest without a reconnect.
 
 ```sh
 python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py"            # current, or outdated
-python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare  # and have npx fetch the new one
+python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare  # fetch the new one, restart
 ```
 
-- **Run it from inside a Claude Code session**, through its shell: it looks only at the server that session's
-  `claude` process started.
+- **Run it from inside a Claude Code session**, through its shell. It looks at the server that session started, and
+  at every server under the plugin's supervisor, in any session, since they share npx's cache.
 - **Outdated** means, for a server from npx: it started before the newest version on npm was published, or npx
   installed an older version for it. For a local build (the `bambu_studio_mcp_dir` option): the build changed after
   the server started.
-- **`--prepare`** has npx fetch the new version first, so the restart starts it at once. Right after a release, npm can
-  answer "no matching version" for a minute or so; it retries.
-- **It never restarts the server.** Only you can: `/mcp` in Claude Code, `plugin:fabrication:bambu-studio`,
-  Reconnect. Then run it again: it should say current.
-- **Exits** 0 when current, 1 when outdated or on a failure, 2 when there's no server to look at.
+- **`--prepare`** has npx fetch the new version, then sends each outdated server's supervisor SIGHUP: it starts the new
+  version beside the old one, swaps them once the new one answers, and has Claude Code fetch the tools again. The
+  script waits for the outcome (up to `--wait` seconds, 120 by default) and reports it, e.g.
+  `restarted 1 server: now 0.7.0`. Right after a release, npm can answer "no matching version" for a minute or so; it
+  retries.
+- **It signals a supervisor only when ps shows it** and its state file names the same pid, and it never stops a
+  server. If the new version doesn't start, the old one keeps serving, and it says why. If a call in flight holds the
+  restart up past `--wait`, the restart finishes by itself.
+- **A server started without the supervisor** (by a plugin older than 0.7.0, or with `FABRICATION_MCP_SUPERVISOR=0`),
+  or whose supervisor can't be signalled, needs you: `/mcp` in Claude Code, `plugin:fabrication:bambu-studio`,
+  Reconnect. It says so. Then run it again: it should say current.
+- **Exits** 0 when current, or restarted onto the newest; 1 when outdated or on a failure; 2 when there's no server to
+  look at.
 
 ## `measure_model.py`
 
@@ -171,4 +180,5 @@ blender -b --python-exit-code 1 -P "$B" -- 00-part.stl --close 20,10,40         
 `tests/test_presets.py` and `tests/test_update.py` cover the preset and update scripts, `tests/test_measure_model.py`
 the measuring and rendering scripts (on a small 3MF it builds, with the plots and the contact sheet only where
 matplotlib or Pillow is installed), `tests/test_templates.py` the `freecad-build` template's STEP pin, and
-`tests/test_plugin_scripts.py` the launchers and the print guard. `make test` runs them.
+`tests/test_plugin_scripts.py` the launchers and the print guard, and `tests/test_supervisor.py` the supervisor, run
+by Node with a fake MCP server (`tests/fake_mcp_server.py`) under it. `make test` runs them.
