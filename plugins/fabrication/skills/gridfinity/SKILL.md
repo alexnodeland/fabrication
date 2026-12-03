@@ -82,8 +82,9 @@ deep, a channel crosses every divider, and small parts cross over when the stack
 
 ## Big parts, and parts printed upside down
 
-- **Hollow feet** save about 10 % of the filament on a big part (a 6x5 tray): each foot a 1.2 mm shell, open below,
-  except where a magnet sits.
+- **Keep the feet solid.** Hollow feet (each a 1.2 mm shell, open below) saved about 10 % of a 6x5 tray's filament,
+  and printed badly (2026-12-03): each foot's ceiling was a 39 mm bridge that sagged into strings, and only thin
+  rings held the first layer to the plate. Never hollow a part from the plate side (`design-for-fdm`, Bridges).
 - **Feet under every cell** (a fully Gridfinity underside) mean nothing can sink below the floor: a tray whose sockets
   had to take 3U bins and still let the next tray stack grew taller (36.9 mm) instead.
 - **A part printed upside down:** a pin board prints plate-down, so its slots print as clean gaps from the first
