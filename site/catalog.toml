@@ -222,12 +222,13 @@ default = "6x5"
 description = """
 A 6x5 Gridfinity bin laid out as a project tray: a back row of a large compartment, four small ones and a medium one;
 a long slot with low ridges for screwdrivers and pens; a big bay; and down the right edge, three Gridfinity sockets
-over two magnet trays. The front wall is cut down and chamfered, with scoops where the bay and the front magnet tray
-meet it, and a diamond lattice lightens the side and back walls.
+over two magnet trays, each marked with a horseshoe magnet. The front wall is cut down and chamfered, with scoops
+where the bay and the front magnet tray meet it, and a diamond lattice runs through the side and back walls from the
+dividers to just under the top, and down along the front chamfer.
 
 It is 36.9 mm tall so that a 3U bin standing in a socket still ends 0.55 mm under the next tray. The sockets are real
-Gridfinity sockets, the baseplate profile with four magnets each, flush with the dividers. The feet are 1.2 mm shells,
-open underneath, except where magnets sit: lighter, at 215 g, than the tray its layout follows, though 14 mm taller.
+Gridfinity sockets, the baseplate profile with four magnets each, flush with the dividers. The feet are solid: our
+first print had them hollow, and their ceilings sagged into strings.
 """
 checks = [
   "One solid of the right size, which fits the 256 mm bed.",
@@ -236,11 +237,14 @@ checks = [
   "A 3U bin in each socket sits on its floor touching nothing, its top at least 0.5 mm under the next tray.",
   "A second tray stacked on top rests on the lip, clear of every 3U bin.",
   "The front wall cut to its height, the side chamfers, and the scoops solid under their curve.",
-  "The lattice's bars at least 1 mm wide; dividers at least 3 mm; floors at least 1.5 mm over the gaps between feet.",
+  "The lattice measured on a section through each wall: 3.25 mm under the top, 2 mm from the front chamfer, 6 mm from the walls' ends, bars at least 1 mm.",
+  "Dividers at least 3 mm; floors at least 1.5 mm over the gaps between feet.",
+  "Every foot's whole bottom on the plate, and no flat face wider than 8 mm printed over air.",
+  "A horseshoe in each magnet tray's floor, with at least 0.4 mm of floor over every magnet.",
   "Every magnet hole in a solid foot, and the STL one watertight body.",
 ]
 print.magnets = "22 magnets, 6 x 2 mm. Socket magnets go in from above, so they face the bins' foot magnets: hold each over a bin's magnet first and put in the face that pulls. Magnet-tray magnets go in from below: push each up its hole with a screwdriver until it stops in the ribs, 1 mm under the tray's floor. Four more go under the corner feet."
-print.notes = ["Each hollow foot's ceiling is a 39 mm bridge, which PLA spans.", "It is big and flat: clean the plate well, and add a brim if its corners lift."]
+print.notes = ["Nothing flat prints over air wider than a magnet hole's ceiling.", "It is big and flat, with no room for a brim on a 256 mm bed: wash the plate with dish soap first, and look for old plastic on it."]
 credits = ["gridfinity", "kennetek", "makertray"]
 viewer = { stack = true, magnets = false }
 slots = { "1" = ["{part}"] }
@@ -249,18 +253,17 @@ features = [
 ]
 parameters = [
   { id = "LIP_FIT", label = "Stacking fit", unit = "mm a side", type = "float", min = 0.0, max = 0.25, step = 0.05, default = 0.05, why = "our snug lip; 0.25 is the standard" },
-  { id = "HOLLOW_FEET", label = "Hollow feet", type = "bool", default = true, why = "0 for solid feet everywhere" },
 ]
 views = [
   { id = "34", alt = "The 6x5 tray from above and in front: compartments along the back, the long slot, the big bay, and three sockets down the right, a blue 3U bin in the back one and a 1U bin in the front one." },
   { id = "top", alt = "The tray from straight above: its layout of compartments, slot, bay, sockets and magnet trays." },
-  { id = "under", alt = "The tray turned over: thirty Gridfinity feet, hollow shells except where magnets sit." },
+  { id = "under", alt = "The tray turned over: thirty solid Gridfinity feet and the magnet holes." },
 ]
 
 [[models.variants]]
 id = "6x5"
 label = "6x5"
-params = { NX = 6, NY = 5, LIP_FIT = 0.05, HOLLOW_FEET = true }
+params = { NX = 6, NY = 5, LIP_FIT = 0.05 }
 height = "36.9 mm with the lip"
 stl = "trays/out/gridfinity-tray-6x5.stl"
 step = "trays/out/gridfinity-tray-6x5.step"

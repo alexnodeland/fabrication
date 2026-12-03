@@ -3,8 +3,10 @@
     /Applications/Blender.app/Contents/MacOS/Blender -b -P render/render.py -- [--preview] [--samples N]
 
 Writes render/tray.png (3/4, a 3U bin in the back socket and a 1U in the front one), render/front.png (low at the
-front: the scoops and the cut-down front), render/underside.png (the hollow feet), render/stack.png (a second tray lifted above the
-first, to show the 3U bin standing under it) and render/top.png (orthographic, the layout). Needs out/ built first
+front: the scoops and the cut-down front), render/side.png (the left wall from outside, low: the lattice up to the
+lip and along the front chamfer), render/magnets.png (the horseshoes in the magnet trays' floors),
+render/underside.png (the solid feet), render/stack.png (a second tray lifted above the first, to show the 3U bin
+standing under it) and render/top.png (orthographic, the layout). Needs out/ built first
 (build.py) and the bins' STLs in ../bins/out.
 """
 
@@ -132,11 +134,18 @@ upper.hide_render = True
 # Low at the front: the cut-down front wall, its chamfers, and the scoops into the bay and the front magnet tray.
 camera(Vector((0.33, -0.17, 0.09)), look=Vector((150.0, 40.0, 8.0)) * S, lens=40)
 shoot("front.png")
+# The left wall from outside, low, the front to the right: the lattice from the dividers to just under the top, and
+# along the front chamfer.
+camera(Vector((-0.17, -0.05, 0.05)), look=Vector((0.0, 70.0, 20.0)) * S, lens=40)
+shoot("side.png")
+# Close over the magnet trays: the horseshoes sunk in their floors.
+camera(Vector((0.29, -0.06, 0.15)), look=Vector((227.5, 45.0, 6.0)) * S, lens=60)
+shoot("magnets.png")
 bin1.hide_render = bin3.hide_render = True
 cam = camera(centre + Vector((0, 0, 0.6)), ortho=0.34)
 cam.rotation_euler = (0, 0, 0)
 shoot("top.png")
-# From below, the table away and a light underneath: the feet under every cell, hollow except where magnets sit.
+# From below, the table away and a light underneath: solid feet under every cell, and the magnet holes.
 table.hide_render = True
 area((0.125, 0.105, -0.45), (math.radians(180), 0, 0), 9, 0.8)
 camera(Vector((0.40, -0.22, -0.30)), look=Vector((125.75, 104.75, 0.0)) * S, lens=45)

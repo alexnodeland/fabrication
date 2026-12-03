@@ -56,13 +56,19 @@ opening, so nothing overhangs. A 1U bin is too short for the whole step, so its 
   and the lip, each side, is `LIP_FIT`: the standard is 0.25, loose; **ours is 0.05** (2026-12-02), chosen without a coupon
   because a bin that comes out loose still stacks: printing the bin wastes nothing.
   The first 3x1x3U pair, at 0.10, stacked snugly but could be snugger (2026-12-02), so we went to 0.05. **Provisional**
-  until a pair at 0.05 is stacked; at 0 the printed feet would bind.
+  until a pair at 0.05 is stacked; at 0 the printed feet would bind. The first lip printed at 0.05, the 6x5 tray's,
+  takes the MakerTray's standard feet (2026-12-03).
 
 ## Printing
 
 Flat on the feet, no supports, Textured PEI, PLA at our tuned settings (210 °C, 215 the first layer, the
 bed at 65 °C), 0.20 mm layers, 3 walls, 15 % infill. `bins/slice.sh` puts several bins on one plate (`BIN` with several
 names, `COUNT` of each).
+
+**Nothing hollowed from the plate side** (2026-12-03). The 6x5 tray's v3 had feet as shells open underneath, to save
+filament: each foot's ceiling was a 39 mm bridge that sagged into strings, and only thin rings held the first layer
+to the plate. Feet are solid, and a build checks that every foot's bottom is whole on the plate and that nothing flat
+wider than 8 mm prints over air (a magnet hole's ceiling, 5.9 between its ribs, is the widest we print).
 
 ## Still to settle
 

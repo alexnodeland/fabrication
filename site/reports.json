@@ -1245,8 +1245,8 @@
     "ok": true
    },
    {
-    "check": "wall lattice: 471 diamond holes in 5 rows, bars 1.13 mm wide (>= 1.0)",
-    "detail": "z 13.35 .. 31.00",
+    "check": "wall lattice: 826 holes, bars 1.13 (>= 1.0), from 12.65 to 3.25 under the top, 2.0 from the front chamfer, 6.0 from the walls' ends; the lip from 34.8 up whole",
+    "detail": "{\"left\": {\"holes\": 252, \"top\": 3.25, \"bottom\": 12.65, \"back_end\": 6.0, \"chamfer\": 2.0}, \"right\": {\"holes\": 252, \"top\": 3.25, \"bottom\": 12.65, \"back_end\": 6.0, \"chamfer\": 2.0}, \"back\": {\"holes\": 322, \"top\": 3.25, \"bottom\": 12.65, \"left_end\": 6.0, \"right_end\": 6.0}}",
     "ok": true
    },
    {
@@ -1261,12 +1261,27 @@
    },
    {
     "check": "22 magnet holes: 4 corners, 3 under each magnet tray, 4 in each socket, each in a solid foot",
-    "detail": "socket holes end at 4.30; hollow feet elsewhere: True",
+    "detail": "socket holes end at 4.30; hollow feet elsewhere: False",
     "ok": true
    },
    {
     "check": "Gridfinity feet under all 30 cells",
     "detail": "30 feet",
+    "ok": true
+   },
+   {
+    "check": "each foot's whole bottom on the plate, apart from 10 magnet holes",
+    "detail": "37786 of 37786 mm2",
+    "ok": true
+   },
+   {
+    "check": "no flat wider than 8.0 mm printed over air (a magnet hole's ceiling, 5.9 between its ribs)",
+    "detail": "191 flats facing down, the widest 5.8 mm at z 5.5",
+    "ok": true
+   },
+   {
+    "check": "a horseshoe 0.6 deep in each magnet tray's floor, on its flat part, at least 0.4 of floor over every magnet",
+    "detail": "floor in the bend / beside it: [5.9, 5.9] / [6.5, 6.5]; over the magnets at least 0.40",
     "ok": true
    },
    {
@@ -1342,7 +1357,18 @@
    "deck_mm": 11.35,
    "floor_mm": 6.5,
    "front_h_mm": 15.2,
-   "hollow_feet": true,
+   "hollow_feet": false,
+   "lattice_mm": {
+    "chamfer": 2.0,
+    "end": 6.0,
+    "rail": 3.25,
+    "reach": 14.05,
+    "z": [
+     12.65,
+     33.65
+    ]
+   },
+   "magnet_icon_depth_mm": 0.6,
    "outside_mm": [
     251.5,
     209.5,
@@ -1368,8 +1394,9 @@
      122.5
     ]
    ],
-   "solid_cm3": 229.0,
-   "stack_z_mm": 32.65
+   "solid_cm3": 362.8,
+   "stack_z_mm": 32.65,
+   "widest_bridge_mm": 5.8
   },
   "source": "trays/out/report.json"
  },
