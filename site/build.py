@@ -178,7 +178,10 @@ class Catalog:
         self.reports = json.loads((SITE / "reports.json").read_text(encoding="utf-8"))
         self.site = self.data["site"]
         self.look = self.data["look"]
+        self.collections = self.data["collections"]
         self.families = self.data["families"]
+        for f in self.families:  # every family belongs to one collection
+            f["collection_title"] = next(c["title"] for c in self.collections if c["id"] == f["collection"])
         self.credits = self.data["credits"]
         self.models = [self.resolve(m) for m in self.data["models"]]
         self.by_id = {m["id"]: m for m in self.models}
@@ -357,8 +360,8 @@ class Site:
 
     # -- the landing page
 
-    def drawer(self):
-        d = self.cat.data["drawer"]
+    def drawer(self, c, root):
+        d = c["drawer"]
         slots = []
         for place in d["places"]:
             mid, vid = place["variant"].split("/")
@@ -369,44 +372,84 @@ class Site:
             w, h = self.dims(rel)
             name = "%s, %s" % (m["title"], v["label"])
             slots.append(
-                '<a class="slot%s" href="parts/%s/" style="--x:%d;--y:%d;--w:%d;--h:%d">'
+                '<a class="slot%s" href="%sparts/%s/" style="--x:%d;--y:%d;--w:%d;--h:%d">'
                 '<img src="%s" width="%d" height="%d" alt="%s" loading="eager" decoding="async">'
                 '<span class="tag" aria-hidden="true">%s <b>%s</b></span></a>' % (
-                    " east" if place["x"] + nx / 2 > d["cols"] / 2 else "", mid, place["x"], place["y"], nx, ny, self.v(rel), w, h,
+                    " east" if place["x"] + nx / 2 > d["cols"] / 2 else "", root, mid, place["x"], place["y"], nx, ny, root + self.v(rel), w, h,
                     esc(name), esc(m["title"]), esc(v["label"])))
         return ('<figure class="drawer" style="--cols:%d;--rows:%d">'
-                '<div class="plate" role="group" aria-label="The library as one drawer">%s</div>'
-                "<figcaption>Every part in the library from straight above, at true scale on a %d x %d baseplate. "
+                '<div class="plate" role="group" aria-label="%s as one drawer">%s</div>'
+                "<figcaption>Every %s part from straight above, at true scale on a %d x %d baseplate. "
                 "Grey is printed; blue is what it holds. Choose one to open it.</figcaption></figure>" % (
-                    d["cols"], d["rows"], "".join(slots), d["cols"], d["rows"]))
+                    d["cols"], d["rows"], esc(c["title"]), "".join(slots), esc(c["title"]), d["cols"], d["rows"]))
 
-    def card(self, m):
+    def card(self, m, root=""):
         v = m["default_variant"]
         sizes = ", ".join(x["label"] for x in m["variants"])
         line = self.print_line(v)
         meta = ['<span class="sizes">%s</span>' % esc(sizes)]
         meta.append('<span class="time">%s</span>' % esc(line.split(" each")[0] if line else "Not sliced yet"))
-        return ('<li class="card" data-family="%s"><a href="parts/%s/">'
+        return ('<li class="card" data-family="%s"><a href="%sparts/%s/">'
                 '<span class="shot">%s</span>'
                 '<span class="name">%s<h3>%s</h3></span><p>%s</p><span class="meta">%s</span></a></li>') % (
-            m["family"], m["id"], self.img("", m, "card", "(min-width: 760px) 360px, 92vw", alt=""),
+            m["family"], root, m["id"], self.img(root, m, "card", "(min-width: 760px) 360px, 92vw", alt=""),
             self.footprint(v["cells"]), esc(m["title"]), esc(m["purpose"]), "".join(meta))
 
-    def index(self):
-        fams = []
-        for f in self.cat.families:
+    def families_html(self, families, root, kicker=False):
+        out = []
+        for f in families:
             ms = [m for m in self.cat.models if m["family"] == f["id"]]
-            fams.append('<section class="family" id="%s" data-family="%s" aria-labelledby="h-%s"><header><h2 id="h-%s">%s</h2>'
-                        "<p>%s</p></header><ul class=\"cards\">%s</ul></section>" % (
-                            f["id"], f["id"], f["id"], f["id"], esc(f["title"]), esc(f["blurb"]), "".join(self.card(m) for m in ms)))
+            kick = '<p class="kicker"><a href="%s%s/">%s</a></p>' % (root, f["collection"], esc(f["collection_title"])) if kicker else ""
+            out.append('<section class="family" id="%s" data-family="%s" aria-labelledby="h-%s"><header>%s<h2 id="h-%s">%s</h2>'
+                       "<p>%s</p></header><ul class=\"cards\">%s</ul></section>" % (
+                           f["id"], f["id"], f["id"], kick, f["id"], esc(f["title"]), esc(f["blurb"]),
+                           "".join(self.card(m, root) for m in ms)))
+        return "".join(out)
+
+    def models_in(self, c):
+        return [m for m in self.cat.models if any(f["id"] == m["family"] and f["collection"] == c["id"] for f in self.cat.families)]
+
+    def collection_card(self, c):
+        ms = self.models_in(c)
+        sizes = sum(len(m["variants"]) for m in ms)
+        return ('<li class="card collection"><a href="%s/"><span class="shot">%s</span><span class="name"><h3>%s</h3></span>'
+                '<p>%s</p><span class="meta"><span>%d designs, %d sizes</span><span>Open the collection</span></span></a></li>') % (
+            c["id"], self.img("", self.cat.by_id[c["image"]], "card", "(min-width: 760px) 560px, 92vw", alt=""), esc(c["title"]),
+            esc(c["blurb"]), len(ms), sizes)
+
+    def index(self):
         filters = "".join('<button type="button" aria-pressed="%s" data-filter="%s">%s</button>' % (
             "true" if fid == "all" else "false", fid, esc(t)) for fid, t in [("all", "All")] + [(f["id"], f["title"]) for f in self.cat.families])
         n_checks = len(self.cat.unique_checks())
         n_sizes = sum(len(m["variants"]) for m in self.cat.models)
         body = string.Template((SITE / "templates" / "index.html").read_text(encoding="utf-8")).substitute(
-            drawer=self.drawer(), families="".join(fams), filters=filters, models=len(self.cat.models), sizes=n_sizes,
-            checks=n_checks, files=len(self.cat.files()), library=self.v("assets/library.js"))
-        self.page("index.html", "Gridfinity parts, designed in code", body, current="library")
+            collections="".join(self.collection_card(c) for c in self.cat.collections),
+            families=self.families_html(self.cat.families, "", kicker=True), filters=filters, models=len(self.cat.models),
+            sizes=n_sizes, checks=n_checks, files=len(self.cat.files()), library=self.v("assets/library.js"))
+        self.page("index.html", "%s: designed in code, checked, printed" % self.cat.site["name"], body, current="library")
+
+    # -- a collection's page
+
+    def collection(self, c):
+        root = "../"
+        fams = [f for f in self.cat.families if f["collection"] == c["id"]]
+        credits = []
+        for key in c.get("credits", []):
+            cr = self.cat.credits[key]
+            what = '<a href="%s">%s</a>' % (esc(cr["url"]), esc(cr["what"])) if cr.get("url") else esc(cr["what"])
+            by = ", " + esc(cr["who"]) if cr["who"] != cr["what"] else ""
+            lic = " (%s)" % esc(cr["licence"]) if cr.get("licence") else ""
+            credits.append("<li>%s%s%s: %s.</li>" % (what, by, lic, esc(cr["how"])))
+        body = (
+            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Library</a></nav>'
+            '<header class="part-head"><h1>%s</h1><p class="purpose">%s</p></header>'
+            '<div class="prose collection-about">%s<p>Its parts build on:</p><ul>%s</ul>'
+            '<p><a href="%sstandards/">The standards</a> every part here follows.</p></div>'
+            '%s<section class="library" aria-label="%s parts">%s</section>') % (
+            root, esc(c["title"]), esc(c["blurb"]), markdown(c["description"]), "".join(credits), root,
+            self.drawer(c, root) if c.get("drawer") else "", esc(c["title"]), self.families_html(fams, root))
+        self.page("%s/index.html" % c["id"], "%s – %s" % (c["title"], self.cat.site["name"]), body, c["blurb"], "library",
+                  image="img/%s/card.webp" % c["image"])
 
     # -- a model's page
 
@@ -464,7 +507,8 @@ class Site:
             for x in views)
 
         body = (
-            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Library</a><span aria-hidden="true">/</span><a href="%s#%s">%s</a></nav>'
+            '<nav class="crumbs" aria-label="Breadcrumb"><a href="%s">Library</a><span aria-hidden="true">/</span><a href="%s%s/">%s</a>'
+            '<span aria-hidden="true">/</span><a href="%s%s/#%s">%s</a></nav>'
             '<header class="part-head"><h1>%s</h1><p class="purpose">%s</p></header>'
             '<div class="part-top"><section class="viewer" aria-label="The model in 3D">%s</section>'
             '<aside class="sheet" aria-label="Numbers">%s<p class="dl-jump"><a class="button" href="#downloads">Downloads</a>'
@@ -474,7 +518,7 @@ class Site:
             '<section id="what" class="prose"><h2>What it is for</h2>%s</section>'
             '%s%s%s%s%s'
             '</div><nav class="toc" aria-label="On this page"><ul>%s</ul><p><a class="button" href="#downloads">Downloads</a></p></nav></div>'
-        ) % (root, root, fam["id"], esc(fam["title"]), esc(m["title"]), esc(m["purpose"]), stage, "".join(blocks),
+        ) % (root, root, fam["collection"], esc(fam["collection_title"]), root, fam["collection"], fam["id"], esc(fam["title"]), esc(m["title"]), esc(m["purpose"]), stage, "".join(blocks),
              esc(self.cat.gh(m["source"])), esc(m["source"]), gallery, markdown(m["description"], link),
              self.numbers(m), self.checks(m), self.printing(m), self.downloads(m, root), self.credits(m),
              "".join('<li><a href="#%s">%s</a></li>' % (a, t) for a, t in (
@@ -637,7 +681,7 @@ class Site:
                 '<p class="purpose">Rendered from <a href="%s"><code>STANDARDS.md</code></a> when the site is built, so this page and the '
                 "repository say the same thing.</p></header>%s</article>") % (
             inline(title.lstrip("# ")), esc(self.cat.gh("STANDARDS.md")), markdown(rest, link, shift=0))
-        self.page("standards/index.html", "Standards – " + self.cat.site["name"], body, "The grid, the sizes we use, magnets and the stacking fit every part here follows.", "standards")
+        self.page("standards/index.html", "Standards – " + self.cat.site["name"], body, "What every part here follows: printing, magnets, and for Gridfinity the grid, the sizes we use and the stacking fit.", "standards")
 
     def about(self):
         body = string.Template((SITE / "templates" / "about.html").read_text(encoding="utf-8")).substitute(
@@ -664,7 +708,8 @@ class Site:
                               "filament": p["filament"]} for p in m["plates"]]
             out["coupons"] = [{"id": c["id"], "title": c["title"], "files": ["files/" + f for f in c["files"]]} for c in m["coupons"]]
             return out
-        doc = {"site": self.cat.site, "look": self.cat.look, "families": self.cat.families, "credits": self.cat.credits,
+        doc = {"site": self.cat.site, "look": self.cat.look, "collections": self.cat.collections, "families": self.cat.families,
+               "credits": self.cat.credits,
                "models": [clean(m) for m in self.cat.models]}
         self.write("data/catalog.json", json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
 
@@ -687,6 +732,8 @@ class Site:
         for f in sorted(files):
             self.copy(ROOT / f, "files/" + f)
         self.index()
+        for c in self.cat.collections:
+            self.collection(c)
         for m in self.cat.models:
             self.model(m)
         self.standards()

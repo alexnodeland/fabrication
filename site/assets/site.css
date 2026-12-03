@@ -169,6 +169,15 @@ main { padding-bottom: 72px; }
 .meta { margin-top: auto; padding: 10px 6px 0; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; color: var(--ink-2); }
 .meta .time { white-space: nowrap; }
 .fp { flex: none; fill: var(--ink-2); width: auto; height: 22px; }
+
+/* --- collections ---------------------------------------------------------------------------------------------------- */
+.collections { margin: 8px 0 64px; }
+.collections .lede { margin: 16px 0 20px; color: var(--ink-2); max-width: 70ch; }
+.cards.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.kicker { margin: 0 0 4px; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.kicker a { color: var(--ink-2); text-decoration: none; }
+.kicker a:hover { color: var(--ink); text-decoration: underline; }
+.collection-about { margin-bottom: 40px; }
 .fp.inline { display: inline-block; height: 14px; vertical-align: -1px; margin-left: 8px; fill: var(--blue); }
 
 /* --- a model's page ------------------------------------------------------------------------------------------------- */

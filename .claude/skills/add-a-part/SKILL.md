@@ -50,7 +50,9 @@ the general know-how; this is what this repository adds.
 Something that isn't Gridfinity (a storage box, a printer accessory, a baseplate for a toolbox) gets its own folder,
 `models/<family>/`: its scripts, a README, a Makefile whose `models` target builds and checks everything in it, and
 an `out/` that git ignores. Add that target to the root Makefile's `models`, the family to `site/catalog.toml`'s
-`[[families]]`, and its credits to `NOTICE`. Put a shape two families share (a hinge, a clasp, a lattice) in a library
+`[[families]]` with its `collection`, and its credits to `NOTICE`. A new set of parts that work together (a toolbox's
+inserts, printer accessories) is a `[[collections]]` entry: its blurb, description, credits, a model whose picture
+stands for it, and a `drawer` if it's a grid system. It gets a page of its own on the website. Put a shape two families share (a hinge, a clasp, a lattice) in a library
 both import, with its own checks.
 
 ## A tray
