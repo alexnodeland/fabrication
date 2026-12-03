@@ -1,6 +1,6 @@
 # Trays
 
-![The 6x5 tray with a 3U bin in a back socket and a 1U bin in the front one](render/tray.png)
+![The 6x5 tray with a 3U bin in a back socket and a 1U bin in the front one](render/tray.webp)
 
 ## 6x5 project tray
 
@@ -12,7 +12,7 @@ Gridfinity sockets take bins up to 3U **and still let the next tray stack on top
 | `build.py` | The tray, built headless by FreeCAD with its checks (`HOLLOW_FEET=1` builds v3's hollow feet, only to see the printing checks fail) |
 | `out/gridfinity-tray-6x5.stl` / `.step` | The tray |
 | `out/gridfinity-tray-6x5-x1.3mf` | It sliced for the X2D (PLA, Textured PEI): about 7h53, 236 g |
-| `render/render.py` | The renders here (Blender): `tray.png`, `front.png`, `side.png`, `magnets.png`, `top.png`, `stack.png`, `underside.png` |
+| `render/render.py` | The renders here (Blender): `tray.webp`, `front.webp`, `side.webp`, `magnets.webp`, `top.webp`, `stack.webp`, `underside.webp` |
 
 ```sh
 make trays                                                    # from the repository's root: build and check
@@ -23,6 +23,7 @@ OUTDIR="$PWD/out" BIN=gridfinity-tray-6x5 ../bins/slice.sh    # from here: time,
 ### Where it comes from
 
 The layout follows the Rugged Ultimate MakerTray (MakerWorld 1356496):
+
 - a back row: a large compartment, four small ones and a medium one;
 - a long slot with low ridges for screwdrivers and pens;
 - a big bay;
@@ -37,7 +38,7 @@ We measured that tray from its file and built this one from scratch; none of its
 doesn't allow sharing a remix, and a remix wouldn't have helped anyway: its spots sit 11 mm under the next tray,
 room for a 1U bin at most.
 
-![Top view: the layout](render/top.png)
+![Top view: the layout](render/top.webp)
 
 ### What's different, and why
 
@@ -51,15 +52,15 @@ room for a 1U bin at most.
   ceiling was a 39 mm bridge that sagged into strings, and only thin rings held the first layer to the plate. The
   build now checks both (Results).
 
-![A second tray lifted above the first: the 3U bin stands under it](render/stack.png)
+![A second tray lifted above the first: the 3U bin stands under it](render/stack.webp)
 
-![Low at the front: the cut-down front wall, its chamfers and the scoops](render/front.png)
+![Low at the front: the cut-down front wall, its chamfers and the scoops](render/front.webp)
 
-![The left wall from outside: the lattice from the dividers to just under the top, and along the front chamfer](render/side.png)
+![The left wall from outside: the lattice from the dividers to just under the top, and along the front chamfer](render/side.webp)
 
-![The magnet trays: a horseshoe sunk in each floor](render/magnets.png)
+![The magnet trays: a horseshoe sunk in each floor](render/magnets.webp)
 
-![From below: solid Gridfinity feet under every cell, and the magnet holes](render/underside.png)
+![From below: solid Gridfinity feet under every cell, and the magnet holes](render/underside.webp)
 
 ### The numbers
 

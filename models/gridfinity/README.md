@@ -4,7 +4,7 @@
 [![Built with FreeCAD](https://img.shields.io/badge/built%20with-FreeCAD%201.x-orange.svg)](https://www.freecad.org)
 [![Gridfinity](https://img.shields.io/badge/system-Gridfinity-lightgrey.svg)](https://gridfinity.xyz)
 
-![The X2D hotend and sock holders, loaded: three nozzle socks and two hotends](x2d/render/hotend-and-sock-bins.png)
+![The X2D hotend and sock holders, loaded: three nozzle socks and two hotends](x2d/render/hotend-and-sock-bins.webp)
 
 Gridfinity bins designed in code: each is a FreeCAD script that builds the part, checks it against the Gridfinity
 standard and its own fits, and writes STL and STEP. Printed on a Bambu Lab X2D, sliced by Bambu Studio's command

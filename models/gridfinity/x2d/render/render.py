@@ -2,8 +2,8 @@
 
     /opt/homebrew/bin/blender -b -P render/render.py -- [--samples N]
 
-Writes render/hotend-and-sock-bins.png (loaded, 3/4), render/empty.png (3/4, no parts),
-render/top.png (orthographic, loaded).
+Writes render/hotend-and-sock-bins.webp (loaded, 3/4), render/empty.webp (3/4, no parts),
+render/top.webp (orthographic, loaded).
 """
 
 import math
@@ -36,6 +36,8 @@ try:
 except Exception as e:  # CPU fallback is fine for previews
     print("GPU setup skipped:", e)
 scene.render.resolution_x, scene.render.resolution_y = (900, 550) if "--preview" in argv else (1800, 1100)
+scene.render.image_settings.file_format = "WEBP"  # small enough to keep in git
+scene.render.image_settings.quality = 82
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 
@@ -127,12 +129,12 @@ def shoot(path):
 
 
 camera(Vector((0.20, -0.29, 0.27)), lens=68)
-shoot(os.path.join(HERE, "hotend-and-sock-bins.png"))
+shoot(os.path.join(HERE, "hotend-and-sock-bins.webp"))
 for p in parts:
     p.hide_render = True
-shoot(os.path.join(HERE, "empty.png"))
+shoot(os.path.join(HERE, "empty.webp"))
 for p in parts:
     p.hide_render = False
 cam = camera(centre + Vector((0, 0, 0.3)), ortho=0.175)
 cam.rotation_euler = (0, 0, 0)
-shoot(os.path.join(HERE, "top.png"))
+shoot(os.path.join(HERE, "top.webp"))

@@ -1,14 +1,14 @@
 name: pages
-# Publishes the website (gridfinity.alexnodeland.com) to GitHub Pages. site/build.py makes it from the catalog, the
-# tracked STLs and 3MFs, site/reports.json, STANDARDS.md and the committed pictures and 3D models, with Python alone:
-# FreeCAD and Blender run locally (`make check`, `make renders`), so nothing here needs them. The site test runs on
-# the built site before it is uploaded, and a failure stops the deploy.
+# Publishes the website (make.alexnodeland.com) to GitHub Pages. site/build.py makes it from the catalog, the model
+# files site/models.lock.json pins (a release's assets, fetched here), site/reports.json, STANDARDS.md and the
+# committed pictures, with Python alone: FreeCAD and Blender run locally (`make models`, `make renders`), so nothing
+# here needs them. The site test runs on the built site before it is uploaded, and a failure stops the deploy.
 on:
   push:
     branches: [main]
     paths:
       - "site/**"
-      - "*/out/**"
+      - "scripts/models_release.py"
       - "STANDARDS.md"
       - "NOTICE"
       - ".github/workflows/pages.yml"
@@ -32,6 +32,8 @@ jobs:
         with:
           python-version: "3.12"  # tomllib needs 3.11 or later
       - uses: actions/configure-pages@v5
+      - name: Fetch the pinned model files
+        run: python3 -I scripts/models_release.py fetch
       - name: Build the site
         run: python3 site/build.py
       - name: Test it

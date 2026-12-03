@@ -16,6 +16,7 @@ of the same parts leaves git clean.
 import json
 import pathlib
 import re
+
 import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

@@ -19,7 +19,7 @@ COLOUR="${COLOUR:-#000000}"
 MACHINE="Bambu Lab X2D 0.4 nozzle"
 PROCESS="${LAYER}mm Standard @BBL X2D"
 FILAMENT="Bambu PLA Basic @BBL X2D 0.4 nozzle"
-OUTDIR="${OUTDIR:-$HERE/out}"  # where the STLs are and the project goes (trays/ uses this script too)
+OUTDIR="${OUTDIR:-$HERE/out}" # where the STLs are and the project goes (trays/ uses this script too)
 P="$HERE/out/presets"
 MODELS=()
 for b in $BIN; do

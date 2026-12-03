@@ -2,8 +2,8 @@
 
     /Applications/Blender.app/Contents/MacOS/Blender -b -P render/render.py -- [--preview] [--samples N]
 
-Writes render/electronics.png (every part built so far, laid out on a table, loaded with stand-ins of what it holds)
-and closer views: render/resistors.png, breadboards.png, wires.png and pinboard.png. Needs out/ built first. A part whose STL isn't there
+Writes render/electronics.webp (every part built so far, laid out on a table, loaded with stand-ins of what it holds)
+and closer views: render/resistors.webp, breadboards.webp, wires.webp and pinboard.webp. Needs out/ built first. A part whose STL isn't there
 yet is left out.
 """
 
@@ -37,6 +37,8 @@ try:
 except Exception as e:  # CPU is fine for previews
     print("GPU setup skipped:", e)
 scene.render.resolution_x, scene.render.resolution_y = (900, 600) if "--preview" in argv else (1800, 1200)
+scene.render.image_settings.file_format = "WEBP"  # small enough to keep in git
+scene.render.image_settings.quality = 82
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 
@@ -189,16 +191,16 @@ def shoot(name):
 
 
 camera(Vector((0.38, -0.34, 0.42)), Vector((165.0, 140.0, 10.0)) * S, lens=40)
-shoot("electronics.png")
+shoot("electronics.webp")
 if "resistors" in loaded:
     camera(Vector((0.17, -0.16, 0.17)), Vector((84.0, 42.0, 10.0)) * S, lens=45)
-    shoot("resistors.png")
+    shoot("resistors.webp")
 if "wires" in loaded:
     camera(Vector((0.14, 0.10, 0.17)), Vector((122.0, 252.0, 10.0)) * S, lens=50)
-    shoot("wires.png")
+    shoot("wires.webp")
 if "pinboard" in loaded:
     camera(Vector((0.36, -0.05, 0.13)), Vector((292.0, 72.0, 10.0)) * S, lens=55)
-    shoot("pinboard.png")
+    shoot("pinboard.webp")
 if "breadboards" in loaded:
     camera(Vector((0.36, -0.12, 0.20)), Vector((211.0, 105.0, 30.0)) * S, lens=45)
-    shoot("breadboards.png")
+    shoot("breadboards.webp")

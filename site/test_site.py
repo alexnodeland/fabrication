@@ -17,8 +17,9 @@ import json
 import pathlib
 import re
 import sys
-import tomllib
 import unittest
+
+import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -28,7 +29,8 @@ import build  # noqa: E402
 
 CAT = tomllib.loads((SITE / "catalog.toml").read_text(encoding="utf-8"))
 REPORTS = json.loads((SITE / "reports.json").read_text(encoding="utf-8"))
-TRACKED = build.tracked()
+TRACKED = build.tracked()  # git's files: the GitHub links name these
+HELD = TRACKED | build.pinned()  # and the model files the lock pins: the downloads come from these
 PRINTABLE = (".stl", ".step", ".3mf")
 BUDGET_MB = 150  # GitHub Pages publishes up to 1 GB; this site is about a tenth of its budget
 LIMITS_KB = {"views": 450, "drawer": 400, "glb": 1500}  # a picture, a drawer tile, a 3D model
@@ -92,10 +94,13 @@ def pages():
     return sorted(OUT.rglob("*.html"))
 
 
-def parsed(path, _cache={}):
-    if path not in _cache:
-        _cache[path] = Page(path.read_text(encoding="utf-8"))
-    return _cache[path]
+_PARSED = {}
+
+
+def parsed(path):
+    if path not in _PARSED:
+        _PARSED[path] = Page(path.read_text(encoding="utf-8"))
+    return _PARSED[path]
 
 
 def resolve(page, ref, base=None):
@@ -118,11 +123,12 @@ def gh_paths(text):
 class Catalog(unittest.TestCase):
     def test_every_printable_file_is_offered_or_excluded(self):
         listed = build.Catalog().files()
-        out = {p for p in TRACKED if "/out/" in p and p.endswith(PRINTABLE)}
-        excluded = {p for p in out for e in CAT["exclude"] if fnmatch.fnmatch(p, e["pattern"])}
-        self.assertEqual(sorted(out - listed - excluded), [], "tracked under out/ but on no page and not excluded")
-        self.assertEqual(sorted(listed - TRACKED), [], "listed but not tracked")
-        for e in CAT["exclude"]:
+        out = {p for p in HELD if "/out/" in p and p.endswith(PRINTABLE)}
+        excluded = {p for p in out for e in CAT.get("exclude", []) if fnmatch.fnmatch(p, e["pattern"])}
+        self.assertEqual(sorted(out - listed - excluded), [], "pinned under out/ but on no page and not excluded")
+        self.assertEqual(sorted(listed - HELD), [], "listed but neither tracked nor pinned")
+        self.assertFalse({p for p in TRACKED if "/out/" in p and p.endswith(PRINTABLE)}, "a model file in git: publish it instead")
+        for e in CAT.get("exclude", []):
             self.assertTrue(e["reason"].strip())
             self.assertTrue(any(fnmatch.fnmatch(p, e["pattern"]) for p in out), "exclusion matches nothing: " + e["pattern"])
 
@@ -224,7 +230,7 @@ class Built(unittest.TestCase):
         for rel in ["index.html", "standards/index.html", "about/index.html", "404.html", "data/catalog.json"] + [
                 "parts/%s/index.html" % m["id"] for m in CAT["models"]]:
             self.assertTrue((OUT / rel).is_file(), rel)
-        self.assertEqual((OUT / "CNAME").read_text().strip(), "gridfinity.alexnodeland.com")
+        self.assertEqual((OUT / "CNAME").read_text().strip(), CAT["site"]["url"].split("//")[1].strip("/"))
         self.assertIn('<base href="/">', (OUT / "404.html").read_text(encoding="utf-8"))
 
     def test_well_formed(self):
@@ -235,7 +241,7 @@ class Built(unittest.TestCase):
         missing = []
         for p in pages():
             doc = parsed(p)
-            for tag, ref in doc.refs:
+            for _tag, ref in doc.refs:
                 target = resolve(p, ref, doc.base)
                 if target is not None and not target.is_file():
                     missing.append("%s: %s" % (p.relative_to(OUT), ref))
@@ -318,7 +324,7 @@ class Built(unittest.TestCase):
         for f in build.Catalog().files():
             self.assertEqual((OUT / "files" / f).read_bytes(), (ROOT / f).read_bytes(), f)
         shipped = {str(p.relative_to(OUT / "files")) for p in (OUT / "files").rglob("*") if p.is_file()}
-        self.assertEqual(sorted(shipped - TRACKED), [], "a download git doesn't track")
+        self.assertEqual(sorted(shipped - HELD), [], "a download neither git nor the models lock holds")
         self.assertFalse(any("/slice/" in s for s in shipped))
 
     def test_standards_page_is_standards_md(self):

@@ -1,5 +1,6 @@
 # The same gate as `make check`: Claude Code's plugin validation, the skills check, shell, Python and
-# workflow lint, Markdown lint and the unit tests. Renovate pins the actions to digests.
+# workflow lint, Markdown lint, the unit tests, the scrub, the pinned model files and the website's test. The models
+# themselves build locally, where FreeCAD is (`make models`). Renovate pins the actions to digests.
 name: CI
 
 on:
@@ -33,4 +34,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq shfmt
           pipx install ruff==0.17.6
           bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12 /usr/local/bin
+      - name: Model files
+        # Build outputs live in a release, pinned by site/models.lock.json; make check tests the website with them.
+        run: python3 -I scripts/models_release.py fetch
       - run: make check

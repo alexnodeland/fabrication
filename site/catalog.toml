@@ -14,9 +14,9 @@
 # Descriptions are Markdown (paragraphs, lists, **bold**, `code`, [links](url)).
 
 [site]
-name = "Gridfinity"
-url = "https://gridfinity.alexnodeland.com/"
-repo = "alexnodeland/gridfinity"
+name = "make"
+url = "https://make.alexnodeland.com/"
+repo = "alexnodeland/make"
 branch = "main"
 description = "Gridfinity bins, trays and holders, each designed in code: a FreeCAD script that builds the part, checks it against the standard and its own fits, and writes STL, STEP and a ready-to-print Bambu Studio project."
 
@@ -54,12 +54,6 @@ id = "x2d"
 title = "X2D parts"
 blurb = "Holders for the Bambu Lab X2D's quick-swap hotends and nozzle socks."
 
-# Files under */out/ that no model offers for download, and why. The site test fails on any tracked file there that
-# is neither listed by a model nor matched here.
-[[exclude]]
-pattern = "x2d/out/ref/*.stl"
-reason = "Stand-ins for the hotends and socks the X2D holders hold: the build seats them to check the fit, and the pictures show them in blue. They are not printed."
-
 # The library as one drawer: every part from above, at true scale, on a baseplate of `cols` x `rows` cells. Each place
 # is a variant (model/variant) and its top-left cell, counted from 0.
 [drawer]
@@ -89,9 +83,9 @@ id = "bin"
 family = "bins"
 title = "Plain bin"
 purpose = "An open bin of any size, with magnets at its corners and a stacking lip that grips the bin above it."
-source = "bins/build.py"
+source = "models/gridfinity/bins/build.py"
 make = "make bins"
-readme = "bins/README.md"
+readme = "models/gridfinity/bins/README.md"
 default = "1x1x3u"
 description = """
 One open pocket on standard Gridfinity feet. Its walls are 1.2 mm, three lines of a 0.4 mm nozzle; its floor sits
@@ -144,60 +138,60 @@ card = "lineup"
 id = "1x1x1u"
 label = "1x1x1U"
 params = { NX = 1, NY = 1, NU = 1, MAGNETS = true, LIP_FIT = 0.25 }
-stl = "bins/out/gridfinity-bin-1x1x1u-mag.stl"
-step = "bins/out/gridfinity-bin-1x1x1u-mag.step"
-report = "bins/out/report.json"
+stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag.stl"
+step = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag.step"
+report = "models/gridfinity/bins/out/report.json"
 holds = "{capacity_ml} mL, a tray 5.6 mm deep"
 
 [[models.variants]]
 id = "1x1x2u"
 label = "1x1x2U"
 params = { NX = 1, NY = 1, NU = 2, MAGNETS = true, LIP_FIT = 0.25 }
-stl = "bins/out/gridfinity-bin-1x1x2u-mag.stl"
-step = "bins/out/gridfinity-bin-1x1x2u-mag.step"
-report = "bins/out/report.json"
+stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag.stl"
+step = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag.step"
+report = "models/gridfinity/bins/out/report.json"
 holds = "{capacity_ml} mL"
 
 [[models.variants]]
 id = "1x1x3u"
 label = "1x1x3U"
 params = { NX = 1, NY = 1, NU = 3, MAGNETS = true, LIP_FIT = 0.25 }
-stl = "bins/out/gridfinity-bin-1x1x3u-mag.stl"
-step = "bins/out/gridfinity-bin-1x1x3u-mag.step"
-report = "bins/out/report.json"
+stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag.stl"
+step = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag.step"
+report = "models/gridfinity/bins/out/report.json"
 holds = "{capacity_ml} mL"
 
 [[models.variants]]
 id = "3x1x3u"
 label = "3x1x3U"
 params = { NX = 3, NY = 1, NU = 3, MAGNETS = true, LIP_FIT = 0.05 }
-stl = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.stl"
-step = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.step"
-report = "bins/out/report.json"
+stl = "models/gridfinity/bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.stl"
+step = "models/gridfinity/bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.step"
+report = "models/gridfinity/bins/out/report.json"
 holds = "{capacity_ml} mL"
 
 [[models.plates]]
-file = "bins/out/gridfinity-bin-1x1x3u-mag-x1.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag-x1.3mf"
 holds = { "1x1x3u" = 1 }
 
 [[models.plates]]
-file = "bins/out/gridfinity-bin-1x1x1u-mag-x1.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag-x1.3mf"
 holds = { "1x1x1u" = 1 }
 
 [[models.plates]]
-file = "bins/out/gridfinity-bin-1x1x2u-mag-x1.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag-x1.3mf"
 holds = { "1x1x2u" = 1 }
 
 [[models.plates]]
-file = "bins/out/gridfinity-bins-1u-2u-mag-x4.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bins-1u-2u-mag-x4.3mf"
 holds = { "1x1x1u" = 2, "1x1x2u" = 2 }
 
 [[models.plates]]
-file = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.05-x2.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bin-3x1x3u-mag-fit0.05-x2.3mf"
 holds = { "3x1x3u" = 2 }
 
 [[models.plates]]
-file = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf"
 holds = { "3x1x3u" = 2 }
 note = "The pair we printed first, at a stacking fit of 0.10: they stacked snugly but could be snugger, so the current files and the plate above are at 0.05."
 
@@ -205,7 +199,7 @@ note = "The pair we printed first, at a stacking fit of 0.10: they stacked snugl
 id = "lip-rings"
 title = "Stacking-lip rings"
 purpose = "The top of a 1x1 bin, its lip at 0.15, 0.10 and 0.05 a side, marked by 1, 2 and 3 notches: stack each on a printed bin's feet to choose a fit."
-files = ["bins/out/gridfinity-lip-coupon-fit0.15.stl", "bins/out/gridfinity-lip-coupon-fit0.10.stl", "bins/out/gridfinity-lip-coupon-fit0.05.stl"]
+files = ["models/gridfinity/bins/out/gridfinity-lip-coupon-fit0.15.stl", "models/gridfinity/bins/out/gridfinity-lip-coupon-fit0.10.stl", "models/gridfinity/bins/out/gridfinity-lip-coupon-fit0.05.stl"]
 note = "We didn't print these: a loose bin still stacks, so we printed bins instead."
 
 # --------------------------------------------------------------------------------------------------------- trays --
@@ -215,9 +209,9 @@ id = "tray-6x5"
 family = "trays"
 title = "Project tray, 6x5"
 purpose = "A stackable organiser with Gridfinity feet under every cell, and three sockets that take 3U bins and still let the next tray stack on top."
-source = "trays/build.py"
+source = "models/gridfinity/trays/build.py"
 make = "make trays"
-readme = "trays/README.md"
+readme = "models/gridfinity/trays/README.md"
 default = "6x5"
 description = """
 A 6x5 Gridfinity bin laid out as a project tray: a back row of a large compartment, four small ones and a medium one;
@@ -265,14 +259,14 @@ id = "6x5"
 label = "6x5"
 params = { NX = 6, NY = 5, LIP_FIT = 0.05 }
 height = "36.9 mm with the lip"
-stl = "trays/out/gridfinity-tray-6x5.stl"
-step = "trays/out/gridfinity-tray-6x5.step"
-report = "trays/out/report.json"
+stl = "models/gridfinity/trays/out/gridfinity-tray-6x5.stl"
+step = "models/gridfinity/trays/out/gridfinity-tray-6x5.step"
+report = "models/gridfinity/trays/out/report.json"
 holds = "6 compartments, a slot, a bay, 3 sockets for 3U bins, 2 magnet trays"
 magnets = 22
 
 [[models.plates]]
-file = "trays/out/gridfinity-tray-6x5-x1.3mf"
+file = "models/gridfinity/trays/out/gridfinity-tray-6x5-x1.3mf"
 holds = { "6x5" = 1 }
 note = "The project's filament colour is near the marble PLA we print it in, so Bambu Studio maps it to that spool."
 
@@ -283,9 +277,9 @@ id = "resistors"
 family = "electronics"
 title = "Resistor bins"
 purpose = "Narrow slots that each hold a few resistors of one value, with a flat shelf at the back for a label."
-source = "electronics/resistors.py"
+source = "models/gridfinity/electronics/resistors.py"
 make = "make electronics"
-readme = "electronics/README.md"
+readme = "models/gridfinity/electronics/README.md"
 default = "4x2x3u"
 description = """
 Slots 68.6 mm long take a 1/4 W resistor lying flat with straight leads. The 4x2 bin has fifteen, each just wide
@@ -328,26 +322,26 @@ card = "lineup"
 id = "4x2x3u"
 label = "4x2x3U"
 params = { NX = 4, NY = 2, NU = 3, KEYS = true, LIP_FIT = 0.05 }
-stl = "electronics/out/gridfinity-resistors-4x2x3u.stl"
-step = "electronics/out/gridfinity-resistors-4x2x3u.step"
-report = "electronics/out/resistors.json"
+stl = "models/gridfinity/electronics/out/gridfinity-resistors-4x2x3u.stl"
+step = "models/gridfinity/electronics/out/gridfinity-resistors-4x2x3u.step"
+report = "models/gridfinity/electronics/out/resistors.json"
 holds = "{slots} slots, {slot_mm.0} mm wide"
 
 [[models.variants]]
 id = "3x2x3u"
 label = "3x2x3U"
 params = { NX = 3, NY = 2, NU = 3, KEYS = true, LIP_FIT = 0.05 }
-stl = "electronics/out/gridfinity-resistors-3x2x3u.stl"
-step = "electronics/out/gridfinity-resistors-3x2x3u.step"
-report = "electronics/out/resistors.json"
+stl = "models/gridfinity/electronics/out/gridfinity-resistors-3x2x3u.stl"
+step = "models/gridfinity/electronics/out/gridfinity-resistors-3x2x3u.step"
+report = "models/gridfinity/electronics/out/resistors.json"
 holds = "{slots} slots, {slot_mm.0} mm wide"
 
 [[models.plates]]
-file = "electronics/out/gridfinity-resistors-4x2x3u-x1.3mf"
+file = "models/gridfinity/electronics/out/gridfinity-resistors-4x2x3u-x1.3mf"
 holds = { "4x2x3u" = 1 }
 
 [[models.plates]]
-file = "electronics/out/gridfinity-resistors-3x2x3u-x1.3mf"
+file = "models/gridfinity/electronics/out/gridfinity-resistors-3x2x3u-x1.3mf"
 holds = { "3x2x3u" = 1 }
 
 [[models]]
@@ -355,9 +349,9 @@ id = "breadboards"
 family = "electronics"
 title = "Breadboard holder"
 purpose = "Two full-size and two mini breadboards standing on edge in one 1x5 bin, with spare slots for tweezers and jumpers."
-source = "electronics/breadboards.py"
+source = "models/gridfinity/electronics/breadboards.py"
 make = "make electronics"
-readme = "electronics/README.md"
+readme = "models/gridfinity/electronics/README.md"
 default = "1x5x3u"
 description = """
 Two full-size (830-point) breadboards stand in long slots down the bin, and two minis (170-point) in short slots across
@@ -393,13 +387,13 @@ views = [
 id = "1x5x3u"
 label = "1x5x3U"
 params = { NX = 1, NY = 5, NU = 3, LIP_FIT = 0.05 }
-stl = "electronics/out/gridfinity-breadboards-1x5x3u.stl"
-step = "electronics/out/gridfinity-breadboards-1x5x3u.step"
-report = "electronics/out/breadboards.json"
+stl = "models/gridfinity/electronics/out/gridfinity-breadboards-1x5x3u.stl"
+step = "models/gridfinity/electronics/out/gridfinity-breadboards-1x5x3u.step"
+report = "models/gridfinity/electronics/out/breadboards.json"
 holds = "{boards} full-size and {boards} mini breadboards"
 
 [[models.plates]]
-file = "electronics/out/gridfinity-breadboards-1x5x3u-x1.3mf"
+file = "models/gridfinity/electronics/out/gridfinity-breadboards-1x5x3u-x1.3mf"
 holds = { "1x5x3u" = 1 }
 
 [[models]]
@@ -407,9 +401,9 @@ id = "wires"
 family = "electronics"
 title = "Jumper wire holders"
 purpose = "Combs that hold breadboard jumper wires straight across, sorted by colour, for 10, 15 and 20 cm wires."
-source = "electronics/wires.py"
+source = "models/gridfinity/electronics/wires.py"
 make = "make electronics"
-readme = "electronics/README.md"
+readme = "models/gridfinity/electronics/README.md"
 default = "10cm"
 description = """
 Each wire lies straight across the holder, one colour to a gap. Combs of upright fins hold it near both ends, and a
@@ -459,9 +453,9 @@ id = "10cm"
 label = "10 cm, 3x2"
 params = { NX = 3, NY = 2 }
 height = "19.7 mm, no lip"
-stl = "electronics/out/gridfinity-wires-10cm-3x2.stl"
-step = "electronics/out/gridfinity-wires-10cm-3x2.step"
-report = "electronics/out/wires.json"
+stl = "models/gridfinity/electronics/out/gridfinity-wires-10cm-3x2.stl"
+step = "models/gridfinity/electronics/out/gridfinity-wires-10cm-3x2.step"
+report = "models/gridfinity/electronics/out/wires.json"
 holds = "{gaps} gaps of {wires_per_gap} wires, 10 cm"
 
 [[models.variants]]
@@ -469,9 +463,9 @@ id = "15cm"
 label = "15 cm, 4x2"
 params = { NX = 4, NY = 2 }
 height = "19.7 mm, no lip"
-stl = "electronics/out/gridfinity-wires-15cm-4x2.stl"
-step = "electronics/out/gridfinity-wires-15cm-4x2.step"
-report = "electronics/out/wires.json"
+stl = "models/gridfinity/electronics/out/gridfinity-wires-15cm-4x2.stl"
+step = "models/gridfinity/electronics/out/gridfinity-wires-15cm-4x2.step"
+report = "models/gridfinity/electronics/out/wires.json"
 holds = "{gaps} gaps of {wires_per_gap} wires, 15 cm"
 
 [[models.variants]]
@@ -479,45 +473,45 @@ id = "20cm"
 label = "20 cm, 5x2"
 params = { NX = 5, NY = 2 }
 height = "19.7 mm, no lip"
-stl = "electronics/out/gridfinity-wires-20cm-5x2.stl"
-step = "electronics/out/gridfinity-wires-20cm-5x2.step"
-report = "electronics/out/wires.json"
+stl = "models/gridfinity/electronics/out/gridfinity-wires-20cm-5x2.stl"
+step = "models/gridfinity/electronics/out/gridfinity-wires-20cm-5x2.step"
+report = "models/gridfinity/electronics/out/wires.json"
 holds = "{gaps} gaps of {wires_per_gap} wires, 20 cm"
 
 [[models.plates]]
-file = "electronics/out/gridfinity-wires-10cm-3x2-x1.3mf"
+file = "models/gridfinity/electronics/out/gridfinity-wires-10cm-3x2-x1.3mf"
 holds = { "10cm" = 1 }
 
 [[models.plates]]
-file = "electronics/out/gridfinity-wires-15cm-4x2-x1.3mf"
+file = "models/gridfinity/electronics/out/gridfinity-wires-15cm-4x2-x1.3mf"
 holds = { "15cm" = 1 }
 
 [[models.plates]]
-file = "electronics/out/gridfinity-wires-20cm-5x2-x1.3mf"
+file = "models/gridfinity/electronics/out/gridfinity-wires-20cm-5x2-x1.3mf"
 holds = { "20cm" = 1 }
 
 [[models.coupons]]
 id = "wires-coupon"
 title = "Pinch coupon"
 purpose = "One comb with six gaps: plain at the ends, and pinches of 0.7, 0.8, 0.9 and 1.0 mm marked by 1 to 4 dots. It settles the pinch."
-files = ["electronics/out/gridfinity-wires-coupon.stl", "electronics/out/gridfinity-wires-coupon.step", "electronics/out/gridfinity-wires-coupon-x1.3mf"]
-report = "electronics/out/wires.json"
-stl = "electronics/out/gridfinity-wires-coupon.stl"
+files = ["models/gridfinity/electronics/out/gridfinity-wires-coupon.stl", "models/gridfinity/electronics/out/gridfinity-wires-coupon.step", "models/gridfinity/electronics/out/gridfinity-wires-coupon-x1.3mf"]
+report = "models/gridfinity/electronics/out/wires.json"
+stl = "models/gridfinity/electronics/out/gridfinity-wires-coupon.stl"
 
 [[models.coupons]]
 id = "electronics-coupons"
 title = "Both electronics coupons on one plate"
 purpose = "The pinch coupon and the pin board's slot coupon, printed together."
-files = ["electronics/out/gridfinity-electronics-coupons.3mf"]
+files = ["models/gridfinity/electronics/out/gridfinity-electronics-coupons.3mf"]
 
 [[models]]
 id = "pinboard"
 family = "electronics"
 title = "Pin board"
 purpose = "A 2x2 plate that stores through-hole parts standing by their leads, in slots on the breadboard's 2.54 mm lattice."
-source = "electronics/pinboard.py"
+source = "models/gridfinity/electronics/pinboard.py"
 make = "make electronics"
-readme = "electronics/README.md"
+readme = "models/gridfinity/electronics/README.md"
 default = "2x2x4u"
 description = """
 Resistors, diodes, LEDs, capacitors, transistors, pin headers and DIP ICs stand in the board by their leads, pushed
@@ -565,29 +559,29 @@ id = "2x2x4u"
 label = "2x2x4U"
 params = { NX = 2, NY = 2, NU = 4, SLOT_W = 0.55 }
 height = "28.0 mm, no lip"
-stl = "electronics/out/gridfinity-pinboard-2x2.stl"
-step = "electronics/out/gridfinity-pinboard-2x2.step"
-report = "electronics/out/pinboard.json"
+stl = "models/gridfinity/electronics/out/gridfinity-pinboard-2x2.stl"
+step = "models/gridfinity/electronics/out/gridfinity-pinboard-2x2.step"
+report = "models/gridfinity/electronics/out/pinboard.json"
 holds = "{holes} lead holes in {slots} strips"
 upside_down = true
 
 [[models.plates]]
-file = "electronics/out/gridfinity-pinboard-2x2-x1.3mf"
+file = "models/gridfinity/electronics/out/gridfinity-pinboard-2x2-x1.3mf"
 holds = { "2x2x4u" = 1 }
 
 [[models.coupons]]
 id = "pinboard-coupon"
 title = "Slot-width coupon"
 purpose = "The board's slots at 0.5, 0.6, 0.7 and 0.8 mm, marked by 1 to 4 notches, each group across a DIP channel. It settles the slot width."
-files = ["electronics/out/gridfinity-pinboard-coupon.stl", "electronics/out/gridfinity-pinboard-coupon.step", "electronics/out/gridfinity-pinboard-coupon-x1.3mf"]
-report = "electronics/out/pinboard.json"
-stl = "electronics/out/gridfinity-pinboard-coupon.stl"
+files = ["models/gridfinity/electronics/out/gridfinity-pinboard-coupon.stl", "models/gridfinity/electronics/out/gridfinity-pinboard-coupon.step", "models/gridfinity/electronics/out/gridfinity-pinboard-coupon-x1.3mf"]
+report = "models/gridfinity/electronics/out/pinboard.json"
+stl = "models/gridfinity/electronics/out/gridfinity-pinboard-coupon.stl"
 
 [[models.coupons]]
 id = "electronics-coupons"
 title = "Both electronics coupons on one plate"
 purpose = "The slot coupon and the wire holders' pinch coupon, printed together."
-files = ["electronics/out/gridfinity-electronics-coupons.3mf"]
+files = ["models/gridfinity/electronics/out/gridfinity-electronics-coupons.3mf"]
 
 # ----------------------------------------------------------------------------------------------------------- x2d --
 
@@ -596,9 +590,9 @@ id = "x2d-hotends"
 family = "x2d"
 title = "X2D hotend holder"
 purpose = "A 2x1x3U bin that holds two Bambu Lab X2D quick-swap hotends, labels up, head to tail."
-source = "x2d/build.py"
+source = "models/gridfinity/x2d/build.py"
 make = "make x2d"
-readme = "x2d/README.md"
+readme = "models/gridfinity/x2d/README.md"
 default = "2x1x3u"
 description = """
 Two quick-swap hotends (the X2D's, the same family as the H2D's, H2S's and P2S's) lie head to tail with their labels
@@ -641,41 +635,41 @@ views = [
 id = "2x1x3u"
 label = "2x1x3U"
 params = { NX = 2, NY = 1, NU = 3, LIP_FIT = 0.25 }
-stl = "x2d/out/x2d-hotend-bin-2x1x3u.stl"
-step = "x2d/out/x2d-hotend-bin-2x1x3u.step"
-report = { file = "x2d/out/report.json", match = "^(envelope|stacking lip|hotend|wall between the two hotend|x2d-hotend)" }
+stl = "models/gridfinity/x2d/out/x2d-hotend-bin-2x1x3u.stl"
+step = "models/gridfinity/x2d/out/x2d-hotend-bin-2x1x3u.step"
+report = { file = "models/gridfinity/x2d/out/report.json", match = "^(envelope|stacking lip|hotend|wall between the two hotend|x2d-hotend)" }
 holds = "2 quick-swap hotends"
 magnets = 0
-contents = ["x2d/out/ref/hotendA_*.stl", "x2d/out/ref/hotendB_*.stl"]
+contents = ["models/gridfinity/x2d/out/ref/hotendA_*.stl", "models/gridfinity/x2d/out/ref/hotendB_*.stl"]
 
 [[models.plates]]
-file = "x2d/out/x2d-hotend-bin-2x1x3u-x1.3mf"
+file = "models/gridfinity/x2d/out/x2d-hotend-bin-2x1x3u-x1.3mf"
 holds = { "2x1x3u" = 1 }
 
 [[models.coupons]]
 id = "hotend-coupon"
 title = "Hotend pocket coupon"
 purpose = "One hotend pocket, cut down to the hotend's axis height: drop a hotend in to check the fit before the whole bin."
-files = ["x2d/out/coupon-hotend-fit.stl", "x2d/out/coupon-hotend-fit.step"]
-report = { file = "x2d/out/report.json", match = "^(coupons valid|coupon-hotend)" }
-stl = "x2d/out/coupon-hotend-fit.stl"
+files = ["models/gridfinity/x2d/out/coupon-hotend-fit.stl", "models/gridfinity/x2d/out/coupon-hotend-fit.step"]
+report = { file = "models/gridfinity/x2d/out/report.json", match = "^(coupons valid|coupon-hotend)" }
+stl = "models/gridfinity/x2d/out/coupon-hotend-fit.stl"
 
 [[models.coupons]]
 id = "x2d-coupons"
 title = "Both coupons on one plate"
 purpose = "The hotend and sock coupons side by side, 89.5 x 40.9 mm, so both print in one go."
-files = ["x2d/out/coupons-plate.stl", "x2d/out/coupons-plate.step"]
-report = { file = "x2d/out/report.json", match = "^(coupon plate|coupons-plate)" }
-stl = "x2d/out/coupons-plate.stl"
+files = ["models/gridfinity/x2d/out/coupons-plate.stl", "models/gridfinity/x2d/out/coupons-plate.step"]
+report = { file = "models/gridfinity/x2d/out/report.json", match = "^(coupon plate|coupons-plate)" }
+stl = "models/gridfinity/x2d/out/coupons-plate.stl"
 
 [[models]]
 id = "x2d-socks"
 family = "x2d"
 title = "X2D sock holder"
 purpose = "A 2x1x3U bin that holds three silicone nozzle socks for the X2D, face up in shaped pockets."
-source = "x2d/build.py"
+source = "models/gridfinity/x2d/build.py"
 make = "make x2d"
-readme = "x2d/README.md"
+readme = "models/gridfinity/x2d/README.md"
 default = "2x1x3u"
 description = """
 Three silicone nozzle socks (the X2D's and P2S's) lie face up in pockets shaped to them, with a finger strip across
@@ -713,32 +707,32 @@ views = [
 id = "2x1x3u"
 label = "2x1x3U"
 params = { NX = 2, NY = 1, NU = 3, LIP_FIT = 0.25 }
-stl = "x2d/out/x2d-sock-bin-2x1x3u.stl"
-step = "x2d/out/x2d-sock-bin-2x1x3u.step"
-report = { file = "x2d/out/report.json", match = "^(envelope|stacking lip|sock|divider between sock|x2d-sock)" }
+stl = "models/gridfinity/x2d/out/x2d-sock-bin-2x1x3u.stl"
+step = "models/gridfinity/x2d/out/x2d-sock-bin-2x1x3u.step"
+report = { file = "models/gridfinity/x2d/out/report.json", match = "^(envelope|stacking lip|sock|divider between sock|x2d-sock)" }
 holds = "3 nozzle socks"
 magnets = 0
-contents = ["x2d/out/ref/sock*.stl"]
+contents = ["models/gridfinity/x2d/out/ref/sock*.stl"]
 
 [[models.plates]]
-file = "x2d/out/x2d-sock-bin-2x1x3u-x1.3mf"
+file = "models/gridfinity/x2d/out/x2d-sock-bin-2x1x3u-x1.3mf"
 holds = { "2x1x3u" = 1 }
 
 [[models.coupons]]
 id = "sock-coupon"
 title = "Sock pocket coupon"
 purpose = "One sock pocket, 8 mm deep: press a sock in to check the fit before the whole bin."
-files = ["x2d/out/coupon-sock-fit.stl", "x2d/out/coupon-sock-fit.step"]
-report = { file = "x2d/out/report.json", match = "^(coupons valid|coupon-sock)" }
-stl = "x2d/out/coupon-sock-fit.stl"
+files = ["models/gridfinity/x2d/out/coupon-sock-fit.stl", "models/gridfinity/x2d/out/coupon-sock-fit.step"]
+report = { file = "models/gridfinity/x2d/out/report.json", match = "^(coupons valid|coupon-sock)" }
+stl = "models/gridfinity/x2d/out/coupon-sock-fit.stl"
 
 [[models.coupons]]
 id = "x2d-coupons"
 title = "Both coupons on one plate"
 purpose = "The hotend and sock coupons side by side, 89.5 x 40.9 mm, so both print in one go."
-files = ["x2d/out/coupons-plate.stl", "x2d/out/coupons-plate.step"]
-report = { file = "x2d/out/report.json", match = "^(coupon plate|coupons-plate)" }
-stl = "x2d/out/coupons-plate.stl"
+files = ["models/gridfinity/x2d/out/coupons-plate.stl", "models/gridfinity/x2d/out/coupons-plate.step"]
+report = { file = "models/gridfinity/x2d/out/report.json", match = "^(coupon plate|coupons-plate)" }
+stl = "models/gridfinity/x2d/out/coupons-plate.stl"
 
 # ------------------------------------------------------------------------------------------------------- credits --
 # Every name here appears in NOTICE (the site test checks it).

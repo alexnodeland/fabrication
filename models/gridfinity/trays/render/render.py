@@ -2,11 +2,11 @@
 
     /Applications/Blender.app/Contents/MacOS/Blender -b -P render/render.py -- [--preview] [--samples N]
 
-Writes render/tray.png (3/4, a 3U bin in the back socket and a 1U in the front one), render/front.png (low at the
-front: the scoops and the cut-down front), render/side.png (the left wall from outside, low: the lattice up to the
-lip and along the front chamfer), render/magnets.png (the horseshoes in the magnet trays' floors),
-render/underside.png (the solid feet), render/stack.png (a second tray lifted above the first, to show the 3U bin
-standing under it) and render/top.png (orthographic, the layout). Needs out/ built first
+Writes render/tray.webp (3/4, a 3U bin in the back socket and a 1U in the front one), render/front.webp (low at the
+front: the scoops and the cut-down front), render/side.webp (the left wall from outside, low: the lattice up to the
+lip and along the front chamfer), render/magnets.webp (the horseshoes in the magnet trays' floors),
+render/underside.webp (the solid feet), render/stack.webp (a second tray lifted above the first, to show the 3U bin
+standing under it) and render/top.webp (orthographic, the layout). Needs out/ built first
 (build.py) and the bins' STLs in ../bins/out.
 """
 
@@ -45,6 +45,8 @@ try:
 except Exception as e:  # CPU is fine for previews
     print("GPU setup skipped:", e)
 scene.render.resolution_x, scene.render.resolution_y = (900, 600) if "--preview" in argv else (1800, 1200)
+scene.render.image_settings.file_format = "WEBP"  # small enough to keep in git
+scene.render.image_settings.quality = 82
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Medium High Contrast"
 
@@ -126,27 +128,27 @@ def shoot(name):
 
 
 camera(Vector((0.42, -0.30, 0.36)), lens=45)
-shoot("tray.png")
+shoot("tray.webp")
 upper.hide_render = False
 camera(Vector((0.48, -0.36, 0.30)), look=Vector((125.75, 104.75, 40)) * S, lens=40)
-shoot("stack.png")
+shoot("stack.webp")
 upper.hide_render = True
 # Low at the front: the cut-down front wall, its chamfers, and the scoops into the bay and the front magnet tray.
 camera(Vector((0.33, -0.17, 0.09)), look=Vector((150.0, 40.0, 8.0)) * S, lens=40)
-shoot("front.png")
+shoot("front.webp")
 # The left wall from outside, low, the front to the right: the lattice from the dividers to just under the top, and
 # along the front chamfer.
 camera(Vector((-0.17, -0.05, 0.05)), look=Vector((0.0, 70.0, 20.0)) * S, lens=40)
-shoot("side.png")
+shoot("side.webp")
 # Close over the magnet trays: the horseshoes sunk in their floors.
 camera(Vector((0.29, -0.06, 0.15)), look=Vector((227.5, 45.0, 6.0)) * S, lens=60)
-shoot("magnets.png")
+shoot("magnets.webp")
 bin1.hide_render = bin3.hide_render = True
 cam = camera(centre + Vector((0, 0, 0.6)), ortho=0.34)
 cam.rotation_euler = (0, 0, 0)
-shoot("top.png")
+shoot("top.webp")
 # From below, the table away and a light underneath: solid feet under every cell, and the magnet holes.
 table.hide_render = True
 area((0.125, 0.105, -0.45), (math.radians(180), 0, 0), 9, 0.8)
 camera(Vector((0.40, -0.22, -0.30)), look=Vector((125.75, 104.75, 0.0)) * S, lens=45)
-shoot("underside.png")
+shoot("underside.webp")

@@ -1,6 +1,6 @@
 # Electronics
 
-![The electronics parts, loaded: resistor bins, breadboards, jumper wires and a pin board](render/electronics.png)
+![The electronics parts, loaded: resistor bins, breadboards, jumper wires and a pin board](render/electronics.webp)
 
 Gridfinity parts for an electronics bench. Each is built from scratch by a script here, sized from the parts it
 holds and from [our standards](../STANDARDS.md): standard feet, the 6 x 2 mm magnets at the outer corners, and our
@@ -26,7 +26,7 @@ checks every part runs.
 
 ## Resistor bins
 
-![The 4x2 and 3x2 resistor bins, a few resistors in the narrow slots](render/resistors.png)
+![The 4x2 and 3x2 resistor bins, a few resistors in the narrow slots](render/resistors.webp)
 
 Narrow slots that hold a few resistors of one value each, with a flat shelf at the back for a label. A bin of the
 same size stacked on top closes every slot, so no resistor crosses to another slot when the stack is carried or
@@ -48,7 +48,7 @@ Printing (X2D, PLA, Textured PEI, CLI estimates): the 4x2 2h20, 90 g; the 3x2 1h
 
 ## Breadboard holder
 
-![Two full-size breadboards and two minis standing in the holder](render/breadboards.png)
+![Two full-size breadboards and two minis standing in the holder](render/breadboards.webp)
 
 Two full-size (830-point) breadboards in long slots down the bin, and two minis (170-point) in short slots across
 its back, all standing on edge. Ours are just under half an inch thick, so three don't fit across one cell; the room
@@ -68,7 +68,7 @@ Printing: 1h24, 53 g.
 
 ## Jumper wire holders
 
-![The 10 cm holder, jumpers in every third gap](render/wires.png)
+![The 10 cm holder, jumpers in every third gap](render/wires.webp)
 
 Holders for breadboard jumper wires ("Dupont" wires, a 2.54 mm housing at each end) in 10, 15 and 20 cm lengths.
 Each wire lies straight across the holder, sorted by colour, one colour to a gap. Combs of straight upright fins
@@ -92,6 +92,7 @@ keep the cell beyond each end clear of anything taller than the holder's plate.
 
 The coupon is one comb of the holders' fins with six gaps: plain, 0.7, 0.8, 0.9, 1.0, plain. Dots in line with each
 gap mark its pinch: 1 dot = 0.7, 2 = 0.8, 3 = 0.9, 4 = 1.0. With the thinnest and the thickest wire we have:
+
 1. Push each into each gap: which go in by fingertip, which need force.
 2. Stack five in the gap we like.
 3. Turn it upside down and shake: what stays?
@@ -104,7 +105,7 @@ Printing: the 3x2 1h30, 42 g; the 4x2 1h56, 56 g; the 5x2 2h23, 69 g.
 
 ## Pin board
 
-![The pin board, a DIP-14 across an IC channel and three resistors on the plate](render/pinboard.png)
+![The pin board, a DIP-14 across an IC channel and three resistors on the plate](render/pinboard.webp)
 
 A 2x2x4U plate for through-hole parts: resistors, diodes, LEDs, capacitors, transistors, pin headers and DIP ICs
 stand in it by their leads, pushed into slots on the 2.54 mm breadboard lattice. Its feet are standard, so it sits on
@@ -143,6 +144,7 @@ board's and the wire holder's coupons on one plate.
 ## Checks
 
 Every script checks each part and exits non-zero if a check fails. An exception fails the build too. The checks:
+
 - one valid solid of the exact size;
 - our stacking lip, probed at four heights;
 - the contents' stand-ins (resistors, boards, wires and their housings) seated, touching nothing;
@@ -160,6 +162,7 @@ Every script checks each part and exits non-zero if a check fails. An exception 
 
 We built these from scratch after models we liked, measured from their files for their ideas and layouts; none of
 their geometry is used. See [NOTICE](../NOTICE).
+
 - The resistor bins follow two MakerWorld models: GigaLatte's "Resistor Bin Gridfinity 4x2 3U" (narrow slots, a
   label shelf) and ondrejbek's "Gridfinity resistor bin" (seven wide slots).
 - The breadboard holder follows deloera1414's "Gridfinity 5x1 Breadboard Organizer".

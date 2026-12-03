@@ -29,9 +29,10 @@ import string
 import struct
 import subprocess
 import sys
-import tomllib
 import xml.etree.ElementTree as ET
 import zipfile
+
+import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -46,6 +47,13 @@ def tracked():
     """Every file git tracks, as repository paths."""
     out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
     return {p for p in out.decode().split("\0") if p}
+
+
+def pinned():
+    """The model files site/models.lock.json pins, as repository paths: build outputs kept out of git and published
+    as a release's assets (scripts/models_release.py fetches them into place)."""
+    lock = SITE / "models.lock.json"
+    return set(json.loads(lock.read_text(encoding="utf-8"))["files"]) if lock.exists() else set()
 
 
 _stl = {}
@@ -669,10 +677,13 @@ class Site:
         for d in ("assets", "vendor", "img", "glb"):
             shutil.copytree(SITE / d, self.out / d)
         files = self.cat.files()
-        git = tracked()
-        untracked = sorted(files - git)
-        if untracked:
-            sys.exit("build: the catalog lists files git doesn't track: %s" % ", ".join(untracked))
+        held = tracked() | pinned()
+        unheld = sorted(files - held)
+        if unheld:
+            sys.exit("build: the catalog lists files neither git nor the models lock holds: %s" % ", ".join(unheld))
+        missing = sorted(f for f in files if not (ROOT / f).is_file())
+        if missing:
+            sys.exit("build: not here (make models-fetch, or make models): %s" % ", ".join(missing))
         for f in sorted(files):
             self.copy(ROOT / f, "files/" + f)
         self.index()

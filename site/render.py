@@ -28,9 +28,9 @@ import json
 import math
 import os
 import sys
-import tomllib
 
 import bpy
+import tomllib
 from mathutils import Matrix, Vector
 
 SITE = os.path.dirname(os.path.abspath(__file__))
@@ -128,8 +128,8 @@ def contents_bin(model, v, dims, holder):
         return
     sockets = sorted(dims["sockets"], key=lambda r: -r[1])  # back first
     seat = dims["bin_seat_mm"]
-    for (x0, y0, x1, y1), rel in ((sockets[0], "bins/out/gridfinity-bin-1x1x3u-mag.stl"),
-                                  (sockets[2], "bins/out/gridfinity-bin-1x1x1u-mag.stl")):
+    for (x0, y0, x1, y1), rel in ((sockets[0], "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag.stl"),
+                                  (sockets[2], "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag.stl")):
         ob = stl(rel, "contents-" + os.path.basename(rel)[:-4], M_THING, holder)
         ob.location = Vector((x0 + (x1 - x0 - CELL) / 2, y0 + (y1 - y0 - CELL) / 2, seat)) * S
 
