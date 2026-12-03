@@ -313,7 +313,7 @@ class Site:
             title=esc(title), description=esc(description or self.cat.site["description"]), root=root,
             canonical=esc(url), nav=nav, body=body, head=head, css=root + self.v("assets/site.css"),
             icon=root + self.v("assets/icon.svg"), og_image=esc(self.cat.site["url"] + image),
-            repo="https://github.com/" + self.cat.site["repo"], base="")
+            repo="https://github.com/" + self.cat.site["repo"], base="", site=esc(self.cat.site["name"]))
         if rel == "404.html":  # served at any missing path: its links resolve from the root, and a skip link can't
             text = text.replace("<head>\n", '<head>\n<base href="/">\n', 1).replace('<a class="skip" href="#main">Skip to the content</a>\n', "")
         self.write(rel, text)
@@ -482,7 +482,7 @@ class Site:
                  ("print", "How to print it"), ("downloads", "Downloads"), ("credits", "Credits and licence"))))
         head = ('<script type="importmap">{"imports":{"three":"%s%s/build/three.module.min.js","three/addons/":"%s%s/examples/jsm/"}}</script>'
                 '<script type="module" src="%s%s"></script>' % (root, THREE, root, THREE, root, self.v("assets/viewer.js")))
-        self.page("parts/%s/index.html" % m["id"], "%s – Gridfinity" % m["title"], body, m["purpose"], "library", head,
+        self.page("parts/%s/index.html" % m["id"], "%s – %s" % (m["title"], self.cat.site["name"]), body, m["purpose"], "library", head,
                   image="img/%s/card.webp" % m["id"])
 
     def repo_link(self, u):
@@ -637,18 +637,18 @@ class Site:
                 '<p class="purpose">Rendered from <a href="%s"><code>STANDARDS.md</code></a> when the site is built, so this page and the '
                 "repository say the same thing.</p></header>%s</article>") % (
             inline(title.lstrip("# ")), esc(self.cat.gh("STANDARDS.md")), markdown(rest, link, shift=0))
-        self.page("standards/index.html", "Standards – Gridfinity", body, "The grid, the sizes we use, magnets and the stacking fit every part here follows.", "standards")
+        self.page("standards/index.html", "Standards – " + self.cat.site["name"], body, "The grid, the sizes we use, magnets and the stacking fit every part here follows.", "standards")
 
     def about(self):
         body = string.Template((SITE / "templates" / "about.html").read_text(encoding="utf-8")).substitute(
             repo="https://github.com/" + self.cat.site["repo"], gh=self.cat.gh("site"), part=self.cat.look["part"],
             contents=self.cat.look["contents"])
-        self.page("about/index.html", "About – Gridfinity", body, "How the parts and this website are made.", "about")
+        self.page("about/index.html", "About – " + self.cat.site["name"], body, "How the parts and this website are made.", "about")
 
     def notfound(self):
         body = ('<section class="lost"><h1>Nothing in this cell</h1><p>The page you asked for isn\'t here. It may have moved when the '
                 'library was rebuilt.</p><p><a class="button" href="./">Open the library</a></p></section>')
-        self.page("404.html", "Not found – Gridfinity", body)
+        self.page("404.html", "Not found – " + self.cat.site["name"], body)
 
     def data(self):
         """The resolved catalog, for scripts and a future studio: words, parameters, sizes and every number."""

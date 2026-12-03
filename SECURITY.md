@@ -9,7 +9,7 @@ version gets fixes.
 ## Reporting a vulnerability
 
 Please don't open a public issue. Report it privately through GitHub's
-[private vulnerability reporting](https://github.com/alexnodeland/fabrication/security/advisories/new).
+[private vulnerability reporting](https://github.com/alexnodeland/make/security/advisories/new).
 
 Include what you can of:
 

@@ -4,7 +4,7 @@
     "fabrication": {
       "source": {
         "source": "github",
-        "repo": "alexnodeland/fabrication"
+        "repo": "alexnodeland/make"
       }
     }
   },
@@ -14,12 +14,24 @@
   "permissions": {
     "allow": [
       "Bash(make check)",
-      "Bash(make lint)",
-      "Bash(make scrub)",
+      "Bash(make help)",
+      "Bash(make models)",
       "Bash(make bins)",
       "Bash(make x2d)",
       "Bash(make trays)",
-      "Bash(make help)",
+      "Bash(make electronics)",
+      "Bash(make models-files)",
+      "Bash(make models-check)",
+      "Bash(make models-fetch)",
+      "Bash(make site)",
+      "Bash(make site-test)",
+      "Bash(make scrub)",
+      "Bash(make skills)",
+      "Bash(make test)",
+      "Bash(make python)",
+      "Bash(make shell)",
+      "Bash(make markdown)",
+      "Bash(make workflows)",
       "Bash(ruff check *)",
       "Bash(shellcheck *)",
       "Bash(git status *)",

@@ -4,8 +4,8 @@
 </picture>
 
 <p align="center">
-  <a href="https://github.com/alexnodeland/fabrication/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/alexnodeland/fabrication/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/alexnodeland/fabrication?color=0A6F9A"></a>
+  <a href="https://github.com/alexnodeland/make/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/alexnodeland/make/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/alexnodeland/make?color=0A6F9A"></a>
   <a href="plugins/fabrication/.claude-plugin/plugin.json"><img alt="Plugin version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Falexnodeland%2Ffabrication%2Fmain%2Fplugins%2Ffabrication%2F.claude-plugin%2Fplugin.json&query=%24.version&prefix=v&label=plugin&color=0A6F9A"></a>
   <a href="docs/skills.md"><img alt="Skills: 18" src="https://img.shields.io/badge/skills-18-0A6F9A"></a>
   <a href="docs/servers.md"><img alt="MCP servers: 4" src="https://img.shields.io/badge/MCP%20servers-4-0A6F9A"></a>
@@ -15,6 +15,7 @@
 <p align="center">
   <b><a href="#-quick-start">Quick start</a></b> ·
   <b><a href="#-whats-inside">What's inside</a></b> ·
+  <b><a href="#-the-models">Models</a></b> ·
   <b><a href="#-how-it-fits-together">How it fits</a></b> ·
   <b><a href="docs/README.md">Docs</a></b> ·
   <b><a href="#-how-its-built">How it's built</a></b> ·
@@ -23,7 +24,7 @@
 
 ---
 
-**fabrication** is a Claude Code plugin marketplace for **3D modeling and 3D printing with Claude**. Its one plugin, `fabrication`, takes a part from its first measured number to its first printed layer.
+**make** is where we keep what we make: a Claude Code plugin marketplace for **3D modeling and 3D printing with Claude**, the **library of 3D models** we print, the **standards** they follow, and a **[website](https://make.alexnodeland.com)** that shows each model with its numbers, checks and downloads. Its one plugin, `fabrication`, takes a part from its first measured number to its first printed layer.
 
 - 📐 **Design in code.** A part is one parametric FreeCAD script, run headless. It checks itself and fails loudly.
 - 🔩 **Fits that print.** Clearances, mechanisms, enclosures and Gridfinity bins, with small coupons printed before the big part.
@@ -40,11 +41,11 @@
 Add the marketplace and install the plugin:
 
 ```sh
-claude plugin marketplace add alexnodeland/fabrication
+claude plugin marketplace add alexnodeland/make
 claude plugin install fabrication@fabrication
 ```
 
-Or, inside Claude Code 2.1.275 or later, in one step: `/plugin install fabrication --marketplace alexnodeland/fabrication`.
+Or, inside Claude Code 2.1.275 or later, in one step: `/plugin install fabrication --marketplace alexnodeland/make`.
 
 Then, in Claude Code, check the setup:
 
@@ -198,6 +199,16 @@ The new version loads in your next session, or after `/reload-plugins` in a runn
 
 The bambu-studio server is the exception. It runs a 0.x release from npm, normally the newest, so its releases reach you without a plugin update, and it runs under a small supervisor that holds Claude Code's connection for the session. `fabrication-doctor` runs `bambu_studio_mcp_update.py`, which tells you when the server is behind; with `--prepare` it fetches the new release and restarts the server onto it in place. Its tools stay connected, and Claude Code fetches their list again. It still takes a reconnect after you change an option, after a plugin update that changes the server's launcher or its supervisor, and for a server started by a plugin older than 0.7.0, which had no supervisor.
 
+## 🧱 The models
+
+[`models/`](models/) holds organizers, storage, holders, baseplates and printer parts, one folder per family. Each model is a script that builds it, checks it (its standard profiles, its fits with stand-ins of what it holds, its walls, nothing flat printed over air, a watertight mesh) and fails the build when a check fails. [STANDARDS.md](STANDARDS.md) is what they all follow: the grid, the sizes we use, magnets, the stacking fit and printing.
+
+| Family | What's there |
+|---|---|
+| [Gridfinity](models/gridfinity/) | Bins of any size with press-fit magnets and a snug stacking lip, a stackable 6x5 project tray, an electronics bench (resistor bins, breadboards, jumper wires, a pin board), and holders for the Bambu Lab X2D's hotends and nozzle socks |
+
+Every model has a page on [make.alexnodeland.com](https://make.alexnodeland.com): pictures, a 3D view, its size, print time and grams, every check its build ran, and the STL, STEP and 3MF files. Those files are build outputs, kept out of git so that cloning this marketplace stays light: they are a [release](https://github.com/alexnodeland/make/releases)'s assets, pinned by [`site/models.lock.json`](site/models.lock.json). Projects with their own electronics, firmware or release cycle keep their own repositories. [ROADMAP.md](ROADMAP.md) says what comes next: more families, shared mechanisms (hinges, clasps), and builders on the website that make any size in your browser.
+
 ## 🧪 How it's built
 
 | | What holds every change |
@@ -212,16 +223,21 @@ The bambu-studio server is the exception. It runs a 0.x release from npm, normal
 | 🪝 | **Git hooks**: whitespace and JSON/YAML checks, private keys and gitleaks, Conventional Commit messages, the skills check, ShellCheck |
 | 🙈 | **Nothing private in git**: captures of a real machine (printer names, camera frames, paths) stay in a gitignored `local/` |
 
-CI runs `make check`, the same command you run locally, on every push to `main` and every pull request.
+| 🧱 | **Every model checks itself** in its build, and the website's test holds each page to the files: every model file on a page, every number from the builds |
+
+CI runs `make check`, the same command you run locally, on every push to `main` and every pull request. The models build where FreeCAD is (`make models`); CI fetches the pinned model files and tests the website with them.
 
 ## 💻 Development
 
-You need Python 3, [uv](https://docs.astral.sh/uv/), ShellCheck, shfmt, actionlint, Node.js (for markdownlint, through npx) and the `claude` CLI.
+You need Python 3, [uv](https://docs.astral.sh/uv/), ShellCheck, shfmt, actionlint, Node.js (for markdownlint, through npx) and the `claude` CLI; [FreeCAD](https://www.freecad.org) 1.x to build the models, and Blender for the website's pictures.
 
 ```sh
-git clone https://github.com/alexnodeland/fabrication.git
-cd fabrication
+git clone https://github.com/alexnodeland/make.git
+cd make
+make models-fetch                         # the pinned model files, without building them
 make check                                # everything CI runs
+make models                               # build every model with its checks (FreeCAD)
+make serve                                # the website on http://localhost:8000
 make help                                 # every target
 claude --plugin-dir plugins/fabrication   # load your working copy into a session
 ```
@@ -250,7 +266,7 @@ Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes, never
 
 ## 📄 License
 
-[MIT](LICENSE). The plugin launches third-party MCP servers that it doesn't bundle: [NOTICE](NOTICE) lists them and their licenses.
+[MIT](LICENSE): the plugin, the models and the website. The plugin launches third-party MCP servers that it doesn't bundle, and the models credit what they build on: [NOTICE](NOTICE) lists both.
 
 FreeCAD, Blender, Bambu Lab and Bambu Studio are trademarks of their owners, as are the other product names here. This project is not affiliated with or endorsed by any of them.
 

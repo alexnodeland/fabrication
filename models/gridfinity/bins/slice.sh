@@ -11,6 +11,7 @@
 # The CLI writes result.json into its working directory, so each slice runs inside its own out/slice/<name>/.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
+TOOLS="$HERE/../../../plugins/fabrication/scripts" # the plugin's preset flattener and project fixer
 BS=/Applications/BambuStudio.app/Contents/MacOS/BambuStudio
 BIN="${BIN:-gridfinity-bin-1x1x3u-mag}"
 COUNT="${COUNT:-1}"
@@ -34,7 +35,7 @@ done
 flatten() { # flatten <dir> [--set ...]
   local dir="$1"
   shift
-  python3 -I "$HERE/bambu_presets.py" --machine "$MACHINE" --process "$PROCESS" --filament "$FILAMENT" \
+  python3 -I "$TOOLS/bambu_presets.py" --machine "$MACHINE" --process "$PROCESS" --filament "$FILAMENT" \
     --out "$P/$dir" "$@" >/dev/null
 }
 flatten stock
@@ -78,7 +79,7 @@ T="$DIR/$NAME.3mf"
   exit 1
 }
 # Keep the tuned settings when Bambu Studio opens the project (keep-project-settings).
-python3 -I "$HERE/project_presets.py" "$T" \
+python3 -I "$TOOLS/project_presets.py" "$T" \
   --print "$P/stock/process.json" "$P/tuned/process.json" \
   --filament "$P/stock/filament.json" "$P/tuned/filament.json" \
   --print-name "Gridfinity ${LAYER}mm (Textured PEI)" \

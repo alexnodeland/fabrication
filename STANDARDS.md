@@ -2,7 +2,7 @@
 
 What every bin in this repository follows, so bins from different days fit, stack and grip the same way. A change
 here is a decision: date it, and say why. Each project's `build.py` holds the numbers; this page says what they are
-for. The [X2D parts](x2d/) came first (their hotend and sock holders keep plain bottoms); [bins](bins/) follow
+for. The [X2D parts](models/gridfinity/x2d/) came first (their hotend and sock holders keep plain bottoms); [bins](models/gridfinity/bins/) follow
 everything below, and new X2D parts should too.
 
 ## The grid
@@ -51,7 +51,7 @@ opening, so nothing overhangs. A 1U bin is too short for the whole step, so its 
 - **Every bin has the stacking lip**, stopped at a 0.5 mm flat so it prints (2026-12-02). A foot stacked in it
   meets that flat's inner edge before the lower chamfers touch, so stacked parts sit 0.5 mm higher than on a
   standard knife-edge lip: their bottom 0.15 above the rim, not 0.35 under it. Stack heights use that
-  (trays/build.py's `STACK_Z`).
+  (models/gridfinity/trays/build.py's `STACK_Z`).
 - **Stacked bins grip each other by friction** (2026-12-02), rather than magnets on top or a click bump. Only the lip's straight band moves in; the feet stay standard. The gap between a stacked bin's feet
   and the lip, each side, is `LIP_FIT`: the standard is 0.25, loose; **ours is 0.05** (2026-12-02), chosen without a coupon
   because a bin that comes out loose still stacks: printing the bin wastes nothing.
@@ -62,7 +62,7 @@ opening, so nothing overhangs. A 1U bin is too short for the whole step, so its 
 ## Printing
 
 Flat on the feet, no supports, Textured PEI, PLA at our tuned settings (210 °C, 215 the first layer, the
-bed at 65 °C), 0.20 mm layers, 3 walls, 15 % infill. `bins/slice.sh` puts several bins on one plate (`BIN` with several
+bed at 65 °C), 0.20 mm layers, 3 walls, 15 % infill. `models/gridfinity/bins/slice.sh` puts several bins on one plate (`BIN` with several
 names, `COUNT` of each).
 
 **Nothing hollowed from the plate side** (2026-12-03). The 6x5 tray's v3 had feet as shells open underneath, to save

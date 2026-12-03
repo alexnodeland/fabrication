@@ -13,14 +13,14 @@ It has 18 skills in four stages (design, slice, print, run), four MCP servers (`
 Install it in one step, inside Claude Code 2.1.275 or later:
 
 ```text
-/plugin install fabrication --marketplace alexnodeland/fabrication
+/plugin install fabrication --marketplace alexnodeland/make
 ```
 
 Then run the `fabrication-doctor` skill (`/fabrication:fabrication-doctor`) to check your setup.
 
 Read more:
 
-- [The README](https://github.com/alexnodeland/fabrication#readme): what's inside, the options, updating.
-- [Getting started](https://github.com/alexnodeland/fabrication/blob/main/docs/getting-started.md): what each server needs.
-- [Printing safely](https://github.com/alexnodeland/fabrication/blob/main/docs/printing-safely.md): every check before a print.
-- [All the docs](https://github.com/alexnodeland/fabrication/tree/main/docs).
+- [The README](https://github.com/alexnodeland/make#readme): what's inside, the options, updating.
+- [Getting started](https://github.com/alexnodeland/make/blob/main/docs/getting-started.md): what each server needs.
+- [Printing safely](https://github.com/alexnodeland/make/blob/main/docs/printing-safely.md): every check before a print.
+- [All the docs](https://github.com/alexnodeland/make/tree/main/docs).

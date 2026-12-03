@@ -47,7 +47,7 @@ representing the community in public spaces.
 ## Enforcement
 
 Instances of abusive, harassing or otherwise unacceptable behavior may be reported privately to the maintainers through
-the repository's [private reporting](https://github.com/alexnodeland/fabrication/security/advisories/new) or by
+the repository's [private reporting](https://github.com/alexnodeland/make/security/advisories/new) or by
 contacting [@alexnodeland](https://github.com/alexnodeland) directly. All complaints will be reviewed and investigated
 promptly and fairly, and maintainers will respect the privacy and security of the reporter.
 

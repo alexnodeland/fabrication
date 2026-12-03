@@ -1,9 +1,15 @@
-fabrication
+make
 Copyright (c) 2026 Alex Nodeland
 Licensed under the MIT License (see LICENSE).
 
-This repository contains only the plugin: its skills, hook, launchers and helper
-scripts. It bundles none of the servers below. The plugin's launchers
+This repository holds the fabrication plugin (plugins/fabrication: its skills, hook,
+launchers and helper scripts), a library of 3D models we print (models/), the
+standards they follow, and the website made from them (site/).
+
+
+THE PLUGIN
+
+It bundles none of the servers below. The plugin's launchers
 start the MCP servers below on the user's machine, fetched from their own sources
 or found where the user installed them. Each is its own project, under its own
 license.
@@ -56,7 +62,41 @@ Sources of numbers
   against it (https://github.com/kennetek/gridfinity-rebuilt-openscad,
   MIT License).
 
+THE MODELS (models/)
+
+The Gridfinity models build on:
+
+- Gridfinity, the modular storage system by Zack Freedman (https://gridfinity.xyz), MIT License.
+- gridfinity-rebuilt-openscad by kennetek (https://github.com/kennetek/gridfinity-rebuilt-openscad), MIT License:
+  the foot and stacking-lip profiles, the magnet hole (6.5 x 2.4 mm with crush ribs) and its positions are its
+  numbers, rebuilt here in FreeCAD.
+
+The X2D hotend and sock holders' layout and orientation follow Maxx Design's and Martin's MakerWorld holders, from their photos
+only; no files of theirs are used.
+
+The 6x5 tray's layout follows the Rugged Ultimate MakerTray (MakerWorld model 1356496), measured from its
+file; the tray is built from scratch and uses none of its geometry.
+
+The electronics parts are built from scratch after MakerWorld models, measured from their files for their ideas
+and layouts; none of their geometry is used:
+- the resistor bins after GigaLatte's "Resistor Bin Gridfinity 4x2 3U" (CC BY-SA) and ondrejbek's "Gridfinity
+  resistor bin" (CC0, itself a remix of Printables model 174346);
+- the breadboard holder after deloera1414's "Gridfinity 5x1 Breadboard Organizer" (CC0);
+- the jumper wire holders after the idea of Anti Veeranna's "Gridfinity wire holder for breadboard wires" (Standard
+  Digital File License): combs that hold the wires by their ends. Our grip, sizes and layout are our own;
+- the pin board after the idea of Min.R's "Gridfinity Electronic Component Holder / Storage" (Standard Digital File
+  License): a Gridfinity plate that holds parts by their leads. Its layout follows the breadboard standard.
+
+
+THE WEBSITE (site/)
+
+The website serves a copy of three.js r170 (https://threejs.org), MIT License, Copyright 2010-2024 three.js
+authors, and of the Draco glTF decoder that comes with it (https://github.com/google/draco), Apache License 2.0, by
+Google: site/vendor/three-0.170.0/, unchanged. Its 3D view follows the stage of the xiangqi set's model studio
+(https://github.com/alexnodeland/xiangqi), MIT License, by the same author.
+
+
 Trademarks
-  FreeCAD, Blender, Bambu Lab and Bambu Studio are trademarks of their
+  FreeCAD, Blender, Bambu Lab, Bambu Studio and X2D are trademarks of their
   respective owners, as are the other product names mentioned in this
   repository. This project is not affiliated with or endorsed by any of them.
