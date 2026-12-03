@@ -20,6 +20,8 @@ import pathlib
 import subprocess
 import sys
 
+import tomllib
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOCK = ROOT / "site" / "models.lock.json"
 sys.path.insert(0, str(ROOT / "site"))
@@ -66,7 +68,11 @@ def cmd_files():
 
 
 def cmd_check():
-    lock, bad = load(), []
+    lock = load()
+    gone = sorted(p for p in lock["files"] if not (ROOT / p).is_file())
+    if gone:  # the catalog reads these, so say so before building it
+        sys.exit("not here: %s ... (make models-fetch, or make models)" % ", ".join(gone[:5]))
+    bad = []
     want = set(needed())
     if set(lock["files"]) != want:
         bad.append("the lock pins %d files, the website needs %d: missing %s, extra %s" % (
@@ -121,8 +127,10 @@ def cmd_publish():
 
 
 def cmd_fetch():
+    """Only the lock and the catalog's [site] table: the catalog's models read the very files being fetched."""
     lock = load()
-    repo = build.Catalog().site["repo"]
+    with open(ROOT / "site" / "catalog.toml", "rb") as f:
+        repo = tomllib.load(f)["site"]["repo"]
     for p, e in sorted(lock["files"].items()):
         f = ROOT / p
         if f.is_file() and sha256(f) == e["sha256"]:
