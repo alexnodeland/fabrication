@@ -40,7 +40,7 @@ SOCKET = [(0.0, 0.0), (2.15, -2.15), (2.15, -3.95), (2.85, -4.65)]  # a baseplat
 SOCKET_DEPTH = 4.65
 SOCKET_R = 4.0  # the socket's corner radius at its top: a bin's 3.75 plus its 0.25 gap
 
-# The tray: the MakerTray's footprint, with Gridfinity feet under every cell (Alex, 2026-12-02: "the whole bottom
+# The tray: the MakerTray's footprint, with Gridfinity feet under every cell (2026-12-02: "the whole bottom
 # should be gridfinity compatible").
 NX, NY = 6, 5
 TRAY_X = NX * PITCH - (PITCH - CELL)  # 251.5: fits the X2D's 256 mm bed
@@ -145,7 +145,7 @@ TRAY_MAGNETS = 3  # under each magnet tray, pushed up from below to sit 1 mm und
 TRAY_SKIN = 1.0
 TRAY_MAG_PITCH = 9.5
 
-# A horseshoe magnet sunk into each magnet tray's floor, so you can see which trays hold (Alex, 2026-12-03, after the
+# A horseshoe magnet sunk into each magnet tray's floor, so you can see which trays hold (2026-12-03, after the
 # MakerTray's). Our own drawing: a bend, two legs, and the pole tips past a line of floor.
 ICON_DEPTH = 0.6  # three layers, so it shows: the reference's is 0.6 to 0.8 (measured), its magnets ~0.3 under it
 ICON_R, ICON_r = 7.0, 3.5  # the bend, outside and inside: legs 3.5 wide
