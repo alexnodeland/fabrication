@@ -169,11 +169,13 @@ They're standard-library Python, run with `python3 -I`, except two of `measure_m
 
 ## ⚙️ Options
 
-All three can stay blank.
+All five can stay blank.
 
 | Option | What it is | Blank means |
 |---|---|---|
 | `bambu_studio_mcp_dir` | A local, built checkout of bambu-studio-mcp; its `dist/bin.js` runs | A 0.x release from npm, through npx |
+| `printer_camera_host` | The printer's address on your network, for `bambu_camera`'s live frames from its own camera stream (X1, X2D or H2D class, LAN Only Liveview on) | No live camera; `bambu_snapshot` reads Bambu Studio's panel |
+| `access_code_keychain` | The Keychain service holding the printer's access code | `bambu-studio-mcp.access-code` |
 | `cadcraft_cli` | The `cadcraft-cli` binary | `cadcraft-cli` on PATH, then `~/.local/bin`; without one, the server doesn't start |
 | `blender_path` | The Blender the `blender` server runs in the background | `blender` on PATH, then Homebrew's, then `/Applications/Blender.app` |
 

@@ -7,6 +7,8 @@
       ],
       "env": {
         "BAMBU_STUDIO_MCP_DIR": "${user_config.bambu_studio_mcp_dir}",
+        "BAMBU_STUDIO_MCP_CAMERA_HOST": "${user_config.printer_camera_host}",
+        "BAMBU_STUDIO_MCP_ACCESS_CODE_KEYCHAIN": "${user_config.access_code_keychain}",
         "BAMBU_STUDIO_MCP_CONFIRM": "client"
       }
     },

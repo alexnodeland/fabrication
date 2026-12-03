@@ -1,6 +1,6 @@
 ---
 name: watch-a-print
-description: Watch a running Bambu Lab print's start and first layers through the printer camera and status (bambu_snapshot, bambu_status), and report what good or bad looks like so the person can decide whether to stop it. Use right after a print starts, or when someone asks "how's the print going", "is the first layer OK", "check the printer", "is it stringing".
+description: Watch a running Bambu Lab print's start and first layers through the printer camera and status (bambu_camera, bambu_snapshot, bambu_status), and report what good or bad looks like so the person can decide whether to stop it. Use right after a print starts, or when someone asks "how's the print going", "is the first layer OK", "check the printer", "is it stringing".
 ---
 
 # Watch a print
@@ -13,7 +13,12 @@ to the person.
 - `bambu_status {pid}`: `state` (`preparing`, `printing`, `paused`, `finished`, `canceled`, `failed`), `stage`
   ("Homing toolhead"), `percent`, `layer` `{current, total}`, `remaining`, `finish`, and a screenshot of the
   Device tab.
-- `bambu_snapshot {pid}`: the camera picture, cropped, and `capturedAt`. Bambu Studio closes its live view by
+- `bambu_camera {frames?, seconds?}`, **first choice when the plugin's `printer_camera_host` option is set**: live
+  frames straight from the printer's own camera stream on the LAN, each stamped with this Mac's time. No Bambu
+  Studio window, no clicks. `frames: 4, seconds: 60` gives four frames over a minute, good for a first layer. Its
+  access code comes from the Keychain only; never ask the person for it in chat. `CAMERA_NOT_CONFIGURED` or
+  `CAMERA_NO_ACCESS_CODE`: say how to set it up (README, Options) and fall back to the snapshot.
+- `bambu_snapshot {pid}`: Bambu Studio's camera panel, cropped, and `capturedAt`. Bambu Studio closes its live view by
   itself after a while and then shows an old still ("Temporarily closed", "Non-live image"). Snapshot then
   presses the view's play button and waits 6 s for the stream. Check `capturedAt` is within the last minute;
   if not, call it again.
@@ -28,7 +33,7 @@ to the person.
 
 1. **Start sequence:** `bambu_status` every minute or two. The stage moves through homing, heating, levelling
    and calibration. On the X2D this takes about 5 minutes before any plastic goes down.
-2. **First layer:** a snapshot about every minute, with the status for the layer number, until layer 2 starts.
+2. **First layer:** a frame about every minute (`bambu_camera`, or a snapshot), with the status for the layer number, until layer 2 starts.
    A slowed first layer is a big share of the job. On the PCIe test plate, with a 30 mm/s first layer and a
    5 mm brim, it was about 18 %: the G-code's progress reads 21 % when layer 2 begins, start sequence
    included. Don't read early progress as the rate for the whole print.
