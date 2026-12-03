@@ -1,8 +1,8 @@
-# Contributing to fabrication
+# Contributing to make
 
-Thanks for helping. This guide is for working on the plugin itself: how to set up, how to check your work, the rules
-for skills and servers, and how a change lands and ships. Using the plugin is in the [README](README.md) and
-[`docs/`](docs/README.md).
+Thanks for helping. This guide is for working on the repository: the fabrication plugin (how to set up, how to check
+your work, the rules for skills and servers) and the models, and how a change lands and ships. Using the plugin is in
+the [README](README.md) and [`docs/`](docs/README.md).
 
 ## What to expect
 
@@ -35,7 +35,7 @@ On macOS, Homebrew has all of them: `brew install uv shellcheck shfmt actionlint
 [Claude Code](https://code.claude.com/docs/en/overview) for `claude`.
 
 ```sh
-git clone https://github.com/alexnodeland/fabrication.git
+git clone https://github.com/alexnodeland/make.git
 cd fabrication
 make check
 ```
@@ -136,6 +136,21 @@ and a release.
 The print guard, `plugins/fabrication/hooks/scripts/guard-print.sh`, is never weakened. A change to it comes with tests
 for what it must refuse and what it must let through.
 
+## Adding or changing a model
+
+Models live in `models/<family>/`, each built by a script that checks it ([AGENTS.md](AGENTS.md) has the rules, and
+the `add-a-part` skill in [`.claude/`](.claude/) the steps).
+
+| Change | How |
+|--------|-----|
+| A new model or size | Build it from its family's script, keep its checks passing, and follow [STANDARDS.md](STANDARDS.md). A new standard (a size we use, a fit) is a dated line there. Give it an entry in [`site/catalog.toml`](site/catalog.toml) |
+| A fit that's off | Say which model, the printer and material, and what happened: too tight, too loose, by how much |
+| Its files | `make models` (FreeCAD) and `make renders` (Blender), then `make models-publish`: the STL, STEP and 3MF files go up as a release's assets, and the lock that pins them goes in your commit |
+
+Keep every number next to its reason, in a comment or the model's README, and print a small coupon before trusting a
+new fit. Only what we may share: a model that started from someone else's file comes in rebuilt from scratch, or when
+its licence allows sharing a remix, credited in [NOTICE](NOTICE).
+
 ## How a change lands
 
 1. Branch from `main`, and keep the branch to one change.
@@ -148,7 +163,8 @@ for what it must refuse and what it must let through.
 
 ## Releasing
 
-A release is a version bump on `main`. There are no tags or GitHub releases yet.
+A plugin release is a version bump on `main`, with no tag. The model files have releases of their own
+(`models-YYYYMMDD-N`), made by `make models-publish`; they never change the plugin's version.
 
 Claude Code decides whether an installed plugin needs updating by its version, so a change reaches people only with a
 new version number. Bump it in the same commit as a change people should get, or in a release commit after a few.

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "fabrication": {
+      "source": {
+        "source": "github",
+        "repo": "alexnodeland/make"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "fabrication@fabrication": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(make check)",
+      "Bash(make help)",
+      "Bash(make models)",
+      "Bash(make bins)",
+      "Bash(make x2d)",
+      "Bash(make trays)",
+      "Bash(make electronics)",
+      "Bash(make models-files)",
+      "Bash(make models-check)",
+      "Bash(make models-fetch)",
+      "Bash(make site)",
+      "Bash(make site-test)",
+      "Bash(make scrub)",
+      "Bash(make skills)",
+      "Bash(make test)",
+      "Bash(make python)",
+      "Bash(make shell)",
+      "Bash(make markdown)",
+      "Bash(make workflows)",
+      "Bash(ruff check *)",
+      "Bash(shellcheck *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
+    ]
+  }
+}

@@ -1,0 +1,376 @@
+{
+ "commit": "f16f1a30fd49ec92ebc073211236115d312a53d5",
+ "files": {
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag-x1.3mf": {
+   "asset": "gridfinity-bin-1x1x1u-mag-x1.3mf",
+   "sha256": "477c1f067d5fe7fd6202c42c10047975a78766199d89e04e72cb5b5147d25da4",
+   "size": 332052
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag.step": {
+   "asset": "gridfinity-bin-1x1x1u-mag.step",
+   "sha256": "5a4f6d53e88b7cf4c288f84dfed12fc51651d885b0788cab929224f876023241",
+   "size": 217160
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag.stl": {
+   "asset": "gridfinity-bin-1x1x1u-mag.stl",
+   "sha256": "1f8768bd3b0aeb5b6fc84718a81c3ce447bcc20801be854946fd332b18d479fb",
+   "size": 447884
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag-x1.3mf": {
+   "asset": "gridfinity-bin-1x1x2u-mag-x1.3mf",
+   "sha256": "2b480318cbd2fac8dbb7a4554070cedfbbc5cb7f41d753bee749b6bd5faaeed2",
+   "size": 366848
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag.step": {
+   "asset": "gridfinity-bin-1x1x2u-mag.step",
+   "sha256": "a62f68304fc5a1edf033656112d36c4898e442ad87b0bddad168781bf933cdcc",
+   "size": 225816
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag.stl": {
+   "asset": "gridfinity-bin-1x1x2u-mag.stl",
+   "sha256": "4bc5012a50635081423b6487ad440524686b3a0a7789eff6b4a736ec4325ba94",
+   "size": 456684
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag-x1.3mf": {
+   "asset": "gridfinity-bin-1x1x3u-mag-x1.3mf",
+   "sha256": "17b17c6c237b539258f5fc46774a3a1afb60fd465fdebca82167edf6bb0d534b",
+   "size": 402108
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag.step": {
+   "asset": "gridfinity-bin-1x1x3u-mag.step",
+   "sha256": "746f963ccce79b0297a8a16d2346a005f4f1feca079de6abd55ccf7bdb160b67",
+   "size": 225816
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag.stl": {
+   "asset": "gridfinity-bin-1x1x3u-mag.stl",
+   "sha256": "eb8397e92318636fdc4a0ab3263a3ea066dbbf193220db184c8eaefe5215d135",
+   "size": 456684
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-3x1x3u-mag-fit0.05-x2.3mf": {
+   "asset": "gridfinity-bin-3x1x3u-mag-fit0.05-x2.3mf",
+   "sha256": "1aedbd7e5f13e4c0993a231592fe65de59ef70ba2aff8d5161ab50dae7d33a14",
+   "size": 892863
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.step": {
+   "asset": "gridfinity-bin-3x1x3u-mag-fit0.05.step",
+   "sha256": "88f00210a081669d1a864104f7adaa04e0c9374bd8d12ffcb079aaa83a48c3e6",
+   "size": 286048
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.stl": {
+   "asset": "gridfinity-bin-3x1x3u-mag-fit0.05.stl",
+   "sha256": "925c3dc3b28e2d6b28170a1d9c22910e7bf0cd3a000585f91710773576773d16",
+   "size": 579084
+  },
+  "models/gridfinity/bins/out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf": {
+   "asset": "gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf",
+   "sha256": "6f31c50f6b0965983e28f85cdd2b61b014b0bea43130563d1fe73de285e5ebac",
+   "size": 888328
+  },
+  "models/gridfinity/bins/out/gridfinity-bins-1u-2u-mag-x4.3mf": {
+   "asset": "gridfinity-bins-1u-2u-mag-x4.3mf",
+   "sha256": "b809bb2ee87a9839c10949e336709f51d20c6e290fcae8e6f8dbcb4e44ca9124",
+   "size": 1218829
+  },
+  "models/gridfinity/bins/out/gridfinity-lip-coupon-fit0.05.stl": {
+   "asset": "gridfinity-lip-coupon-fit0.05.stl",
+   "sha256": "74ff094113456a780e7baab1f004e7c076ffb6a44dca1bb024932b3b8619a2f5",
+   "size": 113684
+  },
+  "models/gridfinity/bins/out/gridfinity-lip-coupon-fit0.10.stl": {
+   "asset": "gridfinity-lip-coupon-fit0.10.stl",
+   "sha256": "12e6ac260b29c0b18d313ca5d48fcf3eee4914ad15924452168a5ff642b2887e",
+   "size": 108884
+  },
+  "models/gridfinity/bins/out/gridfinity-lip-coupon-fit0.15.stl": {
+   "asset": "gridfinity-lip-coupon-fit0.15.stl",
+   "sha256": "1295c3e28e578f06daa3ca07c04cede7921727b861feaca43a1285ea71e93d2b",
+   "size": 108084
+  },
+  "models/gridfinity/electronics/out/gridfinity-breadboards-1x5x3u-x1.3mf": {
+   "asset": "gridfinity-breadboards-1x5x3u-x1.3mf",
+   "sha256": "b0aee44280d3f615dc762db95e4d323717f9e5ee38920f2479d59c51bf78e23d",
+   "size": 655563
+  },
+  "models/gridfinity/electronics/out/gridfinity-breadboards-1x5x3u.step": {
+   "asset": "gridfinity-breadboards-1x5x3u.step",
+   "sha256": "e1702cb3594bb01a7e3739a0116309dd15c2759c6ada62c7527e076c99841bc5",
+   "size": 388142
+  },
+  "models/gridfinity/electronics/out/gridfinity-breadboards-1x5x3u.stl": {
+   "asset": "gridfinity-breadboards-1x5x3u.stl",
+   "sha256": "e60923d94bbc2ab32e6f4bed583971b0cf301a4bf671197e610d933f479dc101",
+   "size": 703084
+  },
+  "models/gridfinity/electronics/out/gridfinity-electronics-coupons.3mf": {
+   "asset": "gridfinity-electronics-coupons.3mf",
+   "sha256": "0bfb91edcf1d593888ba8829847cb1b8f370eb19b1a005b45e80bc9c595380c0",
+   "size": 286157
+  },
+  "models/gridfinity/electronics/out/gridfinity-pinboard-2x2-x1.3mf": {
+   "asset": "gridfinity-pinboard-2x2-x1.3mf",
+   "sha256": "d3016d4d79bc56c622149fc8a56c58f832957a406f65bcb381a75cf51f9438cc",
+   "size": 1932935
+  },
+  "models/gridfinity/electronics/out/gridfinity-pinboard-2x2.step": {
+   "asset": "gridfinity-pinboard-2x2.step",
+   "sha256": "d1a63b574fd4cd70adb5cb3112a97d5d64845b8f192362700b716530e5d29505",
+   "size": 1512752
+  },
+  "models/gridfinity/electronics/out/gridfinity-pinboard-2x2.stl": {
+   "asset": "gridfinity-pinboard-2x2.stl",
+   "sha256": "5c1c1a1b35d42b7fba1323132449df5cf02be8cc14f818ad920b76c883ebb08a",
+   "size": 946884
+  },
+  "models/gridfinity/electronics/out/gridfinity-pinboard-coupon-x1.3mf": {
+   "asset": "gridfinity-pinboard-coupon-x1.3mf",
+   "sha256": "2d376dbe271ad0af541395f1c42d468a17fedccd14687c01175e66aa616d4cb8",
+   "size": 220403
+  },
+  "models/gridfinity/electronics/out/gridfinity-pinboard-coupon.step": {
+   "asset": "gridfinity-pinboard-coupon.step",
+   "sha256": "68e7753ba45c454999fc2556354dab0630a7ad3674f7dc3fcf58517caed46442",
+   "size": 401569
+  },
+  "models/gridfinity/electronics/out/gridfinity-pinboard-coupon.stl": {
+   "asset": "gridfinity-pinboard-coupon.stl",
+   "sha256": "40b7c1747a2ce0fdea7bb56e08cd3f5470fee4de281924c2a9560372e0f09cf1",
+   "size": 96684
+  },
+  "models/gridfinity/electronics/out/gridfinity-resistors-3x2x3u-x1.3mf": {
+   "asset": "gridfinity-resistors-3x2x3u-x1.3mf",
+   "sha256": "a5c36647ebf994c58dbf04dfcfc157080d24fbd0bf78da461e97551cdfacf53a",
+   "size": 743511
+  },
+  "models/gridfinity/electronics/out/gridfinity-resistors-3x2x3u.step": {
+   "asset": "gridfinity-resistors-3x2x3u.step",
+   "sha256": "a01ccb82350a7d2765e7cb04a8f87d7f80141b440445a80519f30b39362a91e9",
+   "size": 545632
+  },
+  "models/gridfinity/electronics/out/gridfinity-resistors-3x2x3u.stl": {
+   "asset": "gridfinity-resistors-3x2x3u.stl",
+   "sha256": "e86da5fa7a9841961302ab972ba53bfe689c96a34ed414bfbb1d215de7ecd29f",
+   "size": 774084
+  },
+  "models/gridfinity/electronics/out/gridfinity-resistors-4x2x3u-x1.3mf": {
+   "asset": "gridfinity-resistors-4x2x3u-x1.3mf",
+   "sha256": "bcda8aec60fc03ec5fdb0b667687786aeab52c8f34999e2c09716bca7c341f9f",
+   "size": 954819
+  },
+  "models/gridfinity/electronics/out/gridfinity-resistors-4x2x3u.step": {
+   "asset": "gridfinity-resistors-4x2x3u.step",
+   "sha256": "b18ac807af3b753933fd584baee3b2b45ab0196a272aa9fccae13cc4f342322e",
+   "size": 822782
+  },
+  "models/gridfinity/electronics/out/gridfinity-resistors-4x2x3u.stl": {
+   "asset": "gridfinity-resistors-4x2x3u.stl",
+   "sha256": "bbad4119169b2da89f95315b6c9f19d0b5da797fef7c71893107f37f5c5d696f",
+   "size": 920884
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-10cm-3x2-x1.3mf": {
+   "asset": "gridfinity-wires-10cm-3x2-x1.3mf",
+   "sha256": "6f3aaf2af5f01f46acb652027c8aa275236b5ea9c9ce0efdbad6e3b84942005a",
+   "size": 763187
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-10cm-3x2.step": {
+   "asset": "gridfinity-wires-10cm-3x2.step",
+   "sha256": "aa4417379d1e33afdf463cdfa1c82b90c6b6de231d1999420d501e2b72364b79",
+   "size": 1326649
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-10cm-3x2.stl": {
+   "asset": "gridfinity-wires-10cm-3x2.stl",
+   "sha256": "8f7e36eafed2f714f861cc9717e60d37544bcac8648dda7107b4ecefc031bc15",
+   "size": 805884
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-15cm-4x2-x1.3mf": {
+   "asset": "gridfinity-wires-15cm-4x2-x1.3mf",
+   "sha256": "9063d9749c2319693d7ff2c829a98aee1e97a61d15a49d7e624896dbabc77d27",
+   "size": 936460
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-15cm-4x2.step": {
+   "asset": "gridfinity-wires-15cm-4x2.step",
+   "sha256": "7be0a2e8c882d27273f2986511610275b196c77e7e01ff26fe11b629069358c7",
+   "size": 1643444
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-15cm-4x2.stl": {
+   "asset": "gridfinity-wires-15cm-4x2.stl",
+   "sha256": "a94403adf637f7a77809a470bade7b9233e732c21b650233e33fcaa47daff75e",
+   "size": 957484
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-20cm-5x2-x1.3mf": {
+   "asset": "gridfinity-wires-20cm-5x2-x1.3mf",
+   "sha256": "53a1c28eee65c29c1653f3604208aec0e88aa5347bc9033c85f541d34d1a43d1",
+   "size": 1082178
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-20cm-5x2.step": {
+   "asset": "gridfinity-wires-20cm-5x2.step",
+   "sha256": "7133f9485a3beea15869348eedf5f5b6fdbee35b27b649c5780a1f02f108fc7c",
+   "size": 1922527
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-20cm-5x2.stl": {
+   "asset": "gridfinity-wires-20cm-5x2.stl",
+   "sha256": "1f2b0ac5fd70fcc5c0196dbce940b204ccfdb362b331f450e978b19a7ab118f4",
+   "size": 1109084
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-coupon-x1.3mf": {
+   "asset": "gridfinity-wires-coupon-x1.3mf",
+   "sha256": "251e799ebcb1cc6e7a7c32b19059945d04960ed4bcc87c188df7d419c4328817",
+   "size": 103005
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-coupon.step": {
+   "asset": "gridfinity-wires-coupon.step",
+   "sha256": "7be8e2f99ccb5e408f466038b4c83a0aa97af602e858ef724758f286ef07ff43",
+   "size": 96595
+  },
+  "models/gridfinity/electronics/out/gridfinity-wires-coupon.stl": {
+   "asset": "gridfinity-wires-coupon.stl",
+   "sha256": "ef5e427977116c7fb09f3a050a47c970f95287214b5b1f837dee2aea0c072fc6",
+   "size": 179884
+  },
+  "models/gridfinity/trays/out/gridfinity-tray-6x5-x1.3mf": {
+   "asset": "gridfinity-tray-6x5-x1.3mf",
+   "sha256": "60b4bf5788fdf59f893e1d7f976556fddf4f05f7375906cf95352c22170b668b",
+   "size": 5441924
+  },
+  "models/gridfinity/trays/out/gridfinity-tray-6x5.step": {
+   "asset": "gridfinity-tray-6x5.step",
+   "sha256": "da76c140f72cf6d9319fe5839125d5a12d6ff3dfe6ccfd49d6a5a1552d494bfd",
+   "size": 7803962
+  },
+  "models/gridfinity/trays/out/gridfinity-tray-6x5.stl": {
+   "asset": "gridfinity-tray-6x5.stl",
+   "sha256": "29c01635224aa8f5c54419d862cade2a56afd3bae2cf7e3e2e238c825d7dea16",
+   "size": 5003484
+  },
+  "models/gridfinity/x2d/out/coupon-hotend-fit.step": {
+   "asset": "coupon-hotend-fit.step",
+   "sha256": "ada178a8be8239c413cd5900285214424a5f3efe1806cea8698a1c38a8e85b2a",
+   "size": 32200
+  },
+  "models/gridfinity/x2d/out/coupon-hotend-fit.stl": {
+   "asset": "coupon-hotend-fit.stl",
+   "sha256": "b6c05bb8ae73db3b2717ae9a3cbc04359ac865ed984e8a8ae791a55a38bb9a4d",
+   "size": 20684
+  },
+  "models/gridfinity/x2d/out/coupon-sock-fit.step": {
+   "asset": "coupon-sock-fit.step",
+   "sha256": "739a7e189b8dc810425b92dda4c3b7bf86e2dc199f8dcc48d9c2c17766ac0737",
+   "size": 90703
+  },
+  "models/gridfinity/x2d/out/coupon-sock-fit.stl": {
+   "asset": "coupon-sock-fit.stl",
+   "sha256": "f0f935dde7df081db0c4fdfcf6918bc8e2a79082aac1a766d0b2cadef947794d",
+   "size": 37084
+  },
+  "models/gridfinity/x2d/out/coupons-plate.step": {
+   "asset": "coupons-plate.step",
+   "sha256": "2e0b0d632a63b5749087c8cf2d64348b0957992e285909fc370caecea18d6c43",
+   "size": 124154
+  },
+  "models/gridfinity/x2d/out/coupons-plate.stl": {
+   "asset": "coupons-plate.stl",
+   "sha256": "bf492c1f9d6dddbf784ccb553785d8bf35c270a56f8f43fa8dbfeb6c1954bdb9",
+   "size": 57684
+  },
+  "models/gridfinity/x2d/out/x2d-hotend-bin-2x1x3u-x1.3mf": {
+   "asset": "x2d-hotend-bin-2x1x3u-x1.3mf",
+   "sha256": "80f272b7ba085e6250c6f3fab469655cf4f14732c12cf311ad6f03bcec561531",
+   "size": 744489
+  },
+  "models/gridfinity/x2d/out/x2d-hotend-bin-2x1x3u.step": {
+   "asset": "x2d-hotend-bin-2x1x3u.step",
+   "sha256": "f42e3db95d797eb516a6fd74bca2753362992924859d0d37400853b8e8409c0f",
+   "size": 160744
+  },
+  "models/gridfinity/x2d/out/x2d-hotend-bin-2x1x3u.stl": {
+   "asset": "x2d-hotend-bin-2x1x3u.stl",
+   "sha256": "de92427dc41497a98584afaf278603c2adcdb6a1287b37e8f3b0f5735d678f96",
+   "size": 424284
+  },
+  "models/gridfinity/x2d/out/x2d-sock-bin-2x1x3u-x1.3mf": {
+   "asset": "x2d-sock-bin-2x1x3u-x1.3mf",
+   "sha256": "34da46368507c09f2525e52bdb23544f3046b555faa214c54676650e5f7e76b0",
+   "size": 871769
+  },
+  "models/gridfinity/x2d/out/x2d-sock-bin-2x1x3u.step": {
+   "asset": "x2d-sock-bin-2x1x3u.step",
+   "sha256": "9e6677a66ae2a46ce959a0332f6d92815eed4985280f159b8e07f0f8725d4bb2",
+   "size": 389564
+  },
+  "models/gridfinity/x2d/out/x2d-sock-bin-2x1x3u.stl": {
+   "asset": "x2d-sock-bin-2x1x3u.stl",
+   "sha256": "08145adbe9c004e7be74315910c1ee81d31c0aee946e7047774906c318f8627a",
+   "size": 331584
+  },
+  "site/glb/gridfinity-bin-1x1x1u-mag.glb": {
+   "asset": "gridfinity-bin-1x1x1u-mag.glb",
+   "sha256": "3d5a5149689061bba318cccc13f605caaa863e52d9f2e747fb39aefea7c4f60e",
+   "size": 32844
+  },
+  "site/glb/gridfinity-bin-1x1x2u-mag.glb": {
+   "asset": "gridfinity-bin-1x1x2u-mag.glb",
+   "sha256": "51c48c6fd211d19c711b40f73e385e77fee5bccb9c31342d567fbe092e898127",
+   "size": 33304
+  },
+  "site/glb/gridfinity-bin-1x1x3u-mag.glb": {
+   "asset": "gridfinity-bin-1x1x3u-mag.glb",
+   "sha256": "c5203411a7eb28f853fb53fbcd51c7344bfdca7aa80c11504b75da5adcf543ea",
+   "size": 33336
+  },
+  "site/glb/gridfinity-bin-3x1x3u-mag-fit0.05.glb": {
+   "asset": "gridfinity-bin-3x1x3u-mag-fit0.05.glb",
+   "sha256": "4a7804abc7ec461712ee0cb48882958432de36063cde98ce8ebf4b861df17194",
+   "size": 38212
+  },
+  "site/glb/gridfinity-breadboards-1x5x3u.glb": {
+   "asset": "gridfinity-breadboards-1x5x3u.glb",
+   "sha256": "b6c2fb596d46570d313d4b662742756c79c625c03ed24da425d120280d3d13f8",
+   "size": 47580
+  },
+  "site/glb/gridfinity-pinboard-2x2.glb": {
+   "asset": "gridfinity-pinboard-2x2.glb",
+   "sha256": "90d9fef7f3691a8b873a7e5d4d965fa4c49ed601a63780b93c258d7d949375cd",
+   "size": 73564
+  },
+  "site/glb/gridfinity-resistors-3x2x3u.glb": {
+   "asset": "gridfinity-resistors-3x2x3u.glb",
+   "sha256": "5841a564ea4c6700e619b9b791df8bff20ddca06267d98cc55c07def0c8a9bc1",
+   "size": 151664
+  },
+  "site/glb/gridfinity-resistors-4x2x3u.glb": {
+   "asset": "gridfinity-resistors-4x2x3u.glb",
+   "sha256": "f86e65e1e9fc5b72bc3d58b7d5d3a603488f926c35c839396bfbbb267f319fe4",
+   "size": 144604
+  },
+  "site/glb/gridfinity-tray-6x5.glb": {
+   "asset": "gridfinity-tray-6x5.glb",
+   "sha256": "9c47ed963f15fd1bdfd185b623e81bb6239c3c175d3bfe5581bba9363d8d3107",
+   "size": 325336
+  },
+  "site/glb/gridfinity-wires-10cm-3x2.glb": {
+   "asset": "gridfinity-wires-10cm-3x2.glb",
+   "sha256": "108bec2e0880cf7b21b377c22cba4f1f03718a4ee04663d7af0e96a63373d52d",
+   "size": 82512
+  },
+  "site/glb/gridfinity-wires-15cm-4x2.glb": {
+   "asset": "gridfinity-wires-15cm-4x2.glb",
+   "sha256": "bf9e0afe6d80aa9be2711ea53d27a4d0471f5d16d1bdd8cb7952ab50d87115ba",
+   "size": 89736
+  },
+  "site/glb/gridfinity-wires-20cm-5x2.glb": {
+   "asset": "gridfinity-wires-20cm-5x2.glb",
+   "sha256": "2180204e89400e7a49c4b61d87df39ca0167a659227988ce00bc242c3a018d43",
+   "size": 97372
+  },
+  "site/glb/x2d-hotend-bin-2x1x3u.glb": {
+   "asset": "x2d-hotend-bin-2x1x3u.glb",
+   "sha256": "ad0de0da747257d1dfcb02f86a0da59f9f2c3c9be34e4549be10bdde12b791dc",
+   "size": 50124
+  },
+  "site/glb/x2d-sock-bin-2x1x3u.glb": {
+   "asset": "x2d-sock-bin-2x1x3u.glb",
+   "sha256": "991804b00ee9de70a09d55f29f0e54073c30c72971cadad8a52a706d63285b70",
+   "size": 35592
+  }
+ },
+ "release": "models-20261203-1"
+}

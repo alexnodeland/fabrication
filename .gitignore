@@ -4,3 +4,12 @@ __pycache__/
 node_modules/
 # Private captures and scratch from a real machine: never committed.
 local/
+
+# What builds make stays out of git, so cloning this marketplace stays light: every model's out/ folder (STL, STEP,
+# 3MF, reports, slicer logs), render logs, the website's 3D models and the built website. The files the website offers
+# are published as a release's assets and pinned by site/models.lock.json (scripts/models_release.py).
+models/**/out/
+models/**/render/*.log
+models/**/render/*.png
+site/glb/
+_site/

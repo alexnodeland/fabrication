@@ -24,17 +24,17 @@ window.
 Add the marketplace, then install the plugin from it:
 
 ```sh
-claude plugin marketplace add alexnodeland/fabrication
+claude plugin marketplace add alexnodeland/make
 claude plugin install fabrication@fabrication
 ```
 
 Or in one step. Inside Claude Code 2.1.275 or later:
 
 ```text
-/plugin install fabrication --marketplace alexnodeland/fabrication
+/plugin install fabrication --marketplace alexnodeland/make
 ```
 
-From the shell, with Claude Code 2.1.292 or later: `claude plugin install fabrication --marketplace alexnodeland/fabrication`.
+From the shell, with Claude Code 2.1.292 or later: `claude plugin install fabrication --marketplace alexnodeland/make`.
 
 `claude plugin install` installs for your user by default; `--scope project` or `--scope local` installs it for one
 project instead.
