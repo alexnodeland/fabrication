@@ -13,7 +13,7 @@
    }
   ],
   "dims": {},
-  "source": "x2d/out/report.json"
+  "source": "models/gridfinity/x2d/out/report.json"
  },
  "coupon-sock-fit": {
   "checks": [
@@ -29,7 +29,7 @@
    }
   ],
   "dims": {},
-  "source": "x2d/out/report.json"
+  "source": "models/gridfinity/x2d/out/report.json"
  },
  "coupons-plate": {
   "checks": [
@@ -45,7 +45,7 @@
    }
   ],
   "dims": {},
-  "source": "x2d/out/report.json"
+  "source": "models/gridfinity/x2d/out/report.json"
  },
  "gridfinity-bin-1x1x1u-mag": {
   "checks": [
@@ -110,7 +110,7 @@
    "pocket_floor_mm": 5.75,
    "solid_cm3": 9.7
   },
-  "source": "bins/out/report.json"
+  "source": "models/gridfinity/bins/out/report.json"
  },
  "gridfinity-bin-1x1x2u-mag": {
   "checks": [
@@ -175,7 +175,7 @@
    "pocket_floor_mm": 5.75,
    "solid_cm3": 11.01
   },
-  "source": "bins/out/report.json"
+  "source": "models/gridfinity/bins/out/report.json"
  },
  "gridfinity-bin-1x1x3u-mag": {
   "checks": [
@@ -240,7 +240,7 @@
    "pocket_floor_mm": 5.75,
    "solid_cm3": 12.32
   },
-  "source": "bins/out/report.json"
+  "source": "models/gridfinity/bins/out/report.json"
  },
  "gridfinity-bin-3x1x3u-mag-fit0.05": {
   "checks": [
@@ -305,7 +305,7 @@
    "pocket_floor_mm": 5.75,
    "solid_cm3": 34.05
   },
-  "source": "bins/out/report.json"
+  "source": "models/gridfinity/bins/out/report.json"
  },
  "gridfinity-breadboards-1x5x3u": {
   "checks": [
@@ -413,7 +413,7 @@
     ]
    ]
   },
-  "source": "electronics/out/breadboards.json"
+  "source": "models/gridfinity/electronics/out/breadboards.json"
  },
  "gridfinity-pinboard-2x2": {
   "checks": [
@@ -1005,7 +1005,7 @@
    "solid_pla_g": 61.0,
    "under_plate_mm": 25.6
   },
-  "source": "electronics/out/pinboard.json"
+  "source": "models/gridfinity/electronics/out/pinboard.json"
  },
  "gridfinity-pinboard-coupon": {
   "checks": [
@@ -1082,7 +1082,7 @@
     0.8
    ]
   },
-  "source": "electronics/out/pinboard.json"
+  "source": "models/gridfinity/electronics/out/pinboard.json"
  },
  "gridfinity-resistors-3x2x3u": {
   "checks": [
@@ -1146,7 +1146,7 @@
    "slots": 7,
    "solid_cm3": 91.72
   },
-  "source": "electronics/out/resistors.json"
+  "source": "models/gridfinity/electronics/out/resistors.json"
  },
  "gridfinity-resistors-4x2x3u": {
   "checks": [
@@ -1210,7 +1210,7 @@
    "slots": 15,
    "solid_cm3": 128.9
   },
-  "source": "electronics/out/resistors.json"
+  "source": "models/gridfinity/electronics/out/resistors.json"
  },
  "gridfinity-tray-6x5": {
   "checks": [
@@ -1398,7 +1398,7 @@
    "stack_z_mm": 32.65,
    "widest_bridge_mm": 5.8
   },
-  "source": "trays/out/report.json"
+  "source": "models/gridfinity/trays/out/report.json"
  },
  "gridfinity-wires-10cm-3x2": {
   "checks": [
@@ -1570,7 +1570,7 @@
    "solid_cm3": 59.97,
    "wires_per_gap": 5
   },
-  "source": "electronics/out/wires.json"
+  "source": "models/gridfinity/electronics/out/wires.json"
  },
  "gridfinity-wires-15cm-4x2": {
   "checks": [
@@ -1743,7 +1743,7 @@
    "solid_cm3": 80.0,
    "wires_per_gap": 5
   },
-  "source": "electronics/out/wires.json"
+  "source": "models/gridfinity/electronics/out/wires.json"
  },
  "gridfinity-wires-20cm-5x2": {
   "checks": [
@@ -1917,7 +1917,7 @@
    "solid_cm3": 100.03,
    "wires_per_gap": 5
   },
-  "source": "electronics/out/wires.json"
+  "source": "models/gridfinity/electronics/out/wires.json"
  },
  "gridfinity-wires-coupon": {
   "checks": [
@@ -2029,7 +2029,7 @@
    ],
    "solid_cm3": 0.98
   },
-  "source": "electronics/out/wires.json"
+  "source": "models/gridfinity/electronics/out/wires.json"
  },
  "x2d-hotend-bin-2x1x3u": {
   "checks": [
@@ -2115,7 +2115,7 @@
    }
   ],
   "dims": {},
-  "source": "x2d/out/report.json"
+  "source": "models/gridfinity/x2d/out/report.json"
  },
  "x2d-sock-bin-2x1x3u": {
   "checks": [
@@ -2176,6 +2176,6 @@
    }
   ],
   "dims": {},
-  "source": "x2d/out/report.json"
+  "source": "models/gridfinity/x2d/out/report.json"
  }
 }
