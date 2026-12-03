@@ -21,17 +21,27 @@ The fabrication plugin's repository became `make`, and the Gridfinity models, th
 in with their history. Model files (STL, STEP, 3MF) left git for release assets, so the marketplace stays light to
 clone. The website moves to make.alexnodeland.com.
 
-## 2. A CAD kernel in the browser
+## 2. A CAD kernel in the browser (decided, 2026-12-03)
 
 Builders on the website that make any size, any option, in the visitor's browser, from the same code CI checks. We
-are trying two kernels on the plain bin and the 6x5 tray before choosing:
+ported the plain bin and the whole 6x5 tray (826 clipped lattice holes, 22 ribbed magnet holes) to two kernels and
+measured them against the FreeCAD builds:
 
-- **Manifold** (WASM): mesh booleans, fast and always watertight, no STEP export;
-- **replicad** (OpenCascade in WASM): solids with lofts and fillets, STEP export, slower.
+| | Manifold (WASM) | replicad (OpenCascade in WASM) |
+|---|---|---|
+| The tray, warm build | about 0.6 s | about 7.6 s |
+| A bin, warm build | about 60 ms | about 0.46 s |
+| Download, gzip | 0.2 MB | 7.2 MB |
+| Memory, the tray | about 100 MB | about 0.9 to 1.1 GB |
+| Against FreeCAD | volume within 0.008 %, sections within 0.07 %, same bounding box | face for face |
+| Today's checks (lattice section, a bin seated, the plate, bridges) | all four, same results, 0.3 s | all four, same results, about 17 s |
+| STEP | no | yes |
 
-The choice comes with numbers: build time in Node and in a browser, the download size, agreement with the FreeCAD
-builds (bounding box, volume, sections), and whether every check we run today can be written in it. Until a model
-matches, its FreeCAD build stays the reference.
+**Manifold builds the library and the builders, and runs the checks.** A "Download STEP" button loads replicad only
+when pressed (about 1 s for a bin, about 10 s and 1 GB for the tray, desktop browsers), from a second port of the
+model that shares its numbers, held to it by a parity test. With Manifold we keep the mesh clean ourselves: the same
+segment count on every circle that must fit another, faces that meet pushed 0.01 mm into each other, and collapsed
+triangles dropped before an STL is written. Until a model matches, its FreeCAD build stays the reference.
 
 ## 3. The library, ported, and builders on the website
 
