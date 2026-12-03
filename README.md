@@ -62,28 +62,10 @@ Then ask for something to make. "Let's make a holder for a 22 mm rod" starts a p
 
 ## 🧭 How it fits together
 
-```mermaid
-flowchart LR
-    you(["You"])
-    cc["Claude Code<br/>with the 18 skills"]
-    guard{{"print guard<br/>PreToolUse hook"}}
-    shell["the shell: freecadcmd, blender -b,<br/>Bambu Studio's CLI slicer, helper scripts"]
-    bs["bambu-studio"]
-    fc["freecad"]
-    bl["blender"]
-    cad["cadcraft<br/>a headless CADCraft session"]
-    studio["Bambu Studio"]
-    freecad["FreeCAD<br/>with its MCP add-on"]
-    blender["Blender, in the background<br/>or open with its MCP add-on"]
-    printer[("your printer")]
-
-    you <-->|"asks · approves each send"| cc
-    cc --> guard --> shell
-    cc --> bs & fc & bl & cad
-    bs --> studio -->|"its own channel"| printer
-    fc --> freecad
-    bl --> blender
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/how-dark.svg">
+  <img alt="You ask Claude Code, which has the plugin's 18 skills, and approve each send. Its shell commands pass the print guard on their way to the shell: FreeCAD builds, Blender renders, Bambu Studio's command-line slicer and the helper scripts. Four MCP servers drive their apps: freecad drives FreeCAD, blender drives Blender, cadcraft a headless CADCraft session, and bambu-studio drives Bambu Studio's own window, which sends a job to your printer over its own channel." src="docs/assets/readme/how-light.svg" width="760">
+</picture>
 
 You work in Claude Code. The skills tell it how to do each step well: which checks a build needs, which settings to slice with, what to read back before a print. Most of the work runs in the shell: FreeCAD builds and Blender renders, headless, and Bambu Studio's command-line slicer. The plugin's hook reads every shell command first, and refuses one that would send a print without your confirmation. The four MCP servers drive the apps themselves. The bambu-studio server works through Bambu Studio's own window, so a job goes to the printer the way it does when you click Send.
 
@@ -92,28 +74,10 @@ You work in Claude Code. The skills tell it how to do each step well: which chec
 
 <br>
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor P as You
-    participant C as Claude Code
-    participant B as bambu-studio
-    participant S as Bambu Studio
-    C->>B: bambu_status
-    B-->>C: idle (printing, preparing or paused: stop)
-    C->>B: bambu_slice, then bambu_preview
-    B->>S: slice, open the Send print job dialog, read it
-    B-->>C: a token, the dialog's fields, a screenshot
-    C-->>P: printer, plate, time, grams, slots: is the bed clear, and shall I send it?
-    P->>C: yes, to this print
-    C-->>P: Claude Code's prompt, showing the whole job
-    P->>C: approve
-    C->>B: bambu_send(token, expect)
-    B->>S: read the dialog again, compare it with expect, click Send once
-    B-->>C: started
-    C->>B: bambu_status, bambu_snapshot
-    C-->>P: what the first layers look like
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/print-dark.svg">
+  <img alt="One print in fourteen steps: Claude Code checks the printer is free, slices and previews; bambu-studio reads Bambu Studio's Send dialog and returns a token, its fields and a screenshot; Claude Code asks whether the bed is clear and whether to send; you say yes to this print, Claude Code's own prompt shows the whole job, and you approve; bambu_send reads the dialog again, checks it matches, clicks Send once, reports started, and Claude Code watches the first layers." src="docs/assets/readme/print-light.svg" width="760">
+</picture>
 
 The preview refuses with `PRINTER_BUSY` while a print is printing, preparing or paused, or when the printer's state can't be read, and a send takes only a token from a preview that found the printer free. The send refuses if the dialog changed since the preview or differs from what you agreed to. It clicks once and never retries. The tools can't pause or stop a print: that stays with you, on the printer or in Bambu Studio. [Printing safely](docs/printing-safely.md) has every layer of this.
 
