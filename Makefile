@@ -48,6 +48,10 @@ workflows: ## actionlint on the GitHub workflows
 markdown: ## markdownlint on every Markdown file
 	npx --yes markdownlint-cli2@0.18.1 "**/*.md" "#node_modules"
 
+.PHONY: diagrams
+diagrams: ## The README's diagrams are what docs/assets/readme/diagrams.py writes
+	python3 -I docs/assets/readme/diagrams.py --check
+
 .PHONY: scrub
 scrub: ## No home folder (or private name, from a list outside the repo) in any tracked file: this repository is public
 	scripts/scrub.sh
@@ -99,5 +103,5 @@ renders: ## The website's pictures and 3D models, in Blender (RENDER_ARGS="--pre
 # --- all of it ----------------------------------------------------------------------------------------------------------
 
 .PHONY: check
-check: validate skills shell python workflows markdown test scrub models-check site-test ## Everything CI runs (the model files fetched or built)
+check: validate skills shell python workflows markdown test diagrams scrub models-check site-test ## Everything CI runs (the model files fetched or built)
 	@echo "check: all green"
