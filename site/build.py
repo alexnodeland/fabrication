@@ -250,6 +250,17 @@ class Catalog:
                 out |= set(c["files"])
         return out
 
+    def unique_checks(self):
+        """Every passing check the builds report, each once: a check of one report that several parts share (the X2D
+        holders' envelope, a coupon plate on two pages) counts once, the same check on two parts twice."""
+        shared = set()  # parts whose report is shared with others (the catalog's {file, match})
+        for m in self.data["models"]:
+            for e in m["variants"] + m.get("coupons", []):
+                if isinstance(e.get("report"), dict):
+                    shared.add(pathlib.Path(e["stl"]).stem)
+        return {(r["source"], None if stem in shared else stem, c["check"])
+                for stem, r in self.reports.items() for c in r["checks"] if c["ok"]}
+
     def checks(self, m):
         """The build's own checks for a model: (variant or coupon label, [checks])."""
         rows = [(v["label"], v["report"].get("checks", [])) for v in m["variants"]]
@@ -295,8 +306,8 @@ class Site:
             canonical=esc(url), nav=nav, body=body, head=head, css=root + self.v("assets/site.css"),
             icon=root + self.v("assets/icon.svg"), og_image=esc(self.cat.site["url"] + image),
             repo="https://github.com/" + self.cat.site["repo"], base="")
-        if rel == "404.html":
-            text = text.replace("<head>\n", '<head>\n<base href="/">\n', 1)
+        if rel == "404.html":  # served at any missing path: its links resolve from the root, and a skip link can't
+            text = text.replace("<head>\n", '<head>\n<base href="/">\n', 1).replace('<a class="skip" href="#main">Skip to the content</a>\n', "")
         self.write(rel, text)
 
     # -- shared bits
@@ -382,7 +393,7 @@ class Site:
                             f["id"], f["id"], f["id"], f["id"], esc(f["title"]), esc(f["blurb"]), "".join(self.card(m) for m in ms)))
         filters = "".join('<button type="button" aria-pressed="%s" data-filter="%s">%s</button>' % (
             "true" if fid == "all" else "false", fid, esc(t)) for fid, t in [("all", "All")] + [(f["id"], f["title"]) for f in self.cat.families])
-        n_checks = sum(len(c) for m in self.cat.models for _, c in self.cat.checks(m))
+        n_checks = len(self.cat.unique_checks())
         n_sizes = sum(len(m["variants"]) for m in self.cat.models)
         body = string.Template((SITE / "templates" / "index.html").read_text(encoding="utf-8")).substitute(
             drawer=self.drawer(), families="".join(fams), filters=filters, models=len(self.cat.models), sizes=n_sizes,
@@ -541,8 +552,14 @@ class Site:
         first = ""
         coupons = [c for c in m["coupons"] if c["id"] not in ("electronics-coupons", "x2d-coupons")] or m["coupons"]
         if p.get("coupon_first"):
-            first = ('<div class="callout"><p><strong>Print the coupon first.</strong> %s It is a few grams and a few '
-                     "minutes, against hours for the part; <a href=\"#coupons\">get it below</a>.</p></div>") % esc(coupons[0]["purpose"])
+            c0, dv = coupons[0], m["default_variant"]
+            if c0["plates"] and dv["print"]:
+                cost = "It prints in %s with %s g of filament; the %s takes %s." % (
+                    duration(c0["plates"][0]["seconds"]), mm(round(c0["plates"][0]["grams"], 1)), esc(dv["label"]), duration(dv["print"]["seconds"]))
+            else:
+                cost = "It is a small piece of the part, so it costs a fraction of the part's time and filament."
+            first = ('<div class="callout"><p><strong>Print the coupon first.</strong> %s %s '
+                     '<a href="#coupons">Get it below</a>.</p></div>') % (esc(c0["purpose"]), cost)
         notes = "".join("<li>%s</li>" % inline(n) for n in p.get("notes", []))
         plates = ""
         if m["plates"]:

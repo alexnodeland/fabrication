@@ -1,7 +1,7 @@
 # three.js r170, vendored
 
 The files the website's 3D view needs, copied unchanged from the `three@0.170.0` npm package (as jsDelivr serves it),
-so the site loads nothing from another origin: the library, its OrbitControls, GLTFLoader (with the
+so the 3D view loads nothing from another origin (the pages' only outside request is Google Fonts): the library, its OrbitControls, GLTFLoader (with the
 BufferGeometryUtils it imports), DRACOLoader, RoomEnvironment, and the Draco glTF decoder (WebAssembly).
 
 - three.js: MIT License, see `LICENSE` (Copyright 2010-2024 three.js authors).

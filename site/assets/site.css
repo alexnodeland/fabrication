@@ -310,7 +310,7 @@ tbody th { font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 /* --- standards, about, 404 ---------------------------------------------------------------------------------------- */
 .standards, .about { max-width: 860px; }
 .standards .part-head, .about .part-head { padding-top: 48px; }
-.standards td:nth-child(-n+2) { white-space: nowrap; }
+@media (min-width: 640px) { .standards td:nth-child(-n+2) { white-space: nowrap; } }
 .standards h2, .about h2 { font-size: 2rem; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
 .standards h3, .about h3 { margin: 28px 0 8px; }
 .steps { list-style: none; counter-reset: step; padding: 0 !important; }
@@ -334,4 +334,14 @@ tbody th { font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .slot:hover img, .slot:focus-visible img { transform: none; }
+}
+
+/* downloads on a phone: each size a block of file buttons (each button names its kind, so the columns' heads go) */
+@media (max-width: 640px) {
+  .files thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .files, .files tbody, .files tr, .files th, .files td { display: block; }
+  .files tr { padding: 12px 0 8px; border-bottom: 1px solid var(--rule); }
+  .files th, .files td { border: 0; padding: 0; }
+  .files tbody th { margin-bottom: 6px; color: var(--ink); font-weight: 600; }
+  .files td { display: inline; }
 }

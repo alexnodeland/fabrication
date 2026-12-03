@@ -136,7 +136,7 @@ views = [
   { id = "lineup", alt = "The four plain bins side by side: 1x1 bins 1U, 2U and 3U tall, and a long 3x1x3U bin." },
   { id = "34", alt = "A 1x1x3U plain bin from above and in front: one open pocket, rounded corners and the stacking lip round its rim." },
   { id = "top", alt = "The 1x1x3U bin from straight above: the pocket's floor, the 45 degree step and the lip." },
-  { id = "under", alt = "The 1x1x3U bin turned over: four Gridfinity feet, a blue 6 x 2 mm magnet in the outer corner of each." },
+  { id = "under", alt = "The 1x1x3U bin turned over: its one Gridfinity foot, with a blue 6 x 2 mm magnet pressed into each corner." },
 ]
 card = "lineup"
 
@@ -240,7 +240,7 @@ parameters = [
   { id = "HOLLOW_FEET", label = "Hollow feet", type = "bool", default = true, why = "0 for solid feet everywhere" },
 ]
 views = [
-  { id = "34", alt = "The 6x5 tray from above and in front: compartments along the back, the long slot, the big bay, and three sockets down the right with blue 3U bins in two of them." },
+  { id = "34", alt = "The 6x5 tray from above and in front: compartments along the back, the long slot, the big bay, and three sockets down the right, a blue 3U bin in the back one and a 1U bin in the front one." },
   { id = "top", alt = "The tray from straight above: its layout of compartments, slot, bay, sockets and magnet trays." },
   { id = "under", alt = "The tray turned over: thirty Gridfinity feet, hollow shells except where magnets sit." },
 ]
@@ -303,8 +303,8 @@ parameters = [
   { id = "KEYS", label = "Keys under a stacked bin's channels", type = "bool", default = true, why = "0 builds them without, and the stacking check then fails" },
 ]
 views = [
-  { id = "lineup", alt = "The two resistor bins side by side: fifteen narrow slots in the 4x2, seven wider ones in the 3x2, blue resistors in some of them." },
-  { id = "34", alt = "The 4x2 resistor bin from above and in front: fifteen slots, blue resistors lying in every other one, and the blank label shelf at the back." },
+  { id = "lineup", alt = "The two resistor bins side by side: fifteen narrow slots in the 4x2, seven wider ones in the 3x2, blue resistors lying in every slot." },
+  { id = "34", alt = "The 4x2 resistor bin from above and in front: fifteen slots between tall dividers, blue resistors lying in them, and the blank label shelf at the back." },
   { id = "top", alt = "The 4x2 resistor bin from straight above: the slots, the resistors and the label shelf." },
 ]
 card = "lineup"
@@ -370,7 +370,7 @@ features = [
   { id = "magnets", meshes = ["magnet-*"], printed = false, label = "Magnets" },
 ]
 views = [
-  { id = "34", alt = "The 1x5 breadboard holder from above and in front, two blue full-size breadboards and two minis standing on edge in its slots." },
+  { id = "34", alt = "The 1x5 breadboard holder from above and in front: two blue full-size breadboards standing on edge down its length, the two minis behind them across its back." },
   { id = "top", alt = "The breadboard holder from straight above: the long slots, the short ones across the back and the narrow spare slots." },
 ]
 
@@ -540,7 +540,7 @@ parameters = [
   { id = "SLOT_W", label = "Slot width", unit = "mm", type = "float", min = 0.5, max = 0.8, step = 0.05, default = 0.55, why = "provisional: the coupon settles it" },
 ]
 views = [
-  { id = "34", alt = "The pin board the way up it is used, a blue DIP-14 chip across one IC channel and three resistors standing on the plate." },
+  { id = "34", alt = "The pin board the way up it is used, a blue DIP-14 chip across one IC channel and three resistors lying on the plate." },
   { id = "top", alt = "The pin board from straight above: the field of slots on the 2.54 mm lattice, in strips with channels between." },
   { id = "under", alt = "The pin board turned over: hollow under the plate, open at the bottom, with a solid boss over each corner magnet." },
 ]
@@ -737,7 +737,6 @@ how = "the foot and stacking-lip profiles, and the magnet hole with its crush ri
 [credits.makertray]
 what = "Rugged Ultimate MakerTray"
 who = "MakerWorld model 1356496"
-url = "https://makerworld.com/en/models/1356496"
 how = "the layout, measured from its file; the tray is built from scratch and uses none of its geometry"
 
 [credits.gigalatte]
