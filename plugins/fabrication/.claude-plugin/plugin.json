@@ -1,6 +1,6 @@
 {
   "name": "fabrication",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "3D modeling and 3D printing with Claude: design parts in FreeCAD from code, check their fits, render and inspect them in Blender, slice them, and print them on a Bambu Lab printer through Bambu Studio, with a person's go for every print.",
   "author": {
     "name": "Alex Nodeland"
@@ -19,6 +19,20 @@
       "type": "string",
       "title": "bambu-studio-mcp checkout",
       "description": "A local, built checkout of bambu-studio-mcp (its dist/bin.js is run). Blank runs the published package with npx.",
+      "default": "",
+      "sensitive": false
+    },
+    "printer_camera_host": {
+      "type": "string",
+      "title": "Printer camera address",
+      "description": "The printer's IP address or host name on your network, for bambu_camera's live frames from its own RTSPS stream (X1, X2D or H2D class, LAN Only Liveview on). The access code stays in the macOS Keychain. Blank turns the camera off; bambu_snapshot still reads Bambu Studio's panel.",
+      "default": "",
+      "sensitive": false
+    },
+    "access_code_keychain": {
+      "type": "string",
+      "title": "Access code Keychain item",
+      "description": "The Keychain service that holds the printer's access code. Blank means bambu-studio-mcp.access-code.",
       "default": "",
       "sensitive": false
     },
