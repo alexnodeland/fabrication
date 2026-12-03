@@ -181,13 +181,25 @@ file = "bins/out/gridfinity-bin-1x1x3u-mag-x1.3mf"
 holds = { "1x1x3u" = 1 }
 
 [[models.plates]]
+file = "bins/out/gridfinity-bin-1x1x1u-mag-x1.3mf"
+holds = { "1x1x1u" = 1 }
+
+[[models.plates]]
+file = "bins/out/gridfinity-bin-1x1x2u-mag-x1.3mf"
+holds = { "1x1x2u" = 1 }
+
+[[models.plates]]
 file = "bins/out/gridfinity-bins-1u-2u-mag-x4.3mf"
 holds = { "1x1x1u" = 2, "1x1x2u" = 2 }
 
 [[models.plates]]
+file = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.05-x2.3mf"
+holds = { "3x1x3u" = 2 }
+
+[[models.plates]]
 file = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf"
 holds = { "3x1x3u" = 2 }
-note = "Built at a stacking fit of 0.10, the pair we printed first. They stacked snugly but could be snugger, so the STL and STEP are now at 0.05."
+note = "The pair we printed first, at a stacking fit of 0.10: they stacked snugly but could be snugger, so the current files and the plate above are at 0.05."
 
 [[models.coupons]]
 id = "lip-rings"
@@ -633,6 +645,10 @@ holds = "2 quick-swap hotends"
 magnets = 0
 contents = ["x2d/out/ref/hotendA_*.stl", "x2d/out/ref/hotendB_*.stl"]
 
+[[models.plates]]
+file = "x2d/out/x2d-hotend-bin-2x1x3u-x1.3mf"
+holds = { "2x1x3u" = 1 }
+
 [[models.coupons]]
 id = "hotend-coupon"
 title = "Hotend pocket coupon"
@@ -700,6 +716,10 @@ report = { file = "x2d/out/report.json", match = "^(envelope|stacking lip|sock|d
 holds = "3 nozzle socks"
 magnets = 0
 contents = ["x2d/out/ref/sock*.stl"]
+
+[[models.plates]]
+file = "x2d/out/x2d-sock-bin-2x1x3u-x1.3mf"
+holds = { "2x1x3u" = 1 }
 
 [[models.coupons]]
 id = "sock-coupon"

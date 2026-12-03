@@ -14,6 +14,7 @@ Bambu Lab **X2D** quick-swap hotend (the same hotend family as H2D, H2S and P2S)
 | `out/x2d-sock-bin-2x1x3u.stl` / `.step` | 3 silicone socks, face up, in shaped pockets, with a finger strip across the dividers |
 | `out/coupon-hotend-fit.stl` | one hotend pocket, cut down to axis height. **Print this first.** |
 | `out/coupon-sock-fit.stl` | one sock pocket, 8 mm deep. **Print this first.** |
+| `out/x2d-hotend-bin-2x1x3u-x1.3mf` / `out/x2d-sock-bin-2x1x3u-x1.3mf` | each holder sliced for the X2D in PLA: 52 min, 29.3 g (hotends); 53 min, 28.4 g (socks) |
 | `out/coupons-plate.stl` / `.step` | both coupons on one plate (89.5 × 40.9 mm, 8 mm apart), so both print in one go |
 
 Renders are in `render/`. `build.py` writes its checks to `out/report.json`.
@@ -26,7 +27,7 @@ PLA or PETG, 0.2 mm layers, 3 walls, 15 % infill. The hotend bin is plain-base (
 ### Fit: where the numbers come from (read before trusting it)
 
 Nothing here was measured with calipers. All dimensions are scaled from Bambu Lab's own product photos.
-Those photos are near-orthographic, on white backgrounds, and I measured them pixel-exact:
+Those photos are near-orthographic, on white backgrounds, and we measured them pixel-exact:
 
 - **Hotend**: store photos FAH059 (front), FAH060 (side) and FAH061 (high-flow), scaled by the store's
   listed **Length 49.2 mm**. Inlet stub Ø4.7 × 3.3. Heatsink **17.6 wide (label face) × 21.8 deep (fins) × 15.9 long**.

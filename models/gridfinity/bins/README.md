@@ -11,8 +11,10 @@ spool runs out.
 | `out/gridfinity-bin-1x1x3u-mag.stl` / `.step` | The 1x1x3U bin with magnet holes |
 | `out/gridfinity-bin-1x1x3u-mag-x1.3mf` | One of them, sliced for the X2D in black PLA (A1) |
 | `out/gridfinity-bin-1x1x1u-mag.stl`, `-1x1x2u-mag.stl` | The 1U and 2U magnet bins |
+| `out/gridfinity-bin-1x1x1u-mag-x1.3mf` / `-1x1x2u-mag-x1.3mf` | One 1U bin (19 min, 7.4 g) or one 2U bin (22 min, 9.0 g) on its own |
 | `out/gridfinity-bins-1u-2u-mag-x4.3mf` | Two of each on one plate, black PLA (A1): 1h5m, 32.8 g |
-| `out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf` | Two 3x1x3U bins with the snug lip (0.10 a side), black PLA (A1): 1h26m, 53.4 g |
+| `out/gridfinity-bin-3x1x3u-mag-fit0.05-x2.3mf` | Two 3x1x3U bins with our snug lip (0.05 a side): 1h26m, 53.5 g |
+| `out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf` | The pair we printed first, at 0.10 a side, black PLA (A1): 1h26m, 53.4 g |
 | `out/gridfinity-lip-coupon-fit*.stl` | Lip rings to test the stacking fit (1, 2, 3 notches = 0.15, 0.10, 0.05); not printed: we printed bins instead |
 | [`../STANDARDS.md`](../STANDARDS.md) | **Our standards**: sizes, magnets, stacking, printing; what every bin follows |
 | `bambu_presets.py`, `project_presets.py` | From the [fabrication plugin](https://github.com/alexnodeland/fabrication): its preset flattener and project fixer |
