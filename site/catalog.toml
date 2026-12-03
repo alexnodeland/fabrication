@@ -118,7 +118,7 @@ Four 6 x 2 mm magnets press into its outer corner feet from below, whatever its 
 ribs that bring it down to 5.9 mm, so a 6.0 mm magnet grips without glue.
 
 The stacking lip grips the bin stacked on it by friction. The standard leaves 0.25 mm each side between a stacked
-bin's feet and the lip; ours is 0.05, snug. The 1x1 bins here were built at the standard fit, the 3x1 at ours.
+bin's feet and the lip; ours is 0.05, snug. Every bin here is built at ours.
 
 A 1U bin is too short for the whole step in to the lip, so its pocket starts part way along it: a shallow tray about
 5.6 mm deep.
@@ -146,7 +146,7 @@ parameters = [
   { id = "NY", label = "Depth", unit = "cells", type = "int", min = 1, max = 6, default = 1, why = "the bed, as for the width" },
   { id = "NU", label = "Height", unit = "U", type = "int", min = 1, default = 3, why = "7 mm a unit, plus the 4.4 mm lip" },
   { id = "MAGNETS", label = "Magnet holes", type = "bool", default = true, why = "0 leaves the holes out" },
-  { id = "LIP_FIT", label = "Stacking fit", unit = "mm a side", type = "float", min = 0.0, max = 0.25, step = 0.05, default = 0.25, why = "0.25 is the standard; ours is 0.05" },
+  { id = "LIP_FIT", label = "Stacking fit", unit = "mm a side", type = "float", min = 0.0, max = 0.25, step = 0.05, default = 0.05, why = "ours is 0.05, snug; Gridfinity's standard is 0.25" },
 ]
 views = [
   { id = "lineup", alt = "The four plain bins side by side: 1x1 bins 1U, 2U and 3U tall, and a long 3x1x3U bin." },
@@ -159,27 +159,27 @@ card = "lineup"
 [[models.variants]]
 id = "1x1x1u"
 label = "1x1x1U"
-params = { NX = 1, NY = 1, NU = 1, MAGNETS = true, LIP_FIT = 0.25 }
-stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag.stl"
-step = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag.step"
+params = { NX = 1, NY = 1, NU = 1, MAGNETS = true, LIP_FIT = 0.05 }
+stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag-fit0.05.stl"
+step = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag-fit0.05.step"
 report = "models/gridfinity/bins/out/report.json"
 holds = "{capacity_ml} mL, a tray 5.6 mm deep"
 
 [[models.variants]]
 id = "1x1x2u"
 label = "1x1x2U"
-params = { NX = 1, NY = 1, NU = 2, MAGNETS = true, LIP_FIT = 0.25 }
-stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag.stl"
-step = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag.step"
+params = { NX = 1, NY = 1, NU = 2, MAGNETS = true, LIP_FIT = 0.05 }
+stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag-fit0.05.stl"
+step = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag-fit0.05.step"
 report = "models/gridfinity/bins/out/report.json"
 holds = "{capacity_ml} mL"
 
 [[models.variants]]
 id = "1x1x3u"
 label = "1x1x3U"
-params = { NX = 1, NY = 1, NU = 3, MAGNETS = true, LIP_FIT = 0.25 }
-stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag.stl"
-step = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag.step"
+params = { NX = 1, NY = 1, NU = 3, MAGNETS = true, LIP_FIT = 0.05 }
+stl = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag-fit0.05.stl"
+step = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag-fit0.05.step"
 report = "models/gridfinity/bins/out/report.json"
 holds = "{capacity_ml} mL"
 
@@ -193,19 +193,19 @@ report = "models/gridfinity/bins/out/report.json"
 holds = "{capacity_ml} mL"
 
 [[models.plates]]
-file = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag-x1.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bin-1x1x3u-mag-fit0.05-x1.3mf"
 holds = { "1x1x3u" = 1 }
 
 [[models.plates]]
-file = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag-x1.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bin-1x1x1u-mag-fit0.05-x1.3mf"
 holds = { "1x1x1u" = 1 }
 
 [[models.plates]]
-file = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag-x1.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bin-1x1x2u-mag-fit0.05-x1.3mf"
 holds = { "1x1x2u" = 1 }
 
 [[models.plates]]
-file = "models/gridfinity/bins/out/gridfinity-bins-1u-2u-mag-x4.3mf"
+file = "models/gridfinity/bins/out/gridfinity-bins-1u-2u-mag-fit0.05-x4.3mf"
 holds = { "1x1x1u" = 2, "1x1x2u" = 2 }
 
 [[models.plates]]

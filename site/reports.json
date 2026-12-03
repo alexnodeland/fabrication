@@ -47,7 +47,7 @@
   "dims": {},
   "source": "models/gridfinity/x2d/out/report.json"
  },
- "gridfinity-bin-1x1x1u-mag": {
+ "gridfinity-bin-1x1x1u-mag-fit0.05": {
   "checks": [
    {
     "check": "bin valid, one solid, 41.5 x 41.5 x 11.4",
@@ -55,8 +55,8 @@
     "ok": true
    },
    {
-    "check": "stacking lip profile, straight band 1.90 in (fit 0.25 a side), at 4 heights",
-    "detail": "+0.35:0.000, +1.50:0.000, +2.40:0.000, +3.50:0.000",
+    "check": "stacking lip profile, straight band 2.10 in (fit 0.05 a side), at 4 heights",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.20:0.000, +3.50:0.000",
     "ok": true
    },
    {
@@ -108,11 +108,11 @@
     11.4
    ],
    "pocket_floor_mm": 5.75,
-   "solid_cm3": 9.7
+   "solid_cm3": 9.75
   },
   "source": "models/gridfinity/bins/out/report.json"
  },
- "gridfinity-bin-1x1x2u-mag": {
+ "gridfinity-bin-1x1x2u-mag-fit0.05": {
   "checks": [
    {
     "check": "bin valid, one solid, 41.5 x 41.5 x 18.4",
@@ -120,8 +120,8 @@
     "ok": true
    },
    {
-    "check": "stacking lip profile, straight band 1.90 in (fit 0.25 a side), at 4 heights",
-    "detail": "+0.35:0.000, +1.50:0.000, +2.40:0.000, +3.50:0.000",
+    "check": "stacking lip profile, straight band 2.10 in (fit 0.05 a side), at 4 heights",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.20:0.000, +3.50:0.000",
     "ok": true
    },
    {
@@ -173,11 +173,11 @@
     18.4
    ],
    "pocket_floor_mm": 5.75,
-   "solid_cm3": 11.01
+   "solid_cm3": 11.06
   },
   "source": "models/gridfinity/bins/out/report.json"
  },
- "gridfinity-bin-1x1x3u-mag": {
+ "gridfinity-bin-1x1x3u-mag-fit0.05": {
   "checks": [
    {
     "check": "bin valid, one solid, 41.5 x 41.5 x 25.4",
@@ -185,8 +185,8 @@
     "ok": true
    },
    {
-    "check": "stacking lip profile, straight band 1.90 in (fit 0.25 a side), at 4 heights",
-    "detail": "+0.35:0.000, +1.50:0.000, +2.40:0.000, +3.50:0.000",
+    "check": "stacking lip profile, straight band 2.10 in (fit 0.05 a side), at 4 heights",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.20:0.000, +3.50:0.000",
     "ok": true
    },
    {
@@ -238,7 +238,7 @@
     25.4
    ],
    "pocket_floor_mm": 5.75,
-   "solid_cm3": 12.32
+   "solid_cm3": 12.37
   },
   "source": "models/gridfinity/bins/out/report.json"
  },

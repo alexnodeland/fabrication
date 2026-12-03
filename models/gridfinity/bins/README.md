@@ -6,12 +6,12 @@ spool runs out.
 
 | File | What it is |
 |------|------------|
-| `build.py` | The bin, built headless by FreeCAD with its checks. `NX`, `NY`, `NU` set the size (default 1x1x3U); `MAGNETS=0` leaves the holes out; `LIP_FIT` the stacking fit (0.25 standard); `COUPON=1 MARK=n` a lip ring to test it |
+| `build.py` | The bin, built headless by FreeCAD with its checks. `NX`, `NY`, `NU` set the size (default 1x1x3U); `MAGNETS=0` leaves the holes out; `LIP_FIT` the stacking fit (ours, 0.05, by default; Gridfinity's standard is 0.25); `COUPON=1 MARK=n` a lip ring to test it |
 | `slice.sh` | Time and grams, and a plate of `COUNT` bins as a Bambu Studio project that keeps its settings |
-| `out/gridfinity-bin-1x1x3u-mag.stl` / `.step` | The 1x1x3U bin with magnet holes |
-| `out/gridfinity-bin-1x1x3u-mag-x1.3mf` | One of them, sliced for the X2D in black PLA (A1) |
-| `out/gridfinity-bin-1x1x1u-mag.stl`, `-1x1x2u-mag.stl` | The 1U and 2U magnet bins |
-| `out/gridfinity-bin-1x1x1u-mag-x1.3mf` / `-1x1x2u-mag-x1.3mf` | One 1U bin (19 min, 7.4 g) or one 2U bin (22 min, 9.0 g) on its own |
+| `out/gridfinity-bin-1x1x3u-mag-fit0.05.stl` / `.step` | The 1x1x3U bin with magnet holes, at our fit |
+| `out/gridfinity-bin-1x1x3u-mag-fit0.05-x1.3mf` | One of them, sliced for the X2D in black PLA (A1) |
+| `out/gridfinity-bin-1x1x1u-mag-fit0.05.stl`, `-1x1x2u-mag-fit0.05.stl` | The 1U and 2U magnet bins |
+| `out/gridfinity-bin-1x1x1u-mag-fit0.05-x1.3mf` / `-1x1x2u-mag-fit0.05-x1.3mf` | One 1U bin (19 min, 7.4 g) or one 2U bin (22 min, 9.0 g) on its own |
 | `out/gridfinity-bins-1u-2u-mag-x4.3mf` | Two of each on one plate, black PLA (A1): 1h5m, 32.8 g |
 | `out/gridfinity-bin-3x1x3u-mag-fit0.05-x2.3mf` | Two 3x1x3U bins with our snug lip (0.05 a side): 1h26m, 53.5 g |
 | `out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf` | The pair we printed first, at 0.10 a side, black PLA (A1): 1h26m, 53.4 g |
@@ -23,7 +23,7 @@ spool runs out.
 /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd build.py   # writes out/ and out/report.json
 ./slice.sh                                                             # COUNT=2, COLOUR='#FFFFFF', BIN=... to change
 NU=1 /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd build.py   # another height
-BIN='gridfinity-bin-1x1x1u-mag gridfinity-bin-1x1x2u-mag' COUNT=2 NAME=gridfinity-bins-1u-2u-mag-x4 ./slice.sh
+BIN='gridfinity-bin-1x1x1u-mag-fit0.05 gridfinity-bin-1x1x2u-mag-fit0.05' COUNT=2 NAME=gridfinity-bins-1u-2u-mag-fit0.05-x4 ./slice.sh
 ```
 
 freecadcmd may not print the checks when its output goes to a file: read `out/report.json`.
@@ -60,6 +60,7 @@ One 1x1x3U magnet bin: 10.5 g, 25 min.
 |------|-----|--------|
 | 2026-12-02 | 1x1x3U magnets #1, black | printed, 25 min, 10.49 g. The magnet fit is still to report |
 | 2026-12-02 | 1x1x3U magnets #2, black | printed, 25 min |
+| 2026-12-03 | All bins at our 0.05 fit | the 1x1 bins' files, built at Gridfinity's 0.25 until now, are rebuilt at 0.05 like the 3x1. The ones printed at 0.25 still stack, just looser |
 | 2026-12-02 | 2x 1x1x1U + 2x 1x1x2U magnets, black, one plate | printed, 1h5m, 32.8 g |
 | 2026-12-02 | 2x 3x1x3U magnets (corners), snug lip 0.10 | stacked snugly, but could be snugger: our fit is now 0.05. The magnets pressed in and hold |
 
