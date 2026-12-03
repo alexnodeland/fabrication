@@ -5,13 +5,13 @@
 #   BIN='gridfinity-bin-1x1x1u-mag gridfinity-bin-1x1x2u-mag' COUNT=2 NAME=gridfinity-bins-1u-2u-mag-x4 ./slice.sh
 # BIN may name several bins: COUNT of each go on the one plate, and NAME names the project.
 # Build the STL first (build.py). Presets are flattened from Bambu Studio's own profiles by bambu_presets.py
-# (from the fabrication plugin); the tuning comes from a 2026-12-01 test plate: PLA 210 C (215
+# (from the workshop plugin); the tuning comes from a 2026-12-01 test plate: PLA 210 C (215
 # first layer), retraction 0.8 mm, first layer 30 mm/s, the bed at 65 C throughout, textured PEI plate.
 # Gridfinity's notes: 0.20 mm layers, 3 walls, 15 % infill. COLOUR picks the AMS slot (black is A1).
 # The CLI writes result.json into its working directory, so each slice runs inside its own out/slice/<name>/.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-TOOLS="$HERE/../../../plugins/fabrication/scripts" # the plugin's preset flattener and project fixer
+TOOLS="$HERE/../../../plugins/workshop/scripts" # the plugin's preset flattener and project fixer
 BS=/Applications/BambuStudio.app/Contents/MacOS/BambuStudio
 BIN="${BIN:-gridfinity-bin-1x1x3u-mag}"
 COUNT="${COUNT:-1}"

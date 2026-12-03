@@ -29,7 +29,7 @@
 // client is connected: only on stdin's end, SIGTERM or SIGINT.
 //
 // It writes its state, with its pid, to DIR/NAME-PID.json (DIR: --state-dir, else the temporary directory's
-// fabrication-mcp-UID), after its signal handlers are installed, and removes it on exit. Logs go to stderr only:
+// workshop-mcp-UID), after its signal handlers are installed, and removes it on exit. Logs go to stderr only:
 // stdout is the protocol.
 
 import { spawn } from "node:child_process";
@@ -90,7 +90,7 @@ function parseArgs(argv) {
 
 const { opts, command } = parseArgs(process.argv.slice(2));
 const NAME = opts.name;
-const stateDir = opts["state-dir"] || path.join(os.tmpdir(), `fabrication-mcp-${process.getuid?.() ?? "user"}`);
+const stateDir = opts["state-dir"] || path.join(os.tmpdir(), `workshop-mcp-${process.getuid?.() ?? "user"}`);
 const statePath = path.join(stateDir, `${NAME}-${process.pid}.json`);
 const startedAt = Date.now();
 

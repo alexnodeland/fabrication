@@ -1,12 +1,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.svg">
-  <img alt="fabrication: one part, a block with a hole, drawn five ways and joined by arrows: a dimensioned wireframe (design), a section with a pin and its 0.2 clearance (check), a shaded view (render), layer lines and a toolpath (slice), and a nozzle laying a layer (print), with a dashed line back to design" src="docs/assets/readme/hero-light.svg" width="100%">
+  <img alt="workshop: one part, a block with a hole, drawn five ways and joined by arrows: a dimensioned wireframe (design), a section with a pin and its 0.2 clearance (check), a shaded view (render), layer lines and a toolpath (slice), and a nozzle laying a layer (print), with a dashed line back to design" src="docs/assets/readme/hero-light.svg" width="100%">
 </picture>
 
 <p align="center">
-  <a href="https://github.com/alexnodeland/make/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/alexnodeland/make/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/alexnodeland/make?color=0A6F9A"></a>
-  <a href="plugins/fabrication/.claude-plugin/plugin.json"><img alt="Plugin version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Falexnodeland%2Ffabrication%2Fmain%2Fplugins%2Ffabrication%2F.claude-plugin%2Fplugin.json&query=%24.version&prefix=v&label=plugin&color=0A6F9A"></a>
+  <a href="https://github.com/alexnodeland/workshop/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/alexnodeland/workshop/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/alexnodeland/workshop?color=0A6F9A"></a>
+  <a href="plugins/workshop/.claude-plugin/plugin.json"><img alt="Plugin version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Falexnodeland%2Fworkshop%2Fmain%2Fplugins%2Fworkshop%2F.claude-plugin%2Fplugin.json&query=%24.version&prefix=v&label=plugin&color=0A6F9A"></a>
   <a href="docs/skills.md"><img alt="Skills: 18" src="https://img.shields.io/badge/skills-18-0A6F9A"></a>
   <a href="docs/servers.md"><img alt="MCP servers: 4" src="https://img.shields.io/badge/MCP%20servers-4-0A6F9A"></a>
   <a href="https://www.conventionalcommits.org"><img alt="Conventional Commits" src="https://img.shields.io/badge/commits-conventional-FE5196?logo=conventionalcommits&logoColor=white"></a>
@@ -24,7 +24,7 @@
 
 ---
 
-**make** is where we keep what we make: a Claude Code plugin marketplace for **3D modeling and 3D printing with Claude**, the **library of 3D models** we print, the **standards** they follow, and a **[website](https://make.alexnodeland.com)** that shows each model with its numbers, checks and downloads. Its one plugin, `fabrication`, takes a part from its first measured number to its first printed layer.
+**workshop** is where we keep what we make: a Claude Code plugin marketplace for **3D modeling and 3D printing with Claude**, the **library of 3D models** we print, the **standards** they follow, and a **[website](https://workshop.alexnodeland.com)** that shows each model with its numbers, checks and downloads. Its one plugin, `workshop`, takes a part from its first measured number to its first printed layer.
 
 - 📐 **Design in code.** A part is one parametric FreeCAD script, run headless. It checks itself and fails loudly.
 - 🔩 **Fits that print.** Clearances, mechanisms, enclosures and Gridfinity bins, with small coupons printed before the big part.
@@ -41,16 +41,16 @@
 Add the marketplace and install the plugin:
 
 ```sh
-claude plugin marketplace add alexnodeland/make
-claude plugin install fabrication@fabrication
+claude plugin marketplace add alexnodeland/workshop
+claude plugin install workshop@workshop
 ```
 
-Or, inside Claude Code 2.1.275 or later, in one step: `/plugin install fabrication --marketplace alexnodeland/make`.
+Or, inside Claude Code 2.1.275 or later, in one step: `/plugin install workshop --marketplace alexnodeland/workshop`.
 
 Then, in Claude Code, check the setup:
 
 ```text
-/fabrication:fabrication-doctor
+/workshop:doctor
 ```
 
 It checks Bambu Studio and its macOS permissions, FreeCAD, Blender and their MCP add-ons, each MCP server, the plugin's options, and servers registered twice. It changes nothing, and reports one line per check with the fix. Each server needs its own app; [getting started](docs/getting-started.md) lists what to install for each.
@@ -153,7 +153,7 @@ The preview refuses with `PRINTER_BUSY` while a print is printing, preparing or 
 | | `watch-a-print` | The start and first layers, through the printer's status and camera |
 | | `fix-a-print` | Adhesion, stringing, warping, elephant's foot and spaghetti, with concrete settings |
 | Run | `maker-project` | A project as a plain folder that rebuilds from code, coupons first |
-| | `fabrication-doctor` | The whole setup checked: apps, permissions, servers, options |
+| | `doctor` | The whole setup checked: apps, permissions, servers, options |
 
 [Skills](docs/skills.md) says when each one starts, what it produces, and which servers and scripts it uses.
 
@@ -180,10 +180,10 @@ All five can stay blank.
 | `cadcraft_cli` | The `cadcraft-cli` binary | `cadcraft-cli` on PATH, then `~/.local/bin`; without one, the server doesn't start |
 | `blender_path` | The Blender the `blender` server runs in the background | `blender` on PATH, then Homebrew's, then `/Applications/Blender.app` |
 
-Set them with `/plugin configure fabrication` in Claude Code, or from the shell:
+Set them with `/plugin configure workshop` in Claude Code, or from the shell:
 
 ```sh
-echo '{"blender_path": "/Applications/Blender.app/Contents/MacOS/Blender"}' | claude plugin configure fabrication --values-stdin
+echo '{"blender_path": "/Applications/Blender.app/Contents/MacOS/Blender"}' | claude plugin configure workshop --values-stdin
 ```
 
 Restart Claude Code, or reconnect the server in `/mcp`, for the servers to see a change. A running server keeps the environment it started with, and the bambu-studio server's restarts in place (below) keep it too.
@@ -191,13 +191,13 @@ Restart Claude Code, or reconnect the server in `/mcp`, for the servers to see a
 ## 🔄 Updating
 
 ```sh
-claude plugin marketplace update fabrication
-claude plugin update fabrication@fabrication
+claude plugin marketplace update workshop
+claude plugin update workshop@workshop
 ```
 
-The new version loads in your next session, or after `/reload-plugins` in a running one. A server that is already running keeps the version it started with: to restart it, run `/mcp`, pick it (`plugin:fabrication:freecad`, say), and choose Reconnect.
+The new version loads in your next session, or after `/reload-plugins` in a running one. A server that is already running keeps the version it started with: to restart it, run `/mcp`, pick it (`plugin:workshop:freecad`, say), and choose Reconnect.
 
-The bambu-studio server is the exception. It runs a 0.x release from npm, normally the newest, so its releases reach you without a plugin update, and it runs under a small supervisor that holds Claude Code's connection for the session. `fabrication-doctor` runs `bambu_studio_mcp_update.py`, which tells you when the server is behind; with `--prepare` it fetches the new release and restarts the server onto it in place. Its tools stay connected, and Claude Code fetches their list again. It still takes a reconnect after you change an option, after a plugin update that changes the server's launcher or its supervisor, and for a server started by a plugin older than 0.7.0, which had no supervisor.
+The bambu-studio server is the exception. It runs a 0.x release from npm, normally the newest, so its releases reach you without a plugin update, and it runs under a small supervisor that holds Claude Code's connection for the session. `doctor` runs `bambu_studio_mcp_update.py`, which tells you when the server is behind; with `--prepare` it fetches the new release and restarts the server onto it in place. Its tools stay connected, and Claude Code fetches their list again. It still takes a reconnect after you change an option, after a plugin update that changes the server's launcher or its supervisor, and for a server started by a plugin older than 0.7.0, which had no supervisor.
 
 ## 🧱 The models
 
@@ -207,7 +207,7 @@ The bambu-studio server is the exception. It runs a 0.x release from npm, normal
 |---|---|
 | [Gridfinity](models/gridfinity/) | Bins of any size with press-fit magnets and a snug stacking lip, a stackable 6x5 project tray, an electronics bench (resistor bins, breadboards, jumper wires, a pin board), and holders for the Bambu Lab X2D's hotends and nozzle socks |
 
-Every model has a page on [make.alexnodeland.com](https://make.alexnodeland.com): pictures, a 3D view, its size, print time and grams, every check its build ran, and the STL, STEP and 3MF files. Those files are build outputs, kept out of git so that cloning this marketplace stays light: they are a [release](https://github.com/alexnodeland/make/releases)'s assets, pinned by [`site/models.lock.json`](site/models.lock.json). Projects with their own electronics, firmware or release cycle keep their own repositories. [ROADMAP.md](ROADMAP.md) says what comes next: more families, shared mechanisms (hinges, clasps), and builders on the website that make any size in your browser.
+Every model has a page on [workshop.alexnodeland.com](https://workshop.alexnodeland.com): pictures, a 3D view, its size, print time and grams, every check its build ran, and the STL, STEP and 3MF files. Those files are build outputs, kept out of git so that cloning this marketplace stays light: they are a [release](https://github.com/alexnodeland/workshop/releases)'s assets, pinned by [`site/models.lock.json`](site/models.lock.json). Projects with their own electronics, firmware or release cycle keep their own repositories. [ROADMAP.md](ROADMAP.md) says what comes next: more families, shared mechanisms (hinges, clasps), and builders on the website that make any size in your browser.
 
 ## 🧪 How it's built
 
@@ -232,14 +232,14 @@ CI runs `make check`, the same command you run locally, on every push to `main` 
 You need Python 3, [uv](https://docs.astral.sh/uv/), ShellCheck, shfmt, actionlint, Node.js (for markdownlint, through npx) and the `claude` CLI; [FreeCAD](https://www.freecad.org) 1.x to build the models, and Blender for the website's pictures.
 
 ```sh
-git clone https://github.com/alexnodeland/make.git
+git clone https://github.com/alexnodeland/workshop.git
 cd make
 make models-fetch                         # the pinned model files, without building them
 make check                                # everything CI runs
 make models                               # build every model with its checks (FreeCAD)
 make serve                                # the website on http://localhost:8000
 make help                                 # every target
-claude --plugin-dir plugins/fabrication   # load your working copy into a session
+claude --plugin-dir plugins/workshop   # load your working copy into a session
 ```
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the rest: each check, the rules for a skill, and how a release is made.

@@ -17,7 +17,7 @@ spool runs out.
 | `out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf` | The pair we printed first, at 0.10 a side, black PLA (A1): 1h26m, 53.4 g |
 | `out/gridfinity-lip-coupon-fit*.stl` | Lip rings to test the stacking fit (1, 2, 3 notches = 0.15, 0.10, 0.05); not printed: we printed bins instead |
 | [`../STANDARDS.md`](../STANDARDS.md) | **Our standards**: sizes, magnets, stacking, printing; what every bin follows |
-| `../../../plugins/fabrication/scripts/` | `slice.sh` runs the plugin's preset flattener and project fixer from there |
+| `../../../plugins/workshop/scripts/` | `slice.sh` runs the plugin's preset flattener and project fixer from there |
 
 ```sh
 /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd build.py   # writes out/ and out/report.json

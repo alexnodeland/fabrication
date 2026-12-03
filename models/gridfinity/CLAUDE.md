@@ -18,7 +18,7 @@ here follows, and why.
 
 ## Tools
 
-The fabrication plugin is enabled in this repository: use its skills (`gridfinity`, `freecad-build`,
+The workshop plugin is enabled in this repository: use its skills (`gridfinity`, `freecad-build`,
 `fits-and-tolerances`, `design-for-fdm`, `bambu-cli-slicing`, `keep-project-settings`, `print-a-plate`,
 `watch-a-print`, `render-and-review`) and its Bambu Studio server. Adding a part here: the `add-a-part` skill. From
 the repository's root:

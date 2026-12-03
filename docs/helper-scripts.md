@@ -1,7 +1,7 @@
 # Helper scripts
 
 The plugin carries five Python scripts the skills run, in
-[`plugins/fabrication/scripts/`](../plugins/fabrication/scripts/). Four use the standard library only, and run with
+[`plugins/workshop/scripts/`](../plugins/workshop/scripts/). Four use the standard library only, and run with
 `python3 -I`, which keeps out the working directory, `PYTHON*` environment variables and your user site-packages; two
 of `measure_model.py`'s outputs need matplotlib or Pillow, which uv fetches for the run. `quick_render.py` runs inside
 Blender. Inside Claude Code the skills call them as `"${CLAUDE_PLUGIN_ROOT}/scripts/<name>.py"`. The `maker-project`
@@ -9,9 +9,9 @@ skill copies the two preset scripts into each project, so its `slice.sh` runs wi
 
 | Script | What it does | Used by |
 |---|---|---|
-| [`bambu_presets.py`](#bambu_presetspy) | Flattens Bambu Studio's system presets into complete files for its command-line slicer | `bambu-cli-slicing`, `keep-project-settings`, `materials-and-plates`, `fix-a-print`, `maker-project`, `fabrication-doctor` |
+| [`bambu_presets.py`](#bambu_presetspy) | Flattens Bambu Studio's system presets into complete files for its command-line slicer | `bambu-cli-slicing`, `keep-project-settings`, `materials-and-plates`, `fix-a-print`, `maker-project`, `doctor` |
 | [`project_presets.py`](#project_presetspy) | Makes a 3MF exported by the command-line slicer keep its tuned settings in the app | `keep-project-settings`, `fix-a-print`, `maker-project` |
-| [`bambu_studio_mcp_update.py`](#bambu_studio_mcp_updatepy) | Tells whether the `bambu-studio` server is behind the newest release, and restarts it onto it | `fabrication-doctor` |
+| [`bambu_studio_mcp_update.py`](#bambu_studio_mcp_updatepy) | Tells whether the `bambu-studio` server is behind the newest release, and restarts it onto it | `doctor` |
 | [`measure_model.py`](#measure_modelpy) | Reads someone else's 3MF (title, designer, licence, description), takes its parts out as STLs, and measures them: height maps, pockets, sections | `remix-a-model` |
 | [`quick_render.py`](#quick_renderpy) | Quick grey Blender renders of STLs: iso, top, underside, close-ups | `remix-a-model` |
 
@@ -29,7 +29,7 @@ Giving the slicer the unflattened files doesn't fail: it exits 0 and slices on t
 the `include` templates slices with a generic start G-code, and the time comes out short.
 
 ```sh
-P=plugins/fabrication/scripts/bambu_presets.py
+P=plugins/workshop/scripts/bambu_presets.py
 
 # Which presets the app offers
 python3 -I "$P" --list process --machine "Bambu Lab X2D 0.4 nozzle"
@@ -73,7 +73,7 @@ preset; records which stock preset each inherits from; and lists every key the t
 stock preset leaves unset included.
 
 ```sh
-python3 -I plugins/fabrication/scripts/project_presets.py out/plate.3mf \
+python3 -I plugins/workshop/scripts/project_presets.py out/plate.3mf \
   --print presets/stock/process.json presets/tuned/process.json \
   --filament presets/stock/filament.json presets/tuned/filament.json \
   --print-name "Stand 0.24mm (Textured PEI)" --filament-name "Stand PLA (tuned)"
@@ -116,8 +116,8 @@ python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare 
 - **It signals a supervisor only when ps shows it** and its state file names the same pid, and it never stops a
   server. If the new version doesn't start, the old one keeps serving, and it says why. If a call in flight holds the
   restart up past `--wait`, the restart finishes by itself.
-- **A server started without the supervisor** (by a plugin older than 0.7.0, or with `FABRICATION_MCP_SUPERVISOR=0`),
-  or whose supervisor can't be signalled, needs you: `/mcp` in Claude Code, `plugin:fabrication:bambu-studio`,
+- **A server started without the supervisor** (by a plugin older than 0.7.0, or with `WORKSHOP_MCP_SUPERVISOR=0`),
+  or whose supervisor can't be signalled, needs you: `/mcp` in Claude Code, `plugin:workshop:bambu-studio`,
   Reconnect. It says so. Then run it again: it should say current.
 - **Exits** 0 when current, or restarted onto the newest; 1 when outdated or on a failure; 2 when there's no server to
   look at.
@@ -128,7 +128,7 @@ Reads and measures someone else's model before you build your own (the `remix-a-
 input: copy the download into its own scratch folder, outside every repository, and point the script at the copy.
 
 ```sh
-M=plugins/fabrication/scripts/measure_model.py
+M=plugins/workshop/scripts/measure_model.py
 
 python3 -I "$M" info model.3mf                       # title, designer, licence and what it allows, description
 python3 -I "$M" extract model.3mf                    # one STL per build item, beside the 3MF
@@ -155,7 +155,7 @@ uv run --no-project --with pillow==13.0.0 python -I "$M" sheet sheet.png *-iso.p
 - **Exits** 0 when done, 1 on a refusal or a file it can't read, 2 on a usage error.
 
 On a 16,500-triangle bin, `extract` takes 0.3 s and `heights` 0.4 s. The skill's
-[`references/measuring.md`](../plugins/fabrication/skills/remix-a-model/references/measuring.md) shows each command's
+[`references/measuring.md`](../plugins/workshop/skills/remix-a-model/references/measuring.md) shows each command's
 output and how to read it.
 
 ## `quick_render.py`
@@ -163,7 +163,7 @@ output and how to read it.
 Quick looks at STLs, rendered headless by Blender's Workbench engine: plain grey, cavity shading, orthographic.
 
 ```sh
-B=plugins/fabrication/scripts/quick_render.py
+B=plugins/workshop/scripts/quick_render.py
 blender -b --python-exit-code 1 -P "$B" -- 00-part.stl 01-lid.stl                   # iso and top of each
 blender -b --python-exit-code 1 -P "$B" -- 00-part.stl --views iso,under --size 1400x1000
 blender -b --python-exit-code 1 -P "$B" -- 00-part.stl --close 20,10,40             # 40 mm across, at x 20, y 10

@@ -8,7 +8,7 @@ description: Add a model to this repository - a new Gridfinity bin size or varia
 Every model here is built by a script under `models/<family>/`, checked there, and follows
 [STANDARDS.md](../../../STANDARDS.md). The Gridfinity family's paths below are under `models/gridfinity/`; its notes
 are in [its CLAUDE.md](../../../models/gridfinity/CLAUDE.md).
-The fabrication plugin's `gridfinity`, `freecad-build`, `fits-and-tolerances` and `bambu-cli-slicing` skills hold
+The workshop plugin's `gridfinity`, `freecad-build`, `fits-and-tolerances` and `bambu-cli-slicing` skills hold
 the general know-how; this is what this repository adds.
 
 ## A bin: a size or a variant of the plain bin
@@ -89,5 +89,5 @@ Every printable file the website pins must be on a page, or `make check` fails (
   release's assets and pins them in `site/models.lock.json`. Commit the lock and `site/reports.json` with the change.
   Git never holds a model's `out/` (STL, STEP, 3MF): `.gitignore` keeps it out.
 - `make scrub` is green, and nothing names a printer, a person, an account or a home folder. The scrub reads the
-  files a release publishes too, with private names from `~/.config/make/scrub-words`. Write "we", not a name.
+  files a release publishes too, with private names from `~/.config/workshop/scrub-words`. Write "we", not a name.
 - Conventional Commit subject; no attribution trailers.

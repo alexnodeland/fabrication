@@ -1,15 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "extraKnownMarketplaces": {
-    "fabrication": {
+    "workshop": {
       "source": {
         "source": "github",
-        "repo": "alexnodeland/make"
+        "repo": "alexnodeland/workshop"
       }
     }
   },
   "enabledPlugins": {
-    "fabrication@fabrication": true
+    "workshop@workshop": true
   },
   "permissions": {
     "allow": [

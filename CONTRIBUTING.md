@@ -1,12 +1,12 @@
-# Contributing to make
+# Contributing to workshop
 
-Thanks for helping. This guide is for working on the repository: the fabrication plugin (how to set up, how to check
+Thanks for helping. This guide is for working on the repository: the workshop plugin (how to set up, how to check
 your work, the rules for skills and servers) and the models, and how a change lands and ships. Using the plugin is in
 the [README](README.md) and [`docs/`](docs/README.md).
 
 ## What to expect
 
-fabrication is an early, personal project, built while designing and printing real parts. Issues are welcome: bugs,
+workshop is an early, personal project, built while designing and printing real parts. Issues are welcome: bugs,
 skills that gave wrong advice, steps that didn't work on your machine. Pull requests are welcome too, kept small and
 to one change. Reviews happen when the maintainer has time, and a change that touches printing gets the slowest,
 closest look.
@@ -35,8 +35,8 @@ On macOS, Homebrew has all of them: `brew install uv shellcheck shfmt actionlint
 [Claude Code](https://code.claude.com/docs/en/overview) for `claude`.
 
 ```sh
-git clone https://github.com/alexnodeland/make.git
-cd fabrication
+git clone https://github.com/alexnodeland/workshop.git
+cd workshop
 make check
 ```
 
@@ -47,7 +47,7 @@ secrets, the commit message, the skills, and ShellCheck.
 To try a change in Claude Code, load your working copy into a session:
 
 ```sh
-claude --plugin-dir plugins/fabrication
+claude --plugin-dir plugins/workshop
 ```
 
 ## Check your work
@@ -96,12 +96,12 @@ And these, which no script can check:
 
 ### Adding a skill
 
-1. Make `plugins/fabrication/skills/<name>/SKILL.md`, with `references/` and `templates/` if it needs them.
+1. Make `plugins/workshop/skills/<name>/SKILL.md`, with `references/` and `templates/` if it needs them.
 2. Run `make skills`.
 3. Update the places that list or count the skills, in the same pull request:
    - the README's skills table, and its "skills" badge;
    - [`docs/skills.md`](docs/skills.md): its stage table and an entry for the skill;
-   - [`plugins/fabrication/README.md`](plugins/fabrication/README.md) and [`AGENTS.md`](AGENTS.md), where they give the
+   - [`plugins/workshop/README.md`](plugins/workshop/README.md) and [`AGENTS.md`](AGENTS.md), where they give the
      count.
 4. Bump the version, so people get it (see [releasing](#releasing)).
 
@@ -112,7 +112,7 @@ entry in [`docs/skills.md`](docs/skills.md) too.
 
 ## Adding or changing a server
 
-A server is an entry in `plugins/fabrication/.mcp.json` and a launcher in `plugins/fabrication/scripts/`.
+A server is an entry in `plugins/workshop/.mcp.json` and a launcher in `plugins/workshop/scripts/`.
 
 1. **Write the launcher**, `run-<name>-mcp.sh`: Bash, `set -euo pipefail`, executable, with a shebang. Find what it
    needs, say on stderr what's missing, and `exec` the server. `run-bambu-studio-mcp.sh` `exec`s `mcp-supervisor.mjs`
@@ -125,15 +125,15 @@ A server is an entry in `plugins/fabrication/.mcp.json` and a launcher in `plugi
    (`"${user_config.<option>}"`). A blank option must mean a sensible default.
 5. **Test the launcher** in `tests/test_plugin_scripts.py`: what it runs, how it finds things, what it says when they're
    missing.
-6. **Teach the doctor**: a check in the `fabrication-doctor` skill.
+6. **Teach the doctor**: a check in the `doctor` skill.
 7. **Document it**: the README's servers table and "MCP servers" badge; [`docs/servers.md`](docs/servers.md);
    [`docs/getting-started.md`](docs/getting-started.md) for what it needs; [`NOTICE`](NOTICE), with its source and
-   its license, checked at the source; and the count in `plugins/fabrication/README.md` and `AGENTS.md`.
+   its license, checked at the source; and the count in `plugins/workshop/README.md` and `AGENTS.md`.
 
 Moving a pin is the same change, smaller: the launcher, its test, `docs/servers.md`, NOTICE if the license changed,
 and a release.
 
-The print guard, `plugins/fabrication/hooks/scripts/guard-print.sh`, is never weakened. A change to it comes with tests
+The print guard, `plugins/workshop/hooks/scripts/guard-print.sh`, is never weakened. A change to it comes with tests
 for what it must refuse and what it must let through.
 
 ## Adding or changing a model
@@ -170,7 +170,7 @@ Claude Code decides whether an installed plugin needs updating by its version, s
 new version number. Bump it in the same commit as a change people should get, or in a release commit after a few.
 
 1. Bump the version in all three places, to the same number, in one commit:
-   - `plugins/fabrication/.claude-plugin/plugin.json`: `version`;
+   - `plugins/workshop/.claude-plugin/plugin.json`: `version`;
    - `.claude-plugin/marketplace.json`: the plugin's entry, `plugins[0].version`;
    - `.claude-plugin/marketplace.json`: the marketplace's own `version`.
 
@@ -180,8 +180,8 @@ new version number. Bump it in the same commit as a change people should get, or
 3. Once it's on `main`, people get it with:
 
    ```sh
-   claude plugin marketplace update fabrication
-   claude plugin update fabrication@fabrication
+   claude plugin marketplace update workshop
+   claude plugin update workshop@workshop
    ```
 
    and then a new session, or `/reload-plugins` in a running one. A server that's already running keeps its version

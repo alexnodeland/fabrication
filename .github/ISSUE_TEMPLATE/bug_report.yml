@@ -41,7 +41,7 @@ body:
     attributes:
       label: The doctor's report
       description: >-
-        Run `/fabrication:fabrication-doctor` in Claude Code and paste its table here, with anything private taken out.
+        Run `/workshop:doctor` in Claude Code and paste its table here, with anything private taken out.
       render: text
     validations:
       required: true
@@ -53,7 +53,7 @@ body:
         The plugin's (`claude plugin list`), Claude Code's (`claude --version`), macOS's, and those of the apps
         involved: Bambu Studio, FreeCAD, Blender, `cadcraft-cli`. The doctor's report has most of them.
       placeholder: |
-        fabrication 0.4.2
+        workshop 0.8.0
         Claude Code 2.1.334
         macOS ...
         Bambu Studio ...

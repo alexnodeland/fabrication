@@ -5,7 +5,7 @@
 # The server runs under mcp-supervisor.mjs, which holds Claude Code's connection for the whole session, so a new
 # release can replace the server without a reconnect: SIGHUP to the supervisor restarts the server, and
 # bambu_studio_mcp_update.py --prepare sends it. The environment, BAMBU_STUDIO_MCP_* included, reaches the server
-# unchanged. FABRICATION_MCP_SUPERVISOR=0 runs the server without the supervisor.
+# unchanged. WORKSHOP_MCP_SUPERVISOR=0 runs the server without the supervisor.
 set -euo pipefail
 dir="${BAMBU_STUDIO_MCP_DIR:-}"
 dir="${dir/#\~/$HOME}"
@@ -18,7 +18,7 @@ if [ -n "$dir" ]; then
 else
   server=(npx -y bambu-studio-mcp@0 serve)
 fi
-if [ "${FABRICATION_MCP_SUPERVISOR:-1}" = 0 ]; then
+if [ "${WORKSHOP_MCP_SUPERVISOR:-1}" = 0 ]; then
   exec "${server[@]}"
 fi
 if ! command -v node >/dev/null 2>&1; then
@@ -27,5 +27,5 @@ if ! command -v node >/dev/null 2>&1; then
 fi
 # The state folder goes on the supervisor's command line, where the update script reads it from ps.
 tmp="${TMPDIR:-/tmp}"
-exec node "$(dirname "$0")/mcp-supervisor.mjs" --name bambu-studio --state-dir "${tmp%/}/fabrication-mcp-$(id -u)" \
+exec node "$(dirname "$0")/mcp-supervisor.mjs" --name bambu-studio --state-dir "${tmp%/}/workshop-mcp-$(id -u)" \
   -- "${server[@]}"

@@ -115,4 +115,4 @@ the script, and nothing exists only in a Blender session.
   `command_line`, check with `inspect_drawing`, export an image with `render`.
 
 Related: `freecad-build` (the meshes and sections come from the build), `mechanisms` (what a section must show),
-`fabrication-doctor` (the blender server and its add-on).
+`doctor` (the blender server and its add-on).

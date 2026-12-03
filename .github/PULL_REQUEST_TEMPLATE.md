@@ -4,7 +4,7 @@
 
 ## How it was tested
 
-<!-- `make check`, new or changed tests, and anything tried in Claude Code (`claude --plugin-dir plugins/fabrication`).
+<!-- `make check`, new or changed tests, and anything tried in Claude Code (`claude --plugin-dir plugins/workshop`).
 Never test by sending a real print. -->
 
 ## Checklist

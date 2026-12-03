@@ -132,7 +132,7 @@ Each was hit in a real project. Evidence and more in `references/traps.md`.
 
 `freecad` (freecad-mcp 0.1.27) drives a running FreeCAD GUI: `execute_code`, `create_object`, `get_objects`,
 `get_view`. It needs FreeCAD open with its add-on's RPC server running, and it often fails to connect (the
-`fabrication-doctor` skill checks it). Use it for quick
+`doctor` skill checks it). Use it for quick
 looks and interactive probing: load `out/*.step` with `Part.show(Part.read(path))`, then `get_view` for a screenshot.
 Anything that must be reproducible goes in `build.py`. Never `exec` a build.py inside the GUI: its `os._exit` closes
 FreeCAD.

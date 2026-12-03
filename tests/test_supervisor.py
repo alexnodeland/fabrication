@@ -21,7 +21,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SUPERVISOR = HERE.parent / "plugins" / "fabrication" / "scripts" / "mcp-supervisor.mjs"
+SUPERVISOR = HERE.parent / "plugins" / "workshop" / "scripts" / "mcp-supervisor.mjs"
 FAKE = HERE / "fake_mcp_server.py"
 NODE = shutil.which("node")
 INIT = {"protocolVersion": "2025-06-18", "capabilities": {"roots": {}}, "clientInfo": {"name": "client", "version": "9"}}

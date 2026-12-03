@@ -1,8 +1,8 @@
-make
+workshop
 Copyright (c) 2026 Alex Nodeland
 Licensed under the MIT License (see LICENSE).
 
-This repository holds the fabrication plugin (plugins/fabrication: its skills, hook,
+This repository holds the workshop plugin (plugins/workshop: its skills, hook,
 launchers and helper scripts), a library of 3D models we print (models/), the
 standards they follow, and the website made from them (site/).
 
