@@ -11,12 +11,12 @@ servers and a print guard. People read the [README](README.md) and [`docs/`](doc
 | `.claude-plugin/marketplace.json` | The marketplace: its own version, and the plugins under `plugins/` with theirs. |
 | `plugins/fabrication/.claude-plugin/plugin.json` | The plugin's manifest and its options (`userConfig`). |
 | `plugins/fabrication/.mcp.json` | Its MCP servers: `bambu-studio`, `freecad`, `cadcraft`, `blender`. |
-| `plugins/fabrication/scripts/` | The MCP launchers (`run-*.sh`) and the helper scripts the skills run. |
+| `plugins/fabrication/scripts/` | The MCP launchers (`run-*.sh`), the bambu-studio server's supervisor (`mcp-supervisor.mjs`) and the helper scripts the skills run. |
 | `plugins/fabrication/hooks/` | `guard-print.sh`: refuses agent commands that skip a person's confirmation of a print. |
 | `plugins/fabrication/skills/<name>/` | One skill each: `SKILL.md`, optional `references/` and `templates/`. |
 | `plugins/fabrication/README.md` | The plugin's own short README; it travels with the installed plugin, so its links are absolute. |
 | `scripts/check_skills.py` | The skills check: frontmatter, length, references, cross-links, versions. |
-| `tests/` | Unit tests (stdlib unittest) for the hooks, launchers and helper scripts. |
+| `tests/` | Unit tests (stdlib unittest) for the hooks, launchers, the supervisor (run by Node against a fake MCP server) and helper scripts. |
 | `README.md` | The front door: what's inside, quick start, options, updating, how it's built. |
 | `docs/` | The user docs, plain Markdown read on GitHub: getting started, skills, servers, printing safely, a first project, helper scripts, troubleshooting. |
 | `docs/assets/readme/` | The README's hero, light and dark: static SVG. |

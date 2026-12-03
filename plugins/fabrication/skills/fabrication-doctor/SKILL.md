@@ -30,13 +30,22 @@ Run them in order and report one line each: ok, missing, or wrong, with the fix.
 
    ```sh
    python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py"            # current or OUTDATED
-   python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare  # npx fetches the new one
+   python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/bambu_studio_mcp_update.py" --prepare  # fetch it, restart in place
    ```
 
-   When it's outdated: run `--prepare`, then ask the person to reconnect it (`/mcp`, then
-   `plugin:fabrication:bambu-studio`, then Reconnect), then run the check again. Only the person can restart
-   it: stopping its process from the shell only takes the `bambu_*` tools away, and they don't come back
-   until the person reconnects. Never ask for a reconnect while a print is being sent.
+   When it's outdated, run `--prepare`, unless a print is being sent. The server runs under the plugin's
+   supervisor (`scripts/mcp-supervisor.mjs`): it starts the new version beside the old one and swaps them, the
+   `bambu_*` tools stay connected, and Claude Code fetches their list again. It reports
+   `restarted 1 server: now <version>`; run the check again, and it should say current.
+
+   If the new version didn't start, the old one keeps serving: report the reason, and don't ask for a
+   reconnect, which would only start the failing version. If a call in flight holds the restart up, it
+   finishes by itself: check again later. Ask the person to reconnect (`/mcp`, then
+   `plugin:fabrication:bambu-studio`, then Reconnect) only when the script says to: a server started without
+   the supervisor (by a plugin older than 0.7.0), or a supervisor it can't signal. A changed plugin option, or
+   a plugin update that changes the launcher or the supervisor, also takes a reconnect. Never stop the
+   server's process from the shell: the `bambu_*` tools go away until the person reconnects. Never ask for a
+   reconnect while a print is being sent.
 3. **Bambu Studio's command-line slicer:**
    `test -x /Applications/BambuStudio.app/Contents/MacOS/BambuStudio`, and its version from
    `defaults read /Applications/BambuStudio.app/Contents/Info.plist CFBundleShortVersionString`.

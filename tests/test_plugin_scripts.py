@@ -14,12 +14,14 @@ from pathlib import Path
 PLUGIN = Path(__file__).resolve().parent.parent / "plugins" / "fabrication"
 GUARD = PLUGIN / "hooks" / "scripts" / "guard-print.sh"
 BAMBU = PLUGIN / "scripts" / "run-bambu-studio-mcp.sh"
+SUPERVISOR = PLUGIN / "scripts" / "mcp-supervisor.mjs"
 CADCRAFT = PLUGIN / "scripts" / "run-cadcraft-mcp.sh"
 BLENDER = PLUGIN / "scripts" / "run-blender-mcp.sh"
 FREECAD = PLUGIN / "scripts" / "run-freecad-mcp.sh"
 # Where the launchers look for Blender and uv when PATH has none: present on a Mac with Homebrew.
 INSTALLED_BLENDER = any(Path(p).exists() for p in ("/opt/homebrew/bin/blender", "/Applications/Blender.app/Contents/MacOS/Blender"))
 INSTALLED_UV = Path("/opt/homebrew/bin/uv").exists()
+SYSTEM_NODE = any(Path(p).exists() for p in ("/usr/bin/node", "/bin/node"))
 
 
 def fake(path, body):
@@ -71,32 +73,61 @@ class GuardPrint(unittest.TestCase):
 class BambuStudioLauncher(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        fake(self.tmp / "bin" / "node", 'echo "node $*"')
+        fake(self.tmp / "bin" / "node", 'echo "node $*"; echo "camera=${BAMBU_STUDIO_MCP_CAMERA_HOST:-unset}" >&2')
         fake(self.tmp / "bin" / "npx", 'echo "npx $*"')
         self.path = f"{self.tmp / 'bin'}:/usr/bin:/bin"
+        # The supervisor, with its state folder in TMPDIR, where its command line shows it to the update script.
+        self.supervisor = f"node {SUPERVISOR} --name bambu-studio --state-dir {self.tmp}/fabrication-mcp-{os.getuid()} --"
 
-    def test_runs_a_local_build(self):
+    def launch(self, **env):
+        return run(BAMBU, {"PATH": self.path, "TMPDIR": f"{self.tmp}/", **env})
+
+    def test_runs_a_local_build_under_the_supervisor(self):
         (self.tmp / "checkout" / "dist").mkdir(parents=True)
         (self.tmp / "checkout" / "dist" / "bin.js").write_text("")
-        r = run(BAMBU, {"PATH": self.path, "BAMBU_STUDIO_MCP_DIR": str(self.tmp / "checkout")})
+        r = self.launch(BAMBU_STUDIO_MCP_DIR=str(self.tmp / "checkout"))
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(r.stdout.strip(), f"node {self.tmp / 'checkout' / 'dist' / 'bin.js'} serve")
+        self.assertEqual(r.stdout.strip(), f"{self.supervisor} node {self.tmp / 'checkout' / 'dist' / 'bin.js'} serve")
 
     def test_expands_a_tilde(self):
         (self.tmp / "home" / "mcp" / "dist").mkdir(parents=True)
         (self.tmp / "home" / "mcp" / "dist" / "bin.js").write_text("")
-        r = run(BAMBU, {"PATH": self.path, "HOME": str(self.tmp / "home"), "BAMBU_STUDIO_MCP_DIR": "~/mcp"})
+        r = self.launch(HOME=str(self.tmp / "home"), BAMBU_STUDIO_MCP_DIR="~/mcp")
         self.assertIn(f"{self.tmp / 'home' / 'mcp'}/dist/bin.js serve", r.stdout)
 
     def test_refuses_a_checkout_that_is_not_built(self):
         (self.tmp / "unbuilt").mkdir()
-        r = run(BAMBU, {"PATH": self.path, "BAMBU_STUDIO_MCP_DIR": str(self.tmp / "unbuilt")})
+        r = self.launch(BAMBU_STUDIO_MCP_DIR=str(self.tmp / "unbuilt"))
         self.assertEqual(r.returncode, 1)
         self.assertIn("make build", r.stderr)
 
-    def test_otherwise_runs_the_published_package(self):
+    def test_otherwise_runs_the_published_package_under_the_supervisor(self):
+        r = self.launch()
+        self.assertEqual(r.stdout.strip(), f"{self.supervisor} npx -y bambu-studio-mcp@0 serve")
+
+    def test_keeps_the_state_folder_in_tmp_without_a_tmpdir(self):
         r = run(BAMBU, {"PATH": self.path})
+        self.assertIn(f"--state-dir /tmp/fabrication-mcp-{os.getuid()} --", r.stdout)
+
+    def test_passes_the_environment_on(self):
+        r = self.launch(BAMBU_STUDIO_MCP_CAMERA_HOST="printer.example")
+        self.assertIn("camera=printer.example", r.stderr)
+
+    def test_runs_the_server_without_the_supervisor_when_told_to(self):
+        r = self.launch(FABRICATION_MCP_SUPERVISOR="0")
         self.assertEqual(r.stdout.strip(), "npx -y bambu-studio-mcp@0 serve")
+        (self.tmp / "checkout" / "dist").mkdir(parents=True)
+        (self.tmp / "checkout" / "dist" / "bin.js").write_text("")
+        r = self.launch(FABRICATION_MCP_SUPERVISOR="0", BAMBU_STUDIO_MCP_DIR=str(self.tmp / "checkout"))
+        self.assertEqual(r.stdout.strip(), f"node {self.tmp / 'checkout' / 'dist' / 'bin.js'} serve")
+
+    @unittest.skipIf(SYSTEM_NODE, "Node.js is in /usr/bin or /bin")
+    def test_needs_node(self):
+        bare = self.tmp / "bare"
+        fake(bare / "npx", 'echo "npx $*"')
+        r = run(BAMBU, {"PATH": f"{bare}:/usr/bin:/bin"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("node not found", r.stderr)
 
 
 class CadcraftLauncher(unittest.TestCase):
