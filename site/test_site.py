@@ -266,6 +266,14 @@ class Built(unittest.TestCase):
                 missing.append("site.css: " + url)
         self.assertEqual(missing, [])
 
+    def test_social_cards_and_canonical_urls_are_on_the_site(self):
+        url = CAT["site"]["url"]
+        for p in pages():
+            text = p.read_text(encoding="utf-8")
+            image = re.search(r'<meta property="og:image" content="([^"]+)"', text).group(1)
+            self.assertTrue(image.startswith(url) and (OUT / image[len(url):]).is_file(), "%s: %s" % (p.relative_to(OUT), image))
+            self.assertIn('<link rel="canonical" href="%s' % url, text)
+
     def test_github_links_name_tracked_files(self):
         for p in pages():
             for path in gh_paths(p.read_text(encoding="utf-8")):

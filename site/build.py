@@ -283,7 +283,7 @@ class Site:
         p.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, p)
 
-    def page(self, rel, title, body, description=None, current="", head="", image="img/og.png"):
+    def page(self, rel, title, body, description=None, current="", head="", image="img/tray-6x5/34.webp"):
         depth = rel.count("/")
         root = "../" * depth
         url = self.cat.site["url"] + (rel[:-len("index.html")] if rel.endswith("index.html") else rel)
@@ -665,7 +665,6 @@ class Site:
         self.about()
         self.notfound()
         self.data()
-        self.copy(SITE / "img" / "og.png", "img/og.png") if (SITE / "img" / "og.png").exists() else None
         (self.out / "CNAME").write_text(self.cat.site["url"].split("//")[1].strip("/") + "\n")
         (self.out / ".nojekyll").write_text("")
         size = sum(p.stat().st_size for p in self.out.rglob("*") if p.is_file())
