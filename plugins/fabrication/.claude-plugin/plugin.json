@@ -1,6 +1,6 @@
 {
   "name": "fabrication",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "3D modeling and 3D printing with Claude: design parts in FreeCAD from code, check their fits, render and inspect them in Blender, slice them, and print them on a Bambu Lab printer through Bambu Studio, with a person's go for every print.",
   "author": {
     "name": "Alex Nodeland"
