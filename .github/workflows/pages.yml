@@ -1,0 +1,52 @@
+name: pages
+# Publishes the website (gridfinity.alexnodeland.com) to GitHub Pages. site/build.py makes it from the catalog, the
+# tracked STLs and 3MFs, site/reports.json, STANDARDS.md and the committed pictures and 3D models, with Python alone:
+# FreeCAD and Blender run locally (`make check`, `make renders`), so nothing here needs them. The site test runs on
+# the built site before it is uploaded, and a failure stops the deploy.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "*/out/**"
+      - "STANDARDS.md"
+      - "NOTICE"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+# Two jobs, as in GitHub's own Pages template: on 2026-11-30 a single job's deploy step (in our xiangqi site's
+# workflow) twice looked for the artifact in the same second its upload registered it and found none. The job
+# boundary gives the upload time to settle.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"  # tomllib needs 3.11 or later
+      - uses: actions/configure-pages@v5
+      - name: Build the site
+        run: python3 site/build.py
+      - name: Test it
+        run: python3 site/test_site.py
+      - name: Its size
+        run: du -sh _site && find _site -type f | wc -l
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

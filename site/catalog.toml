@@ -1,0 +1,801 @@
+# The library: every model on the website, its words and its grouping. site/build.py makes the website from it,
+# site/render.py makes its pictures and 3D models from it, and site/test_site.py holds it to the repository.
+#
+# Words and grouping live here. Numbers don't: the outside size comes from each STL's bounding box, print time and
+# grams from each 3MF's slice info, and checks, capacities and the stand-ins' places from the builds' own reports
+# (site/reports.json, which `make` regenerates after each build). A number written here is a build parameter.
+#
+# The shape follows the xiangqi model studio's data (data/studio.json there), so a parts studio can drive it later:
+# `parameters` are each build's own knobs (the environment variables its build reads), `variants` the sizes we built
+# with them, `slots` which meshes of the 3D model print in which filament slot, and `features` which meshes a viewer
+# may show or hide. Mesh names are render.py's: the part is named after its STL, stand-ins start "contents-", magnets
+# "magnet-".
+#
+# Descriptions are Markdown (paragraphs, lists, **bold**, `code`, [links](url)).
+
+[site]
+name = "Gridfinity"
+url = "https://gridfinity.alexnodeland.com/"
+repo = "alexnodeland/gridfinity"
+branch = "main"
+description = "Gridfinity bins, trays and holders, each designed in code: a FreeCAD script that builds the part, checks it against the standard and its own fits, and writes STL, STEP and a ready-to-print Bambu Studio project."
+
+# One look for every picture and the 3D view: grey parts, blue stand-ins for what they hold (a pair that stays apart
+# for red-green colour blindness).
+[look]
+part = "#B9BBBA"
+contents = "#2D6FB7"
+
+# What every part here prints with unless its model says otherwise (STANDARDS.md, Printing).
+[defaults.print]
+orientation = "Flat on its feet."
+supports = "None: every cavity opens upward, and no overhang is steeper than 45 degrees."
+plate = "Textured PEI"
+material = "PLA"
+settings = "210 °C (215 for the first layer), the bed at 65 °C, 0.20 mm layers, 3 walls, 15 % infill."
+
+[[families]]
+id = "bins"
+title = "Bins"
+blurb = "Plain open bins in any size, with corner magnets and a stacking lip that grips the bin above."
+
+[[families]]
+id = "trays"
+title = "Trays"
+blurb = "Organiser trays that sit on a baseplate, take bins in their sockets and stack."
+
+[[families]]
+id = "electronics"
+title = "Electronics"
+blurb = "An electronics bench: resistors, breadboards, jumper wires and through-hole parts, each held by what it is."
+
+[[families]]
+id = "x2d"
+title = "X2D parts"
+blurb = "Holders for the Bambu Lab X2D's quick-swap hotends and nozzle socks."
+
+# Files under */out/ that no model offers for download, and why. The site test fails on any tracked file there that
+# is neither listed by a model nor matched here.
+[[exclude]]
+pattern = "x2d/out/ref/*.stl"
+reason = "Stand-ins for the hotends and socks the X2D holders hold: the build seats them to check the fit, and the pictures show them in blue. They are not printed."
+
+# The library as one drawer: every part from above, at true scale, on a baseplate of `cols` x `rows` cells. Each place
+# is a variant (model/variant) and its top-left cell, counted from 0.
+[drawer]
+cols = 12
+rows = 8
+places = [
+  { variant = "tray-6x5/6x5", x = 0, y = 0 },
+  { variant = "wires/20cm", x = 6, y = 0 },
+  { variant = "breadboards/1x5x3u", x = 11, y = 0 },
+  { variant = "wires/15cm", x = 6, y = 2 },
+  { variant = "bin/1x1x1u", x = 10, y = 2 },
+  { variant = "bin/1x1x2u", x = 10, y = 3 },
+  { variant = "resistors/3x2x3u", x = 6, y = 4 },
+  { variant = "pinboard/2x2x4u", x = 9, y = 4 },
+  { variant = "bin/1x1x3u", x = 11, y = 5 },
+  { variant = "resistors/4x2x3u", x = 6, y = 6 },
+  { variant = "x2d-hotends/2x1x3u", x = 10, y = 6 },
+  { variant = "x2d-socks/2x1x3u", x = 10, y = 7 },
+  { variant = "wires/10cm", x = 0, y = 5 },
+  { variant = "bin/3x1x3u", x = 0, y = 7 },
+]
+
+# ---------------------------------------------------------------------------------------------------------- bins --
+
+[[models]]
+id = "bin"
+family = "bins"
+title = "Plain bin"
+purpose = "An open bin of any size, with magnets at its corners and a stacking lip that grips the bin above it."
+source = "bins/build.py"
+make = "make bins"
+readme = "bins/README.md"
+default = "1x1x3u"
+description = """
+One open pocket on standard Gridfinity feet. Its walls are 1.2 mm, three lines of a 0.4 mm nozzle; its floor sits
+above the gap between the feet, and a 45 degree step leads in to the lip's opening under the rim, so nothing
+overhangs and the bin prints without supports.
+
+Four 6 x 2 mm magnets press into its outer corner feet from below, whatever its size. Each hole has eight round crush
+ribs that bring it down to 5.9 mm, so a 6.0 mm magnet grips without glue.
+
+The stacking lip grips the bin stacked on it by friction. The standard leaves 0.25 mm each side between a stacked
+bin's feet and the lip; ours is 0.05, snug. The 1x1 bins here were built at the standard fit, the 3x1 at ours.
+
+A 1U bin is too short for the whole step in to the lip, so its pocket starts part way along it: a shallow tray about
+5.6 mm deep.
+"""
+checks = [
+  "One solid of exactly the right size.",
+  "The stacking lip matches the Gridfinity profile, probed at four heights.",
+  "The pocket leaves the lip whole.",
+  "Walls at least 1.2 mm all round.",
+  "The floor above the gap between the feet, and the step in to the lip at 45 degrees.",
+  "A 6 x 2 mm magnet presses on all eight crush ribs of each hole, and a 5.8 mm probe slips past them.",
+  "Each hole's mouth at least 1 mm from the foot's edge, and at least 2 mm of plastic between a magnet and the pocket.",
+  "The STL is one watertight body.",
+]
+print.magnets = "Press four 6 x 2 mm magnets in from below after printing, with a flat tool. Keep the magnets in one stack and always take the next from the same end, the same face up: then every bin pulls the same way on a magnetic baseplate."
+print.notes = ["A bin that comes out loose still works, so the bin needs no coupon. The lip rings test the stacking fit if you want to tune it."]
+credits = ["gridfinity", "kennetek"]
+viewer = { stack = true, magnets = true }
+slots = { "1" = ["{part}"] }
+features = [
+  { id = "magnets", meshes = ["magnet-*"], printed = false, label = "Magnets" },
+]
+parameters = [
+  { id = "NX", label = "Width", unit = "cells", type = "int", min = 1, max = 6, default = 1, why = "6 cells, 251.5 mm, is the widest that fits the X2D's 256 mm bed" },
+  { id = "NY", label = "Depth", unit = "cells", type = "int", min = 1, max = 6, default = 1, why = "the bed, as for the width" },
+  { id = "NU", label = "Height", unit = "U", type = "int", min = 1, default = 3, why = "7 mm a unit, plus the 4.4 mm lip" },
+  { id = "MAGNETS", label = "Magnet holes", type = "bool", default = true, why = "0 leaves the holes out" },
+  { id = "LIP_FIT", label = "Stacking fit", unit = "mm a side", type = "float", min = 0.0, max = 0.25, step = 0.05, default = 0.25, why = "0.25 is the standard; ours is 0.05" },
+]
+views = [
+  { id = "lineup", alt = "The four plain bins side by side: 1x1 bins 1U, 2U and 3U tall, and a long 3x1x3U bin." },
+  { id = "34", alt = "A 1x1x3U plain bin from above and in front: one open pocket, rounded corners and the stacking lip round its rim." },
+  { id = "top", alt = "The 1x1x3U bin from straight above: the pocket's floor, the 45 degree step and the lip." },
+  { id = "under", alt = "The 1x1x3U bin turned over: its one Gridfinity foot, with a blue 6 x 2 mm magnet pressed into each corner." },
+]
+card = "lineup"
+
+[[models.variants]]
+id = "1x1x1u"
+label = "1x1x1U"
+params = { NX = 1, NY = 1, NU = 1, MAGNETS = true, LIP_FIT = 0.25 }
+stl = "bins/out/gridfinity-bin-1x1x1u-mag.stl"
+step = "bins/out/gridfinity-bin-1x1x1u-mag.step"
+report = "bins/out/report.json"
+holds = "{capacity_ml} mL, a tray 5.6 mm deep"
+
+[[models.variants]]
+id = "1x1x2u"
+label = "1x1x2U"
+params = { NX = 1, NY = 1, NU = 2, MAGNETS = true, LIP_FIT = 0.25 }
+stl = "bins/out/gridfinity-bin-1x1x2u-mag.stl"
+step = "bins/out/gridfinity-bin-1x1x2u-mag.step"
+report = "bins/out/report.json"
+holds = "{capacity_ml} mL"
+
+[[models.variants]]
+id = "1x1x3u"
+label = "1x1x3U"
+params = { NX = 1, NY = 1, NU = 3, MAGNETS = true, LIP_FIT = 0.25 }
+stl = "bins/out/gridfinity-bin-1x1x3u-mag.stl"
+step = "bins/out/gridfinity-bin-1x1x3u-mag.step"
+report = "bins/out/report.json"
+holds = "{capacity_ml} mL"
+
+[[models.variants]]
+id = "3x1x3u"
+label = "3x1x3U"
+params = { NX = 3, NY = 1, NU = 3, MAGNETS = true, LIP_FIT = 0.05 }
+stl = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.stl"
+step = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.05.step"
+report = "bins/out/report.json"
+holds = "{capacity_ml} mL"
+
+[[models.plates]]
+file = "bins/out/gridfinity-bin-1x1x3u-mag-x1.3mf"
+holds = { "1x1x3u" = 1 }
+
+[[models.plates]]
+file = "bins/out/gridfinity-bin-1x1x1u-mag-x1.3mf"
+holds = { "1x1x1u" = 1 }
+
+[[models.plates]]
+file = "bins/out/gridfinity-bin-1x1x2u-mag-x1.3mf"
+holds = { "1x1x2u" = 1 }
+
+[[models.plates]]
+file = "bins/out/gridfinity-bins-1u-2u-mag-x4.3mf"
+holds = { "1x1x1u" = 2, "1x1x2u" = 2 }
+
+[[models.plates]]
+file = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.05-x2.3mf"
+holds = { "3x1x3u" = 2 }
+
+[[models.plates]]
+file = "bins/out/gridfinity-bin-3x1x3u-mag-fit0.10-x2.3mf"
+holds = { "3x1x3u" = 2 }
+note = "The pair we printed first, at a stacking fit of 0.10: they stacked snugly but could be snugger, so the current files and the plate above are at 0.05."
+
+[[models.coupons]]
+id = "lip-rings"
+title = "Stacking-lip rings"
+purpose = "The top of a 1x1 bin, its lip at 0.15, 0.10 and 0.05 a side, marked by 1, 2 and 3 notches: stack each on a printed bin's feet to choose a fit."
+files = ["bins/out/gridfinity-lip-coupon-fit0.15.stl", "bins/out/gridfinity-lip-coupon-fit0.10.stl", "bins/out/gridfinity-lip-coupon-fit0.05.stl"]
+note = "We didn't print these: a loose bin still stacks, so we printed bins instead."
+
+# --------------------------------------------------------------------------------------------------------- trays --
+
+[[models]]
+id = "tray-6x5"
+family = "trays"
+title = "Project tray, 6x5"
+purpose = "A stackable organiser with Gridfinity feet under every cell, and three sockets that take 3U bins and still let the next tray stack on top."
+source = "trays/build.py"
+make = "make trays"
+readme = "trays/README.md"
+default = "6x5"
+description = """
+A 6x5 Gridfinity bin laid out as a project tray: a back row of a large compartment, four small ones and a medium one;
+a long slot with low ridges for screwdrivers and pens; a big bay; and down the right edge, three Gridfinity sockets
+over two magnet trays, each marked with a horseshoe magnet. The front wall is cut down and chamfered, with scoops
+where the bay and the front magnet tray meet it, and a diamond lattice runs through the side and back walls from the
+dividers to just under the top, and down along the front chamfer.
+
+It is 36.9 mm tall so that a 3U bin standing in a socket still ends 0.55 mm under the next tray. The sockets are real
+Gridfinity sockets, the baseplate profile with four magnets each, flush with the dividers. The feet are solid: our
+first print had them hollow, and their ceilings sagged into strings.
+"""
+checks = [
+  "One solid of the right size, which fits the 256 mm bed.",
+  "Gridfinity feet under all 30 cells.",
+  "The stacking lip probed along the back.",
+  "A 3U bin in each socket sits on its floor touching nothing, its top at least 0.5 mm under the next tray.",
+  "A second tray stacked on top rests on the lip, clear of every 3U bin.",
+  "The front wall cut to its height, the side chamfers, and the scoops solid under their curve.",
+  "The lattice measured on a section through each wall: 3.25 mm under the top, 2 mm from the front chamfer, 6 mm from the walls' ends, bars at least 1 mm.",
+  "Dividers at least 3 mm; floors at least 1.5 mm over the gaps between feet.",
+  "Every foot's whole bottom on the plate, and no flat face wider than 8 mm printed over air.",
+  "A horseshoe in each magnet tray's floor, with at least 0.4 mm of floor over every magnet.",
+  "Every magnet hole in a solid foot, and the STL one watertight body.",
+]
+print.magnets = "22 magnets, 6 x 2 mm. Socket magnets go in from above, so they face the bins' foot magnets: hold each over a bin's magnet first and put in the face that pulls. Magnet-tray magnets go in from below: push each up its hole with a screwdriver until it stops in the ribs, 1 mm under the tray's floor. Four more go under the corner feet."
+print.notes = ["Nothing flat prints over air wider than a magnet hole's ceiling.", "It is big and flat, with no room for a brim on a 256 mm bed: wash the plate with dish soap first, and look for old plastic on it."]
+credits = ["gridfinity", "kennetek", "makertray"]
+viewer = { stack = true, magnets = false }
+slots = { "1" = ["{part}"] }
+features = [
+  { id = "contents", meshes = ["contents-*"], printed = false, label = "Bins in the sockets" },
+]
+parameters = [
+  { id = "LIP_FIT", label = "Stacking fit", unit = "mm a side", type = "float", min = 0.0, max = 0.25, step = 0.05, default = 0.05, why = "our snug lip; 0.25 is the standard" },
+]
+views = [
+  { id = "34", alt = "The 6x5 tray from above and in front: compartments along the back, the long slot, the big bay, and three sockets down the right, a blue 3U bin in the back one and a 1U bin in the front one." },
+  { id = "top", alt = "The tray from straight above: its layout of compartments, slot, bay, sockets and magnet trays." },
+  { id = "under", alt = "The tray turned over: thirty solid Gridfinity feet and the magnet holes." },
+]
+
+[[models.variants]]
+id = "6x5"
+label = "6x5"
+params = { NX = 6, NY = 5, LIP_FIT = 0.05 }
+height = "36.9 mm with the lip"
+stl = "trays/out/gridfinity-tray-6x5.stl"
+step = "trays/out/gridfinity-tray-6x5.step"
+report = "trays/out/report.json"
+holds = "6 compartments, a slot, a bay, 3 sockets for 3U bins, 2 magnet trays"
+magnets = 22
+
+[[models.plates]]
+file = "trays/out/gridfinity-tray-6x5-x1.3mf"
+holds = { "6x5" = 1 }
+note = "The project's filament colour is near the marble PLA we print it in, so Bambu Studio maps it to that spool."
+
+# --------------------------------------------------------------------------------------------------- electronics --
+
+[[models]]
+id = "resistors"
+family = "electronics"
+title = "Resistor bins"
+purpose = "Narrow slots that each hold a few resistors of one value, with a flat shelf at the back for a label."
+source = "electronics/resistors.py"
+make = "make electronics"
+readme = "electronics/README.md"
+default = "4x2x3u"
+description = """
+Slots 68.6 mm long take a 1/4 W resistor lying flat with straight leads. The 4x2 bin has fifteen, each just wide
+enough for tweezers; the 3x2 has seven, wide enough for fingers. A 12.5 mm shelf at the back, its top 1 mm under the
+rim, takes 12 mm label tape and stays under the feet of a bin stacked on top.
+
+A bin of the same size stacked on top closes every slot, so no resistor crosses into the next one when the stack is
+carried or tipped. A stacked bin's underside isn't flat, though: channels run between its feet along every grid
+line, and on a bin two cells deep one crosses every divider. So where a channel crosses a divider or the shelf's
+edge, a small key rises into it.
+"""
+checks = [
+  "One solid of exactly the right size, and the stacking lip probed at four heights.",
+  "Every slot at least 8 mm wide, for tweezers, with 1.2 mm dividers up to the rim.",
+  "A 1/4 W resistor, 62.5 mm with straight leads, lies in every slot.",
+  "With a bin of the same size stacked on top, no opening over a divider or the shelf's edge passes a 2 mm rod. Without the keys a 2 mm rod passes over every divider, and this check fails.",
+  "The label shelf flat, its top 1 mm under the rim.",
+  "Each magnet gripped by all eight ribs, with at least 2 mm of plastic over it.",
+  "The STL is one watertight body.",
+]
+print.magnets = "Press four 6 x 2 mm magnets into the corner feet from below, all the same way up."
+credits = ["gridfinity", "kennetek", "gigalatte", "ondrejbek"]
+viewer = { stack = true, magnets = true }
+slots = { "1" = ["{part}"] }
+features = [
+  { id = "contents", meshes = ["contents-*"], printed = false, label = "Resistors" },
+  { id = "magnets", meshes = ["magnet-*"], printed = false, label = "Magnets" },
+]
+parameters = [
+  { id = "KEYS", label = "Keys under a stacked bin's channels", type = "bool", default = true, why = "0 builds them without, and the stacking check then fails" },
+]
+views = [
+  { id = "lineup", alt = "The two resistor bins side by side: fifteen narrow slots in the 4x2, seven wider ones in the 3x2, blue resistors lying in every slot." },
+  { id = "34", alt = "The 4x2 resistor bin from above and in front: fifteen slots between tall dividers, blue resistors lying in them, and the blank label shelf at the back." },
+  { id = "top", alt = "The 4x2 resistor bin from straight above: the slots, the resistors and the label shelf." },
+]
+card = "lineup"
+
+[[models.variants]]
+id = "4x2x3u"
+label = "4x2x3U"
+params = { NX = 4, NY = 2, NU = 3, KEYS = true, LIP_FIT = 0.05 }
+stl = "electronics/out/gridfinity-resistors-4x2x3u.stl"
+step = "electronics/out/gridfinity-resistors-4x2x3u.step"
+report = "electronics/out/resistors.json"
+holds = "{slots} slots, {slot_mm.0} mm wide"
+
+[[models.variants]]
+id = "3x2x3u"
+label = "3x2x3U"
+params = { NX = 3, NY = 2, NU = 3, KEYS = true, LIP_FIT = 0.05 }
+stl = "electronics/out/gridfinity-resistors-3x2x3u.stl"
+step = "electronics/out/gridfinity-resistors-3x2x3u.step"
+report = "electronics/out/resistors.json"
+holds = "{slots} slots, {slot_mm.0} mm wide"
+
+[[models.plates]]
+file = "electronics/out/gridfinity-resistors-4x2x3u-x1.3mf"
+holds = { "4x2x3u" = 1 }
+
+[[models.plates]]
+file = "electronics/out/gridfinity-resistors-3x2x3u-x1.3mf"
+holds = { "3x2x3u" = 1 }
+
+[[models]]
+id = "breadboards"
+family = "electronics"
+title = "Breadboard holder"
+purpose = "Two full-size and two mini breadboards standing on edge in one 1x5 bin, with spare slots for tweezers and jumpers."
+source = "electronics/breadboards.py"
+make = "make electronics"
+readme = "electronics/README.md"
+default = "1x5x3u"
+description = """
+Two full-size (830-point) breadboards stand in long slots down the bin, and two minis (170-point) in short slots across
+its back. Ours are just under half an inch thick with their backing, so three don't fit across one cell; the room
+left over in each section becomes a narrow spare slot.
+
+The slots are laid out at the rim's opening, the narrowest place, because under it the wall steps in to the lip at 45
+degrees. Loaded, the boards stand 60 mm (full-size) and 52 mm (minis) above the bed, so nothing stacks on the holder
+then.
+"""
+checks = [
+  "One solid of exactly the right size, and the stacking lip probed at four heights.",
+  "Two long slots and two short ones, each at least 1 mm wider than a 12.5 mm board, with spare slots in what's left.",
+  "Two full-size boards and two minis stand on edge on the floor, touching nothing, 0.5 mm clear at each end of a long slot.",
+  "Dividers reach the rim.",
+  "Each magnet gripped by all eight ribs, with at least 2 mm of plastic over it.",
+  "The STL is one watertight body.",
+]
+print.magnets = "Press four 6 x 2 mm magnets into the corner feet from below, all the same way up."
+credits = ["gridfinity", "kennetek", "deloera1414"]
+viewer = { stack = false, magnets = true }
+slots = { "1" = ["{part}"] }
+features = [
+  { id = "contents", meshes = ["contents-*"], printed = false, label = "Breadboards" },
+  { id = "magnets", meshes = ["magnet-*"], printed = false, label = "Magnets" },
+]
+views = [
+  { id = "34", alt = "The 1x5 breadboard holder from above and in front: two blue full-size breadboards standing on edge down its length, the two minis behind them across its back." },
+  { id = "top", alt = "The breadboard holder from straight above: the long slots, the short ones across the back and the narrow spare slots." },
+]
+
+[[models.variants]]
+id = "1x5x3u"
+label = "1x5x3U"
+params = { NX = 1, NY = 5, NU = 3, LIP_FIT = 0.05 }
+stl = "electronics/out/gridfinity-breadboards-1x5x3u.stl"
+step = "electronics/out/gridfinity-breadboards-1x5x3u.step"
+report = "electronics/out/breadboards.json"
+holds = "{boards} full-size and {boards} mini breadboards"
+
+[[models.plates]]
+file = "electronics/out/gridfinity-breadboards-1x5x3u-x1.3mf"
+holds = { "1x5x3u" = 1 }
+
+[[models]]
+id = "wires"
+family = "electronics"
+title = "Jumper wire holders"
+purpose = "Combs that hold breadboard jumper wires straight across, sorted by colour, for 10, 15 and 20 cm wires."
+source = "electronics/wires.py"
+make = "make electronics"
+readme = "electronics/README.md"
+default = "10cm"
+description = """
+Each wire lies straight across the holder, one colour to a gap. Combs of upright fins hold it near both ends, and a
+detent near the top of each fin narrows the gap to a pinch, so a wire pushed past it stays put, even upside down.
+Each holder takes the whole wire; the plugs reach the ends or a little past them, so keep the cell beyond each end
+clear of anything taller than the holder's plate.
+
+A gap takes five wires: one colour of a 40-wire ribbon and a spare. The holders have standard feet and corner magnets
+but no stacking lip, since the combs stand above any rim.
+
+The pinch, 0.9 mm, is provisional: **print the coupon first**. It is one comb with six gaps, plain at the ends and
+pinches of 0.7, 0.8, 0.9 and 1.0 mm marked by dots. Push your thinnest and thickest wires into each, stack five in the
+one you like, shake it upside down, then push in and pull out twenty times and look at the fin roots for cracks.
+"""
+checks = [
+  "One solid of exactly the right size, standard feet under every cell.",
+  "The holder holds the whole wire; its plugs reach at most 8.5 mm past the ends.",
+  "27 gaps in each comb, 1.8 mm wide at a 3 mm pitch, at least a plug's width.",
+  "The pinch holds the thinnest wire (1.0 mm) and lets the thickest (1.4 mm) past.",
+  "Model estimate: the fins' roots bend less than 1 % pushing the thickest wire past the pinch.",
+  "Five wires stack under the pinch in every gap, and a jumper with its plugs lies across in every gap touching nothing.",
+  "No overhang steeper than 45 degrees on the exported mesh.",
+  "Each magnet gripped by all eight ribs; the STL is one watertight body.",
+]
+print.magnets = "Press four 6 x 2 mm magnets into the corner feet from below, all the same way up."
+print.coupon_first = true
+credits = ["gridfinity", "kennetek", "antiveeranna"]
+viewer = { stack = false, magnets = true }
+slots = { "1" = ["{part}"] }
+features = [
+  { id = "contents", meshes = ["contents-*"], printed = false, label = "Wires" },
+  { id = "magnets", meshes = ["magnet-*"], printed = false, label = "Magnets" },
+]
+parameters = [
+  { id = "PINCH", label = "Pinch", unit = "mm", type = "float", default = 0.9, env = false, why = "a constant in wires.py: set it to the coupon's winner" },
+]
+views = [
+  { id = "lineup", alt = "The three jumper wire holders one behind another, 3x2, 4x2 and 5x2, for 10, 15 and 20 cm wires, each with blue wires across it." },
+  { id = "34", alt = "The 10 cm wire holder from above and in front: three combs of upright fins, blue jumper wires across in every third gap." },
+  { id = "top", alt = "The 10 cm wire holder from straight above: the combs, the gaps and the wires with their plugs at each end." },
+]
+card = "lineup"
+lineup = "y"
+
+[[models.variants]]
+id = "10cm"
+label = "10 cm, 3x2"
+params = { NX = 3, NY = 2 }
+height = "19.7 mm, no lip"
+stl = "electronics/out/gridfinity-wires-10cm-3x2.stl"
+step = "electronics/out/gridfinity-wires-10cm-3x2.step"
+report = "electronics/out/wires.json"
+holds = "{gaps} gaps of {wires_per_gap} wires, 10 cm"
+
+[[models.variants]]
+id = "15cm"
+label = "15 cm, 4x2"
+params = { NX = 4, NY = 2 }
+height = "19.7 mm, no lip"
+stl = "electronics/out/gridfinity-wires-15cm-4x2.stl"
+step = "electronics/out/gridfinity-wires-15cm-4x2.step"
+report = "electronics/out/wires.json"
+holds = "{gaps} gaps of {wires_per_gap} wires, 15 cm"
+
+[[models.variants]]
+id = "20cm"
+label = "20 cm, 5x2"
+params = { NX = 5, NY = 2 }
+height = "19.7 mm, no lip"
+stl = "electronics/out/gridfinity-wires-20cm-5x2.stl"
+step = "electronics/out/gridfinity-wires-20cm-5x2.step"
+report = "electronics/out/wires.json"
+holds = "{gaps} gaps of {wires_per_gap} wires, 20 cm"
+
+[[models.plates]]
+file = "electronics/out/gridfinity-wires-10cm-3x2-x1.3mf"
+holds = { "10cm" = 1 }
+
+[[models.plates]]
+file = "electronics/out/gridfinity-wires-15cm-4x2-x1.3mf"
+holds = { "15cm" = 1 }
+
+[[models.plates]]
+file = "electronics/out/gridfinity-wires-20cm-5x2-x1.3mf"
+holds = { "20cm" = 1 }
+
+[[models.coupons]]
+id = "wires-coupon"
+title = "Pinch coupon"
+purpose = "One comb with six gaps: plain at the ends, and pinches of 0.7, 0.8, 0.9 and 1.0 mm marked by 1 to 4 dots. It settles the pinch."
+files = ["electronics/out/gridfinity-wires-coupon.stl", "electronics/out/gridfinity-wires-coupon.step", "electronics/out/gridfinity-wires-coupon-x1.3mf"]
+report = "electronics/out/wires.json"
+stl = "electronics/out/gridfinity-wires-coupon.stl"
+
+[[models.coupons]]
+id = "electronics-coupons"
+title = "Both electronics coupons on one plate"
+purpose = "The pinch coupon and the pin board's slot coupon, printed together."
+files = ["electronics/out/gridfinity-electronics-coupons.3mf"]
+
+[[models]]
+id = "pinboard"
+family = "electronics"
+title = "Pin board"
+purpose = "A 2x2 plate that stores through-hole parts standing by their leads, in slots on the breadboard's 2.54 mm lattice."
+source = "electronics/pinboard.py"
+make = "make electronics"
+readme = "electronics/README.md"
+default = "2x2x4u"
+description = """
+Resistors, diodes, LEDs, capacitors, transistors, pin headers and DIP ICs stand in the board by their leads, pushed
+into 100 strips of five holes on the 2.54 mm breadboard lattice. Between each pair of strips runs a 7.62 mm channel,
+so a DIP chip straddles it as on a breadboard.
+
+It is 4U, 28 mm tall, so uncut leads go in up to their parts' bodies. Under the plate it is hollow and open at the
+bottom. Its feet are standard, but it has **no stacking lip**: its top is a pin field, and nothing stacks on it.
+
+The slot width, 0.55 mm, is provisional: **print the coupon first**. It has the board's slots at 0.5, 0.6, 0.7 and
+0.8 mm, marked by 1 to 4 notches in its front edge. Try a 1/4 W resistor, an LED, a header strip and a DIP-8 in each
+group, and build the board at the width that holds them lightly.
+"""
+checks = [
+  "One solid of exactly the right size: 4U, no lip.",
+  "Four standard Gridfinity feet, the profile probed.",
+  "A flat plate 2.4 mm thick at the top, hollow underneath and open at the bottom, walls at least 1.2 mm.",
+  "100 slots of five holes on the 2.54 mm lattice, each pair a 7.62 mm DIP channel apart.",
+  "A lead anywhere along every slot goes 8 mm under the plate touching nothing; a 0.6 mm lead is gripped lightly in every slot.",
+  "DIP chips fit, legs through and shoulders on the plate.",
+  "Each magnet in a solid boss up to the plate, no slot over a boss.",
+  "Printed upside down, nothing overhangs past 45 degrees; the STL is one watertight body.",
+]
+print.orientation = "Upside down, the plate on the bed, as the STL and STEP are exported. The slots then print as clean gaps from the first layer, and the magnet holes open upward."
+print.magnets = "Press four 6 x 2 mm magnets into the corner feet after printing, all the same way up."
+print.coupon_first = true
+credits = ["gridfinity", "kennetek", "minr"]
+viewer = { stack = false, magnets = true }
+slots = { "1" = ["{part}"] }
+features = [
+  { id = "contents", meshes = ["contents-*"], printed = false, label = "Parts" },
+  { id = "magnets", meshes = ["magnet-*"], printed = false, label = "Magnets" },
+]
+parameters = [
+  { id = "SLOT_W", label = "Slot width", unit = "mm", type = "float", min = 0.5, max = 0.8, step = 0.05, default = 0.55, why = "provisional: the coupon settles it" },
+]
+views = [
+  { id = "34", alt = "The pin board the way up it is used, a blue DIP-14 chip across one IC channel and three resistors lying on the plate." },
+  { id = "top", alt = "The pin board from straight above: the field of slots on the 2.54 mm lattice, in strips with channels between." },
+  { id = "under", alt = "The pin board turned over: hollow under the plate, open at the bottom, with a solid boss over each corner magnet." },
+]
+
+[[models.variants]]
+id = "2x2x4u"
+label = "2x2x4U"
+params = { NX = 2, NY = 2, NU = 4, SLOT_W = 0.55 }
+height = "28.0 mm, no lip"
+stl = "electronics/out/gridfinity-pinboard-2x2.stl"
+step = "electronics/out/gridfinity-pinboard-2x2.step"
+report = "electronics/out/pinboard.json"
+holds = "{holes} lead holes in {slots} strips"
+upside_down = true
+
+[[models.plates]]
+file = "electronics/out/gridfinity-pinboard-2x2-x1.3mf"
+holds = { "2x2x4u" = 1 }
+
+[[models.coupons]]
+id = "pinboard-coupon"
+title = "Slot-width coupon"
+purpose = "The board's slots at 0.5, 0.6, 0.7 and 0.8 mm, marked by 1 to 4 notches, each group across a DIP channel. It settles the slot width."
+files = ["electronics/out/gridfinity-pinboard-coupon.stl", "electronics/out/gridfinity-pinboard-coupon.step", "electronics/out/gridfinity-pinboard-coupon-x1.3mf"]
+report = "electronics/out/pinboard.json"
+stl = "electronics/out/gridfinity-pinboard-coupon.stl"
+
+[[models.coupons]]
+id = "electronics-coupons"
+title = "Both electronics coupons on one plate"
+purpose = "The slot coupon and the wire holders' pinch coupon, printed together."
+files = ["electronics/out/gridfinity-electronics-coupons.3mf"]
+
+# ----------------------------------------------------------------------------------------------------------- x2d --
+
+[[models]]
+id = "x2d-hotends"
+family = "x2d"
+title = "X2D hotend holder"
+purpose = "A 2x1x3U bin that holds two Bambu Lab X2D quick-swap hotends, labels up, head to tail."
+source = "x2d/build.py"
+make = "make x2d"
+readme = "x2d/README.md"
+default = "2x1x3u"
+description = """
+Two quick-swap hotends (the X2D's, the same family as the H2D's, H2S's and P2S's) lie head to tail with their labels
+up, each with a finger scoop beside its heatsink. Both seat with no interference with the latch tab up or down, and
+lift straight out.
+
+The bin is a standard 2x1x3U Gridfinity bin with a plain bottom (no magnet holes). The hotends stand 2 mm above the
+21 mm rim, inside the lip, so nothing stacks on the holder while it is loaded: the price of labels up in 3U.
+
+Nothing here was measured with calipers. Every size is scaled from Bambu Lab's own product photos, by the store's
+listed length of 49.2 mm, and the clearances are deliberately loose. Two photo methods disagree on the heatsink's
+width, 17.6 or about 19.5 mm; the 20 mm pocket takes either. **Print the coupon first**: one hotend pocket cut down
+to its axis height.
+"""
+checks = [
+  "The Gridfinity envelope is exactly 83.5 x 41.5 x 25.4 mm, and the stacking lip matches the profile at four heights.",
+  "Both hotends seat with no interference, latch tab up or down, and lift straight out without touching each other.",
+  "The hotends' tops stay under the lip's top and inside its opening.",
+  "Walls at least 1.2 mm to the outside, and 2 mm between the two hotend pockets.",
+  "Every STL is one watertight body.",
+]
+print.notes = ["PLA or PETG both work."]
+print.coupon_first = true
+credits = ["gridfinity", "kennetek", "x2d-holders", "bambu"]
+viewer = { stack = false, magnets = false }
+slots = { "1" = ["{part}"] }
+features = [
+  { id = "contents", meshes = ["contents-*"], printed = false, label = "Hotends" },
+]
+parameters = [
+  { id = "HS_W", label = "Heatsink width", unit = "mm", type = "float", default = 17.6, env = false, why = "scaled from photos: the coupon decides" },
+  { id = "C_HS", label = "Heatsink clearance", unit = "mm a side", type = "float", default = 1.2, env = false, why = "deliberately loose" },
+]
+views = [
+  { id = "34", alt = "The hotend holder from above and in front, two blue hotends lying head to tail with their labels up." },
+  { id = "top", alt = "The hotend holder from straight above: the two hotend channels and a finger scoop beside each heatsink." },
+]
+
+[[models.variants]]
+id = "2x1x3u"
+label = "2x1x3U"
+params = { NX = 2, NY = 1, NU = 3, LIP_FIT = 0.25 }
+stl = "x2d/out/x2d-hotend-bin-2x1x3u.stl"
+step = "x2d/out/x2d-hotend-bin-2x1x3u.step"
+report = { file = "x2d/out/report.json", match = "^(envelope|stacking lip|hotend|wall between the two hotend|x2d-hotend)" }
+holds = "2 quick-swap hotends"
+magnets = 0
+contents = ["x2d/out/ref/hotendA_*.stl", "x2d/out/ref/hotendB_*.stl"]
+
+[[models.plates]]
+file = "x2d/out/x2d-hotend-bin-2x1x3u-x1.3mf"
+holds = { "2x1x3u" = 1 }
+
+[[models.coupons]]
+id = "hotend-coupon"
+title = "Hotend pocket coupon"
+purpose = "One hotend pocket, cut down to the hotend's axis height: drop a hotend in to check the fit before the whole bin."
+files = ["x2d/out/coupon-hotend-fit.stl", "x2d/out/coupon-hotend-fit.step"]
+report = { file = "x2d/out/report.json", match = "^(coupons valid|coupon-hotend)" }
+stl = "x2d/out/coupon-hotend-fit.stl"
+
+[[models.coupons]]
+id = "x2d-coupons"
+title = "Both coupons on one plate"
+purpose = "The hotend and sock coupons side by side, 89.5 x 40.9 mm, so both print in one go."
+files = ["x2d/out/coupons-plate.stl", "x2d/out/coupons-plate.step"]
+report = { file = "x2d/out/report.json", match = "^(coupon plate|coupons-plate)" }
+stl = "x2d/out/coupons-plate.stl"
+
+[[models]]
+id = "x2d-socks"
+family = "x2d"
+title = "X2D sock holder"
+purpose = "A 2x1x3U bin that holds three silicone nozzle socks for the X2D, face up in shaped pockets."
+source = "x2d/build.py"
+make = "make x2d"
+readme = "x2d/README.md"
+default = "2x1x3u"
+description = """
+Three silicone nozzle socks (the X2D's and P2S's) lie face up in pockets shaped to them, with a finger strip across
+the dividers to lift each out. The bin is a standard 2x1x3U Gridfinity bin with a plain bottom.
+
+The sock's outline comes from Bambu Lab's photo of it, and its size, 19.5 x 34.1 mm, is triangulated from a toolhead
+photo and another three-sock holder. Its thickness, 16.5 mm, is an estimate: no side view exists online. The pockets
+leave 1 mm a side. **Print the coupon first**: one sock pocket, 8 mm deep.
+"""
+checks = [
+  "The Gridfinity envelope is exactly 83.5 x 41.5 x 25.4 mm, and the stacking lip matches the profile at four heights.",
+  "The three socks seat with no interference and lift straight out.",
+  "The socks' tops stay under the lip's top and inside its opening.",
+  "Walls at least 1.2 mm to the outside, and dividers of 2.4 mm between the pockets.",
+  "Every STL is one watertight body.",
+]
+print.notes = ["PLA or PETG both work."]
+print.coupon_first = true
+credits = ["gridfinity", "kennetek", "x2d-holders", "bambu"]
+viewer = { stack = false, magnets = false }
+slots = { "1" = ["{part}"] }
+features = [
+  { id = "contents", meshes = ["contents-*"], printed = false, label = "Socks" },
+]
+parameters = [
+  { id = "SOCK_T", label = "Sock thickness", unit = "mm", type = "float", default = 16.5, env = false, why = "an estimate: no side view exists" },
+  { id = "C_SOCK", label = "Sock clearance", unit = "mm a side", type = "float", default = 1.0, env = false, why = "deliberately loose" },
+]
+views = [
+  { id = "34", alt = "The sock holder from above and in front, three blue silicone socks face up in their pockets." },
+  { id = "top", alt = "The sock holder from straight above: three shaped pockets and the finger strip across the dividers." },
+]
+
+[[models.variants]]
+id = "2x1x3u"
+label = "2x1x3U"
+params = { NX = 2, NY = 1, NU = 3, LIP_FIT = 0.25 }
+stl = "x2d/out/x2d-sock-bin-2x1x3u.stl"
+step = "x2d/out/x2d-sock-bin-2x1x3u.step"
+report = { file = "x2d/out/report.json", match = "^(envelope|stacking lip|sock|divider between sock|x2d-sock)" }
+holds = "3 nozzle socks"
+magnets = 0
+contents = ["x2d/out/ref/sock*.stl"]
+
+[[models.plates]]
+file = "x2d/out/x2d-sock-bin-2x1x3u-x1.3mf"
+holds = { "2x1x3u" = 1 }
+
+[[models.coupons]]
+id = "sock-coupon"
+title = "Sock pocket coupon"
+purpose = "One sock pocket, 8 mm deep: press a sock in to check the fit before the whole bin."
+files = ["x2d/out/coupon-sock-fit.stl", "x2d/out/coupon-sock-fit.step"]
+report = { file = "x2d/out/report.json", match = "^(coupons valid|coupon-sock)" }
+stl = "x2d/out/coupon-sock-fit.stl"
+
+[[models.coupons]]
+id = "x2d-coupons"
+title = "Both coupons on one plate"
+purpose = "The hotend and sock coupons side by side, 89.5 x 40.9 mm, so both print in one go."
+files = ["x2d/out/coupons-plate.stl", "x2d/out/coupons-plate.step"]
+report = { file = "x2d/out/report.json", match = "^(coupon plate|coupons-plate)" }
+stl = "x2d/out/coupons-plate.stl"
+
+# ------------------------------------------------------------------------------------------------------- credits --
+# Every name here appears in NOTICE (the site test checks it).
+
+[credits.gridfinity]
+what = "Gridfinity"
+who = "Zack Freedman"
+url = "https://gridfinity.xyz"
+licence = "MIT"
+how = "the modular storage system itself"
+
+[credits.kennetek]
+what = "gridfinity-rebuilt-openscad"
+who = "kennetek"
+url = "https://github.com/kennetek/gridfinity-rebuilt-openscad"
+licence = "MIT"
+how = "the foot and stacking-lip profiles, and the magnet hole with its crush ribs, rebuilt here in FreeCAD"
+
+[credits.makertray]
+what = "Rugged Ultimate MakerTray"
+who = "MakerWorld model 1356496"
+how = "the layout, measured from its file; the tray is built from scratch and uses none of its geometry"
+
+[credits.gigalatte]
+what = "Resistor Bin Gridfinity 4x2 3U"
+who = "GigaLatte"
+licence = "CC BY-SA"
+how = "narrow slots and a label shelf; measured for the idea, none of its geometry used"
+
+[credits.ondrejbek]
+what = "Gridfinity resistor bin"
+who = "ondrejbek"
+licence = "CC0"
+how = "seven wide slots; measured for the idea, none of its geometry used"
+
+[credits.deloera1414]
+what = "Gridfinity 5x1 Breadboard Organizer"
+who = "deloera1414"
+licence = "CC0"
+how = "the idea and layout; none of its geometry used"
+
+[credits.antiveeranna]
+what = "Gridfinity wire holder for breadboard wires"
+who = "Anti Veeranna"
+how = "the idea only, combs that hold jumpers by their ends; its licence doesn't allow sharing a remix, and our grip, sizes and layout are our own"
+
+[credits.minr]
+what = "Gridfinity Electronic Component Holder / Storage"
+who = "Min.R"
+how = "the idea only, a Gridfinity plate that holds parts by their leads; its licence doesn't allow sharing a remix, and our layout comes from the breadboard standard"
+
+[credits.x2d-holders]
+what = "MakerWorld hotend and sock holders"
+who = "Maxx Design and Martin"
+how = "the layout and orientation, from their photos only; no files of theirs are used"
+
+[credits.bambu]
+what = "Bambu Lab and X2D"
+who = "Bambu Lab"
+how = "trademarks of Bambu Lab; this project is not affiliated with or endorsed by Bambu Lab"

@@ -1,0 +1,2181 @@
+{
+ "coupon-hotend-fit": {
+  "checks": [
+   {
+    "check": "coupons valid",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "coupon-hotend-fit.stl watertight",
+    "detail": "412 facets, 1 body(ies)",
+    "ok": true
+   }
+  ],
+  "dims": {},
+  "source": "x2d/out/report.json"
+ },
+ "coupon-sock-fit": {
+  "checks": [
+   {
+    "check": "coupons valid",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "coupon-sock-fit.stl watertight",
+    "detail": "740 facets, 1 body(ies)",
+    "ok": true
+   }
+  ],
+  "dims": {},
+  "source": "x2d/out/report.json"
+ },
+ "coupons-plate": {
+  "checks": [
+   {
+    "check": "coupon plate: 2 bodies, no overlap, flat on the bed",
+    "detail": "89.5 x 40.9 x 13.1 mm, gap 8.0",
+    "ok": true
+   },
+   {
+    "check": "coupons-plate.stl watertight",
+    "detail": "1152 facets, 2 body(ies)",
+    "ok": true
+   }
+  ],
+  "dims": {},
+  "source": "x2d/out/report.json"
+ },
+ "gridfinity-bin-1x1x1u-mag": {
+  "checks": [
+   {
+    "check": "bin valid, one solid, 41.5 x 41.5 x 11.4",
+    "detail": "41.50 x 41.50 x 11.40",
+    "ok": true
+   },
+   {
+    "check": "stacking lip profile, straight band 1.90 in (fit 0.25 a side), at 4 heights",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.40:0.000, +3.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "the pocket leaves the stacking lip whole",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "side walls >= 1.2 all round",
+    "detail": "1.45, 1.97, 2.50 mm",
+    "ok": true
+   },
+   {
+    "check": "floor above the gap between feet, chamfer at 45 degrees",
+    "detail": "floor 5.75 at inset 1.35, chamfer 5.75 to 7.00",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes: a 6.0 x 2.0 magnet seated at the roof presses on all 8 ribs, a 5.8 probe clears them",
+    "detail": "rib overlap 0.207-0.207 mm3 a magnet, probe 0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "across the ribs 5.9 mm",
+    "detail": "5.900 mm",
+    "ok": true
+   },
+   {
+    "check": "each hole's mouth >= 1.0 from the foot's bottom edge",
+    "detail": "1.05 mm",
+    "ok": true
+   },
+   {
+    "check": "solid >= 2 mm between the magnets and the pocket floor",
+    "detail": "3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "capacity_ml": 1.8,
+   "outside_mm": [
+    41.5,
+    41.5,
+    11.4
+   ],
+   "pocket_floor_mm": 5.75,
+   "solid_cm3": 9.7
+  },
+  "source": "bins/out/report.json"
+ },
+ "gridfinity-bin-1x1x2u-mag": {
+  "checks": [
+   {
+    "check": "bin valid, one solid, 41.5 x 41.5 x 18.4",
+    "detail": "41.50 x 41.50 x 18.40",
+    "ok": true
+   },
+   {
+    "check": "stacking lip profile, straight band 1.90 in (fit 0.25 a side), at 4 heights",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.40:0.000, +3.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "the pocket leaves the stacking lip whole",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "side walls >= 1.2 all round",
+    "detail": "1.20, 1.20, 2.50 mm",
+    "ok": true
+   },
+   {
+    "check": "floor above the gap between feet, chamfer at 45 degrees",
+    "detail": "floor 5.75 at inset 1.20, chamfer 12.60 to 14.00",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes: a 6.0 x 2.0 magnet seated at the roof presses on all 8 ribs, a 5.8 probe clears them",
+    "detail": "rib overlap 0.207-0.207 mm3 a magnet, probe 0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "across the ribs 5.9 mm",
+    "detail": "5.900 mm",
+    "ok": true
+   },
+   {
+    "check": "each hole's mouth >= 1.0 from the foot's bottom edge",
+    "detail": "1.05 mm",
+    "ok": true
+   },
+   {
+    "check": "solid >= 2 mm between the magnets and the pocket floor",
+    "detail": "3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "capacity_ml": 12.4,
+   "outside_mm": [
+    41.5,
+    41.5,
+    18.4
+   ],
+   "pocket_floor_mm": 5.75,
+   "solid_cm3": 11.01
+  },
+  "source": "bins/out/report.json"
+ },
+ "gridfinity-bin-1x1x3u-mag": {
+  "checks": [
+   {
+    "check": "bin valid, one solid, 41.5 x 41.5 x 25.4",
+    "detail": "41.50 x 41.50 x 25.40",
+    "ok": true
+   },
+   {
+    "check": "stacking lip profile, straight band 1.90 in (fit 0.25 a side), at 4 heights",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.40:0.000, +3.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "the pocket leaves the stacking lip whole",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "side walls >= 1.2 all round",
+    "detail": "1.20, 1.20, 2.50 mm",
+    "ok": true
+   },
+   {
+    "check": "floor above the gap between feet, chamfer at 45 degrees",
+    "detail": "floor 5.75 at inset 1.20, chamfer 19.60 to 21.00",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes: a 6.0 x 2.0 magnet seated at the roof presses on all 8 ribs, a 5.8 probe clears them",
+    "detail": "rib overlap 0.207-0.207 mm3 a magnet, probe 0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "across the ribs 5.9 mm",
+    "detail": "5.900 mm",
+    "ok": true
+   },
+   {
+    "check": "each hole's mouth >= 1.0 from the foot's bottom edge",
+    "detail": "1.05 mm",
+    "ok": true
+   },
+   {
+    "check": "solid >= 2 mm between the magnets and the pocket floor",
+    "detail": "3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "capacity_ml": 23.1,
+   "outside_mm": [
+    41.5,
+    41.5,
+    25.4
+   ],
+   "pocket_floor_mm": 5.75,
+   "solid_cm3": 12.32
+  },
+  "source": "bins/out/report.json"
+ },
+ "gridfinity-bin-3x1x3u-mag-fit0.05": {
+  "checks": [
+   {
+    "check": "bin valid, one solid, 125.5 x 41.5 x 25.4",
+    "detail": "125.50 x 41.50 x 25.40",
+    "ok": true
+   },
+   {
+    "check": "stacking lip profile, straight band 2.10 in (fit 0.05 a side), at 4 heights",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.20:0.000, +3.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "the pocket leaves the stacking lip whole",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "side walls >= 1.2 all round",
+    "detail": "1.20, 1.20, 2.50 mm",
+    "ok": true
+   },
+   {
+    "check": "floor above the gap between feet, chamfer at 45 degrees",
+    "detail": "floor 5.75 at inset 1.20, chamfer 19.60 to 21.00",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes: a 6.0 x 2.0 magnet seated at the roof presses on all 8 ribs, a 5.8 probe clears them",
+    "detail": "rib overlap 0.207-0.207 mm3 a magnet, probe 0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "across the ribs 5.9 mm",
+    "detail": "5.900 mm",
+    "ok": true
+   },
+   {
+    "check": "each hole's mouth >= 1.0 from the foot's bottom edge",
+    "detail": "1.05 mm",
+    "ok": true
+   },
+   {
+    "check": "solid >= 2 mm between the magnets and the pocket floor",
+    "detail": "3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "capacity_ml": 73.0,
+   "outside_mm": [
+    125.5,
+    41.5,
+    25.4
+   ],
+   "pocket_floor_mm": 5.75,
+   "solid_cm3": 34.05
+  },
+  "source": "bins/out/report.json"
+ },
+ "gridfinity-breadboards-1x5x3u": {
+  "checks": [
+   {
+    "check": "valid, one solid, 41.5 x 209.5 x 25.4",
+    "detail": "41.50 x 209.50 x 25.40",
+    "ok": true
+   },
+   {
+    "check": "stacking lip, straight band 2.10 in (fit 0.05 a side)",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.20:0.000, +3.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "2 long slots 13.50 wide and 2 short ones 13.50 wide, for boards 12.5 thick (>= 1.0 of play); spare slots [6.9, 7.6]",
+    "detail": "long 166.1, short 36.3 long; dividers 1.2",
+    "ok": true
+   },
+   {
+    "check": "2 165.1 x 54.6 x 12.5 boards and 2 46.5 x 34.5 minis stand on edge, on the floor, touching nothing",
+    "detail": "overlap 0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "0.5 clear at each end of a long slot",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "dividers reach the rim",
+    "detail": "rim 21.0",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes, each magnet grips all 8 ribs, >= 2 mm over them",
+    "detail": "rib overlap 0.207-0.207 mm3, probe 0.0000 mm3, roof 3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "board_tops_mm": [
+    60.35,
+    52.25
+   ],
+   "boards": 2,
+   "long_slot_mm": [
+    13.5,
+    166.1
+   ],
+   "long_slots": [
+    [
+     2.6,
+     2.6,
+     16.1,
+     168.7
+    ],
+    [
+     25.4,
+     2.6,
+     38.9,
+     168.7
+    ]
+   ],
+   "outside_mm": [
+    41.5,
+    209.5,
+    25.4
+   ],
+   "short_slot_mm": [
+    36.3,
+    13.5
+   ],
+   "short_slots": [
+    [
+     2.6,
+     169.9,
+     38.9,
+     183.4
+    ],
+    [
+     2.6,
+     184.6,
+     38.9,
+     198.1
+    ]
+   ],
+   "solid_cm3": 64.0,
+   "spare_slots_mm": [
+    [
+     17.3,
+     2.6,
+     24.2,
+     168.7
+    ],
+    [
+     2.6,
+     199.3,
+     38.9,
+     206.9
+    ]
+   ]
+  },
+  "source": "electronics/out/breadboards.json"
+ },
+ "gridfinity-pinboard-2x2": {
+  "checks": [
+   {
+    "check": "4U (rim 28), no stacking lip: nothing stacks on a pin field; in use: valid, one solid, 83.5 x 83.5 x 28.0",
+    "detail": "83.50 x 83.50 x 28.00",
+    "ok": true
+   },
+   {
+    "check": "4 standard Gridfinity feet (profile probed on outer and gap sides; gap shut above 4.75)",
+    "detail": "worst 0.0000 mm over 20 probes",
+    "ok": true
+   },
+   {
+    "check": "a flat plate 2.4 thick at 25.6-28.0, nothing above it, air under it",
+    "detail": "8 probes; the top one plane face, 5660 mm2",
+    "ok": true
+   },
+   {
+    "check": "hollow under the plate, open at the bottom (a 12 mm column from below each cell's centre reaches the plate)",
+    "detail": "overlap 0.0000 mm3; bottom opening 32.21 square",
+    "ok": true
+   },
+   {
+    "check": "walls >= 1.2 everywhere under the plate",
+    "detail": "outer wall 1.20, rib 2.90, foot band 1.20, lower 45 outer 1.20, lower 45 gap 1.20, upper 45 outer 1.20, upper 45 gap 1.20, boss at z 0.25 1.45, boss at z 1.5 1.70",
+    "ok": true
+   },
+   {
+    "check": "every slot opens into the hollow: a lead 0.4 thick anywhere along it goes 8 under the plate touching nothing",
+    "detail": "overlap 0.0000 mm3; closest wall 0.932 mm. A 0.6 lead pushed right in reaches the bottom (a baseplate under it stops it there, 25.6 under the plate) at 372 of 500 holes, grazes the foot's bottom edge at 16, and at the 112 beside the ribs stops on the foot's inside, 21.2 or more under the plate",
+    "ok": true
+   },
+   {
+    "check": "100 slots of 5 holes on the global 2.54 lattice, strips along y, every pair in line a 7.62 DIP channel apart (the rib too)",
+    "detail": "100 found; 30 columns, 15 lattice lines a cell each way; 20 left out at the bosses; channels 7.62-7.62",
+    "ok": true
+   },
+   {
+    "check": "a 0.6 lead (1/4 W resistor) is gripped in every slot, pressing 0.025 into each wall (a light grip: up to 0.1 a side)",
+    "detail": "SLOT_W 0.55 (provisional until the coupon); measured 0.550-0.550 in 100 slots; both walls there in 100",
+    "ok": true
+   },
+   {
+    "check": "DIP ICs fit, rows 7.62 apart (and 15.24) on 2.54 pitch: legs through, shoulders on the plate",
+    "detail": "DIP-30 over a rib, DIP-20 in a cell, DIP-20 in a cell, DIP-30 over a rib, DIP-20 in a cell, DIP-20 in a cell, wide DIP-30 over a rib; overlap 0.0000 mm3, shoulders seat (0.0052 mm3 at 0.05 lower)",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes, each magnet grips all 8 ribs, >= 2 mm over them",
+    "detail": "rib overlap 0.207-0.207 mm3, probe 0.0000 mm3, roof 23.20 mm",
+    "ok": true
+   },
+   {
+    "check": "each magnet in a solid boss up to the plate, and no slot over a boss (mouths >= 0.5 away in plan)",
+    "detail": "closest mouth 2.01 mm from a boss",
+    "ok": true
+   },
+   {
+    "check": "printed upside down, nothing overhangs past 45 degrees (and the same test, the way up it is used, catches the plate's underside)",
+    "detail": "over the limit 0.000 mm2, steepest 45.42 deg at (3.41, 46.64, 26.76); in use 5001 mm2 of ceiling caught",
+    "ok": true
+   },
+   {
+    "check": "export upside down: on z = 0, the plate's top on the bed",
+    "detail": "bed 5660 mm2, the plate's top 5660 mm2",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "holes": 500,
+   "lead_in_mm": 0.3,
+   "outside_mm": [
+    83.5,
+    83.5,
+    28.0
+   ],
+   "plate_mm": 2.4,
+   "slot_list": [
+    [
+     37.94,
+     27.78,
+     37.94
+    ],
+    [
+     37.94,
+     10.0,
+     20.16
+    ],
+    [
+     35.4,
+     27.78,
+     37.94
+    ],
+    [
+     35.4,
+     10.0,
+     20.16
+    ],
+    [
+     32.86,
+     27.78,
+     37.94
+    ],
+    [
+     32.86,
+     10.0,
+     20.16
+    ],
+    [
+     30.32,
+     27.78,
+     37.94
+    ],
+    [
+     30.32,
+     10.0,
+     20.16
+    ],
+    [
+     27.78,
+     27.78,
+     37.94
+    ],
+    [
+     27.78,
+     10.0,
+     20.16
+    ],
+    [
+     25.24,
+     27.78,
+     37.94
+    ],
+    [
+     25.24,
+     10.0,
+     20.16
+    ],
+    [
+     22.7,
+     27.78,
+     37.94
+    ],
+    [
+     22.7,
+     10.0,
+     20.16
+    ],
+    [
+     20.16,
+     27.78,
+     37.94
+    ],
+    [
+     20.16,
+     10.0,
+     20.16
+    ],
+    [
+     17.62,
+     27.78,
+     37.94
+    ],
+    [
+     17.62,
+     10.0,
+     20.16
+    ],
+    [
+     15.08,
+     27.78,
+     37.94
+    ],
+    [
+     15.08,
+     10.0,
+     20.16
+    ],
+    [
+     12.54,
+     27.78,
+     37.94
+    ],
+    [
+     10.0,
+     27.78,
+     37.94
+    ],
+    [
+     7.46,
+     27.78,
+     37.94
+    ],
+    [
+     4.92,
+     27.78,
+     37.94
+    ],
+    [
+     2.38,
+     27.78,
+     37.94
+    ],
+    [
+     37.94,
+     45.56,
+     55.72
+    ],
+    [
+     37.94,
+     63.34,
+     73.5
+    ],
+    [
+     35.4,
+     45.56,
+     55.72
+    ],
+    [
+     35.4,
+     63.34,
+     73.5
+    ],
+    [
+     32.86,
+     45.56,
+     55.72
+    ],
+    [
+     32.86,
+     63.34,
+     73.5
+    ],
+    [
+     30.32,
+     45.56,
+     55.72
+    ],
+    [
+     30.32,
+     63.34,
+     73.5
+    ],
+    [
+     27.78,
+     45.56,
+     55.72
+    ],
+    [
+     27.78,
+     63.34,
+     73.5
+    ],
+    [
+     25.24,
+     45.56,
+     55.72
+    ],
+    [
+     25.24,
+     63.34,
+     73.5
+    ],
+    [
+     22.7,
+     45.56,
+     55.72
+    ],
+    [
+     22.7,
+     63.34,
+     73.5
+    ],
+    [
+     20.16,
+     45.56,
+     55.72
+    ],
+    [
+     20.16,
+     63.34,
+     73.5
+    ],
+    [
+     17.62,
+     45.56,
+     55.72
+    ],
+    [
+     17.62,
+     63.34,
+     73.5
+    ],
+    [
+     15.08,
+     45.56,
+     55.72
+    ],
+    [
+     15.08,
+     63.34,
+     73.5
+    ],
+    [
+     12.54,
+     45.56,
+     55.72
+    ],
+    [
+     10.0,
+     45.56,
+     55.72
+    ],
+    [
+     7.46,
+     45.56,
+     55.72
+    ],
+    [
+     4.92,
+     45.56,
+     55.72
+    ],
+    [
+     2.38,
+     45.56,
+     55.72
+    ],
+    [
+     45.56,
+     27.78,
+     37.94
+    ],
+    [
+     45.56,
+     10.0,
+     20.16
+    ],
+    [
+     48.1,
+     27.78,
+     37.94
+    ],
+    [
+     48.1,
+     10.0,
+     20.16
+    ],
+    [
+     50.64,
+     27.78,
+     37.94
+    ],
+    [
+     50.64,
+     10.0,
+     20.16
+    ],
+    [
+     53.18,
+     27.78,
+     37.94
+    ],
+    [
+     53.18,
+     10.0,
+     20.16
+    ],
+    [
+     55.72,
+     27.78,
+     37.94
+    ],
+    [
+     55.72,
+     10.0,
+     20.16
+    ],
+    [
+     58.26,
+     27.78,
+     37.94
+    ],
+    [
+     58.26,
+     10.0,
+     20.16
+    ],
+    [
+     60.8,
+     27.78,
+     37.94
+    ],
+    [
+     60.8,
+     10.0,
+     20.16
+    ],
+    [
+     63.34,
+     27.78,
+     37.94
+    ],
+    [
+     63.34,
+     10.0,
+     20.16
+    ],
+    [
+     65.88,
+     27.78,
+     37.94
+    ],
+    [
+     65.88,
+     10.0,
+     20.16
+    ],
+    [
+     68.42,
+     27.78,
+     37.94
+    ],
+    [
+     68.42,
+     10.0,
+     20.16
+    ],
+    [
+     70.96,
+     27.78,
+     37.94
+    ],
+    [
+     73.5,
+     27.78,
+     37.94
+    ],
+    [
+     76.04,
+     27.78,
+     37.94
+    ],
+    [
+     78.58,
+     27.78,
+     37.94
+    ],
+    [
+     81.12,
+     27.78,
+     37.94
+    ],
+    [
+     45.56,
+     45.56,
+     55.72
+    ],
+    [
+     45.56,
+     63.34,
+     73.5
+    ],
+    [
+     48.1,
+     45.56,
+     55.72
+    ],
+    [
+     48.1,
+     63.34,
+     73.5
+    ],
+    [
+     50.64,
+     45.56,
+     55.72
+    ],
+    [
+     50.64,
+     63.34,
+     73.5
+    ],
+    [
+     53.18,
+     45.56,
+     55.72
+    ],
+    [
+     53.18,
+     63.34,
+     73.5
+    ],
+    [
+     55.72,
+     45.56,
+     55.72
+    ],
+    [
+     55.72,
+     63.34,
+     73.5
+    ],
+    [
+     58.26,
+     45.56,
+     55.72
+    ],
+    [
+     58.26,
+     63.34,
+     73.5
+    ],
+    [
+     60.8,
+     45.56,
+     55.72
+    ],
+    [
+     60.8,
+     63.34,
+     73.5
+    ],
+    [
+     63.34,
+     45.56,
+     55.72
+    ],
+    [
+     63.34,
+     63.34,
+     73.5
+    ],
+    [
+     65.88,
+     45.56,
+     55.72
+    ],
+    [
+     65.88,
+     63.34,
+     73.5
+    ],
+    [
+     68.42,
+     45.56,
+     55.72
+    ],
+    [
+     68.42,
+     63.34,
+     73.5
+    ],
+    [
+     70.96,
+     45.56,
+     55.72
+    ],
+    [
+     73.5,
+     45.56,
+     55.72
+    ],
+    [
+     76.04,
+     45.56,
+     55.72
+    ],
+    [
+     78.58,
+     45.56,
+     55.72
+    ],
+    [
+     81.12,
+     45.56,
+     55.72
+    ]
+   ],
+   "slot_w_mm": 0.55,
+   "slots": 100,
+   "solid_cm3": 49.23,
+   "solid_pla_g": 61.0,
+   "under_plate_mm": 25.6
+  },
+  "source": "electronics/out/pinboard.json"
+ },
+ "gridfinity-pinboard-coupon": {
+  "checks": [
+   {
+    "check": "valid, one solid, 50.5 x 34.3 x 10.4, in use",
+    "detail": "50.52 x 34.34 x 10.40",
+    "ok": true
+   },
+   {
+    "check": "the board's plate, 2.4 thick, 8 over the table (the board's lead depth)",
+    "detail": "plate at 8.00-10.40",
+    "ok": true
+   },
+   {
+    "check": "4 groups of 8 board slots (5 holes, 7.62 channel) at 0.5, 0.6, 0.7, 0.8",
+    "detail": "1 notch: 0.500 wide, 8 slots; 2 notches: 0.600 wide, 8 slots; 3 notches: 0.700 wide, 8 slots; 4 notches: 0.800 wide, 8 slots",
+    "ok": true
+   },
+   {
+    "check": "marked by 1 to 4 notches in the front edge, under each group",
+    "detail": "counts [1, 2, 3, 4]",
+    "ok": true
+   },
+   {
+    "check": "a lead 0.4 thick goes 8 under the plate in every slot, touching nothing",
+    "detail": "overlap 0.0000 mm3; a 0.6 lead presses +0.05, +0.00, -0.05, -0.10 a side",
+    "ok": true
+   },
+   {
+    "check": "a DIP-8 straddles each group's channel",
+    "detail": "overlap 0.0000 mm3, shoulders seat (0.0021 mm3 at 0.05 lower)",
+    "ok": true
+   },
+   {
+    "check": "walls >= 1.2, open underneath",
+    "detail": "1.20, 1.20, 1.20, 1.20",
+    "ok": true
+   },
+   {
+    "check": "printed upside down like the board: the plate on the bed, nothing past 45 degrees",
+    "detail": "over the limit 0.000 mm2, steepest 45.00 deg at (47.52, 9.31, 0.1); bed 1267 mm2 = plate top 1267",
+    "ok": true
+   },
+   {
+    "check": "a few grams (<= 8 g as solid PLA)",
+    "detail": "5.09 cm3, 6.3 g solid",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "lead_in_mm": 0.3,
+   "notches": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "outside_mm": [
+    50.52,
+    34.34,
+    10.4
+   ],
+   "solid_cm3": 5.09,
+   "solid_pla_g": 6.3,
+   "widths_mm": [
+    0.5,
+    0.6,
+    0.7,
+    0.8
+   ]
+  },
+  "source": "electronics/out/pinboard.json"
+ },
+ "gridfinity-resistors-3x2x3u": {
+  "checks": [
+   {
+    "check": "valid, one solid, 125.5 x 83.5 x 25.4",
+    "detail": "125.50 x 83.50 x 25.40",
+    "ok": true
+   },
+   {
+    "check": "stacking lip, straight band 2.10 in (fit 0.05 a side)",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.20:0.000, +3.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "7 slots, 16.56 wide (>= 8.0 for tweezers), dividers 1.2",
+    "detail": "68.6 long",
+    "ok": true
+   },
+   {
+    "check": "a 1/4 W resistor, 62.5 long with straight leads, lies in every slot",
+    "detail": "overlap 0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "dividers reach the rim, under the feet of a stacked bin (rim + 0.15)",
+    "detail": "rim 21.0",
+    "ok": true
+   },
+   {
+    "check": "a bin stacked on it seats on the lip and closes every slot: no opening over a divider or the shelf's edge passes a 2.0 rod",
+    "detail": "overlap 0.0000 mm3; widest rod through: 1.0 mm; keys on",
+    "ok": true
+   },
+   {
+    "check": "a blank label shelf, its top 1.0 under the rim, flat for 12 mm tape",
+    "detail": "at z 20.0, 12.10 deep there",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes, each magnet grips all 8 ribs, >= 2 mm over them",
+    "detail": "rib overlap 0.207-0.207 mm3, probe 0.0000 mm3, roof 3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "outside_mm": [
+    125.5,
+    83.5,
+    25.4
+   ],
+   "slot_mm": [
+    16.56,
+    68.6,
+    15.25
+   ],
+   "slots": 7,
+   "solid_cm3": 91.72
+  },
+  "source": "electronics/out/resistors.json"
+ },
+ "gridfinity-resistors-4x2x3u": {
+  "checks": [
+   {
+    "check": "valid, one solid, 167.5 x 83.5 x 25.4",
+    "detail": "167.50 x 83.50 x 25.40",
+    "ok": true
+   },
+   {
+    "check": "stacking lip, straight band 2.10 in (fit 0.05 a side)",
+    "detail": "+0.35:0.000, +1.50:0.000, +2.20:0.000, +3.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "15 slots, 9.89 wide (>= 8.0 for tweezers), dividers 1.2",
+    "detail": "68.6 long",
+    "ok": true
+   },
+   {
+    "check": "a 1/4 W resistor, 62.5 long with straight leads, lies in every slot",
+    "detail": "overlap 0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "dividers reach the rim, under the feet of a stacked bin (rim + 0.15)",
+    "detail": "rim 21.0",
+    "ok": true
+   },
+   {
+    "check": "a bin stacked on it seats on the lip and closes every slot: no opening over a divider or the shelf's edge passes a 2.0 rod",
+    "detail": "overlap 0.0000 mm3; widest rod through: 1.0 mm; keys on",
+    "ok": true
+   },
+   {
+    "check": "a blank label shelf, its top 1.0 under the rim, flat for 12 mm tape",
+    "detail": "at z 20.0, 12.10 deep there",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes, each magnet grips all 8 ribs, >= 2 mm over them",
+    "detail": "rib overlap 0.207-0.207 mm3, probe 0.0000 mm3, roof 3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "outside_mm": [
+    167.5,
+    83.5,
+    25.4
+   ],
+   "slot_mm": [
+    9.89,
+    68.6,
+    15.25
+   ],
+   "slots": 15,
+   "solid_cm3": 128.9
+  },
+  "source": "electronics/out/resistors.json"
+ },
+ "gridfinity-tray-6x5": {
+  "checks": [
+   {
+    "check": "tray valid, one solid, 251.5 x 209.5 x 36.9, fits the 256 mm bed",
+    "detail": "251.50 x 209.50 x 36.90",
+    "ok": true
+   },
+   {
+    "check": "stacking lip along the back, straight band 2.10 in (fit 0.05 a side)",
+    "detail": "+0.35:0.010, +1.50:0.000, +2.20:0.000, +3.50:0.010",
+    "ok": true
+   },
+   {
+    "check": "a 3U bin seats in each socket, on its floor, touching nothing else",
+    "detail": "overlap 0.0000 mm3; lowered 0.05: 54.80 mm3",
+    "ok": true
+   },
+   {
+    "check": "a 3U bin's top is at least 0.5 under the next tray's bottom",
+    "detail": "bin top 32.10, next tray from 32.65: 0.55 mm",
+    "ok": true
+   },
+   {
+    "check": "a second tray stacks on the lip (sides and back), clear of the 3U bins",
+    "detail": "tray on tray 0.000 mm3, on bins 0.0000 mm3, lowered 0.05: 0.65 mm3",
+    "ok": true
+   },
+   {
+    "check": "front wall cut down to 15.2, sides chamfered to it, scoops into the bay and the front magnet tray",
+    "detail": "the left lip starts at y 26.4",
+    "ok": true
+   },
+   {
+    "check": "wall lattice: 826 holes, bars 1.13 (>= 1.0), from 12.65 to 3.25 under the top, 2.0 from the front chamfer, 6.0 from the walls' ends; the lip from 34.8 up whole",
+    "detail": "{\"left\": {\"holes\": 252, \"top\": 3.25, \"bottom\": 12.65, \"back_end\": 6.0, \"chamfer\": 2.0}, \"right\": {\"holes\": 252, \"top\": 3.25, \"bottom\": 12.65, \"back_end\": 6.0, \"chamfer\": 2.0}, \"back\": {\"holes\": 322, \"top\": 3.25, \"bottom\": 12.65, \"left_end\": 6.0, \"right_end\": 6.0}}",
+    "ok": true
+   },
+   {
+    "check": "dividers >= 3.0 between compartments and the sockets' well",
+    "detail": "narrowest 3.00 mm",
+    "ok": true
+   },
+   {
+    "check": "floor >= 1.5 over the gaps between feet, under the compartments and the sockets",
+    "detail": "1.75, 1.95 mm",
+    "ok": true
+   },
+   {
+    "check": "22 magnet holes: 4 corners, 3 under each magnet tray, 4 in each socket, each in a solid foot",
+    "detail": "socket holes end at 4.30; hollow feet elsewhere: False",
+    "ok": true
+   },
+   {
+    "check": "Gridfinity feet under all 30 cells",
+    "detail": "30 feet",
+    "ok": true
+   },
+   {
+    "check": "each foot's whole bottom on the plate, apart from 10 magnet holes",
+    "detail": "37786 of 37786 mm2",
+    "ok": true
+   },
+   {
+    "check": "no flat wider than 8.0 mm printed over air (a magnet hole's ceiling, 5.9 between its ribs)",
+    "detail": "191 flats facing down, the widest 5.8 mm at z 5.5",
+    "ok": true
+   },
+   {
+    "check": "a horseshoe 0.6 deep in each magnet tray's floor, on its flat part, at least 0.4 of floor over every magnet",
+    "detail": "floor in the bend / beside it: [5.9, 5.9] / [6.5, 6.5]; over the magnets at least 0.40",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "bin_seat_mm": 6.7,
+   "compartments": {
+    "big": [
+     5.0,
+     5.0,
+     203.5,
+     118.5
+    ],
+    "large": [
+     5.0,
+     152.5,
+     62.29,
+     204.5
+    ],
+    "magnet-back": [
+     206.5,
+     42.75,
+     248.5,
+     77.5
+    ],
+    "magnet-front": [
+     206.5,
+     5.0,
+     248.5,
+     39.75
+    ],
+    "medium": [
+     146.21,
+     152.5,
+     203.5,
+     204.5
+    ],
+    "slot": [
+     5.0,
+     121.5,
+     203.5,
+     149.5
+    ],
+    "small-1": [
+     65.29,
+     152.5,
+     102.75,
+     177.0
+    ],
+    "small-2": [
+     65.29,
+     180.0,
+     102.75,
+     204.5
+    ],
+    "small-3": [
+     105.75,
+     152.5,
+     143.21,
+     177.0
+    ],
+    "small-4": [
+     105.75,
+     180.0,
+     143.21,
+     204.5
+    ]
+   },
+   "deck_mm": 11.35,
+   "floor_mm": 6.5,
+   "front_h_mm": 15.2,
+   "hollow_feet": false,
+   "lattice_mm": {
+    "chamfer": 2.0,
+    "end": 6.0,
+    "rail": 3.25,
+    "reach": 14.05,
+    "z": [
+     12.65,
+     33.65
+    ]
+   },
+   "magnet_icon_depth_mm": 0.6,
+   "outside_mm": [
+    251.5,
+    209.5,
+    36.9
+   ],
+   "sockets": [
+    [
+     206.5,
+     164.5,
+     248.5,
+     206.5
+    ],
+    [
+     206.5,
+     122.5,
+     248.5,
+     164.5
+    ],
+    [
+     206.5,
+     80.5,
+     248.5,
+     122.5
+    ]
+   ],
+   "solid_cm3": 362.8,
+   "stack_z_mm": 32.65,
+   "widest_bridge_mm": 5.8
+  },
+  "source": "trays/out/report.json"
+ },
+ "gridfinity-wires-10cm-3x2": {
+  "checks": [
+   {
+    "check": "valid, one solid, 125.5 x 83.5 x 19.7",
+    "detail": "125.50 x 83.50 x 19.70",
+    "ok": true
+   },
+   {
+    "check": "standard feet under all 6 cells, the profile probed at 3 heights",
+    "detail": "worst 0.000 mm off kennetek's insets",
+    "ok": true
+   },
+   {
+    "check": "3 cells across hold the 100 mm wire; its plugs (125.4 tip to tip) reach at most 8.5 past the ends",
+    "detail": "plug tips -0.05 past each end; combs 18.75 in (88.0 outside to outside)",
+    "ok": true
+   },
+   {
+    "check": "27 gaps in each of 3 combs, 1.8 wide at a 3.0 pitch (>= a housing, 2.6)",
+    "detail": "counts [27, 27, 27], widths 1.800-1.800, pitch 3.000-3.000",
+    "ok": true
+   },
+   {
+    "check": "fins at least 1.2 thick where they meet the gaps' bottom",
+    "detail": "1.200-1.200 at the root, 0.8 at the top",
+    "ok": true
+   },
+   {
+    "check": "the outer combs' pinch, 0.9 on the solid, holds the thinnest wire (1.0) and lets the thickest (1.4) past (>= 60% of it); middle combs plain",
+    "detail": "54 pinches 0.900-0.900; 27 plain gaps",
+    "ok": true
+   },
+   {
+    "check": "model estimate, fin root strain <= 1 % pushing a 1.4 wire past the pinch",
+    "detail": "0.75% at 0.25 a fin (bending across the layers: the coupon's cycles settle it); 2.8 N a fin, push in ~2.4 N, pull out ~5.6 N a comb, before friction",
+    "ok": true
+   },
+   {
+    "check": "a 1.2 wire seated at the bottom of all 81 gaps touches nothing",
+    "detail": "81 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "5 wires of 1.4 stack under the pinch in every gap (one colour of a ribbon and a spare)",
+    "detail": "405 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "a 10 cm jumper, housings included, lies across in every gap touching nothing",
+    "detail": "81 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "3 combs found on the solid; the housings lie 6.0 beyond the outer combs",
+    "detail": "combs at x 18.75, 60.75, 102.75; housings from 12.75 and 112.75",
+    "ok": true
+   },
+   {
+    "check": "a full gap's 5 housings, fanned 3.2 over 6.0 (28 degrees), clear the plate and the combs",
+    "detail": "270 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes, each magnet grips all 8 ribs, >= 2 mm over them",
+    "detail": "rib overlap 0.207-0.207 mm3, probe 0.0000 mm3, roof 3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "no overhang over 45 degrees (flat bridges only at z 0, 0.5, 2.4, 4.75)",
+    "detail": "steepest 45.00 over z 5.75, 46.10 below (mesh of 45 degree cones)",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "bare_wire_mm": 100.0,
+   "combs_x_mm": [
+    18.75,
+    60.75,
+    102.75
+   ],
+   "design": {
+    "crest_z_mm": 7.55,
+    "estimates": {
+     "1.0": [
+      0.05,
+      0.0015,
+      0.5568,
+      0.4826,
+      1.1137
+     ],
+     "1.2": [
+      0.15,
+      0.0045,
+      1.6705,
+      1.4478,
+      3.341
+     ],
+     "1.4": [
+      0.25,
+      0.0075,
+      2.7842,
+      2.413,
+      5.5684
+     ]
+    },
+    "fan_mm": 3.2,
+    "fin_h_mm": 9.45,
+    "housing_mm": [
+     2.6,
+     2.6,
+     12.7
+    ],
+    "margin_mm": 6.0,
+    "seat_z_mm": 10.25,
+    "wire_d_mm": [
+     1.0,
+     1.2,
+     1.4
+    ]
+   },
+   "gap_mm": 1.8,
+   "gap_y_mm": [
+    2.75,
+    5.75,
+    8.75,
+    11.75,
+    14.75,
+    17.75,
+    20.75,
+    23.75,
+    26.75,
+    29.75,
+    32.75,
+    35.75,
+    38.75,
+    41.75,
+    44.75,
+    47.75,
+    50.75,
+    53.75,
+    56.75,
+    59.75,
+    62.75,
+    65.75,
+    68.75,
+    71.75,
+    74.75,
+    77.75,
+    80.75
+   ],
+   "gaps": 27,
+   "length_mm": 125.4,
+   "middle_combs": 1,
+   "outside_mm": [
+    125.5,
+    83.5,
+    19.7
+   ],
+   "pinch_mm": 0.9,
+   "pitch_mm": 3.0,
+   "plug_past_end_mm": -0.05,
+   "seat_z_mm": 10.25,
+   "solid_cm3": 59.97,
+   "wires_per_gap": 5
+  },
+  "source": "electronics/out/wires.json"
+ },
+ "gridfinity-wires-15cm-4x2": {
+  "checks": [
+   {
+    "check": "valid, one solid, 167.5 x 83.5 x 19.7",
+    "detail": "167.50 x 83.50 x 19.70",
+    "ok": true
+   },
+   {
+    "check": "standard feet under all 8 cells, the profile probed at 3 heights",
+    "detail": "worst 0.000 mm off kennetek's insets",
+    "ok": true
+   },
+   {
+    "check": "4 cells across hold the 150 mm wire; its plugs (175.4 tip to tip) reach at most 8.5 past the ends",
+    "detail": "plug tips +3.95 past each end; combs 14.75 in (138.0 outside to outside)",
+    "ok": true
+   },
+   {
+    "check": "27 gaps in each of 4 combs, 1.8 wide at a 3.0 pitch (>= a housing, 2.6)",
+    "detail": "counts [27, 27, 27, 27], widths 1.800-1.800, pitch 3.000-3.000",
+    "ok": true
+   },
+   {
+    "check": "fins at least 1.2 thick where they meet the gaps' bottom",
+    "detail": "1.200-1.200 at the root, 0.8 at the top",
+    "ok": true
+   },
+   {
+    "check": "the outer combs' pinch, 0.9 on the solid, holds the thinnest wire (1.0) and lets the thickest (1.4) past (>= 60% of it); middle combs plain",
+    "detail": "54 pinches 0.900-0.900; 54 plain gaps",
+    "ok": true
+   },
+   {
+    "check": "model estimate, fin root strain <= 1 % pushing a 1.4 wire past the pinch",
+    "detail": "0.75% at 0.25 a fin (bending across the layers: the coupon's cycles settle it); 2.8 N a fin, push in ~2.4 N, pull out ~5.6 N a comb, before friction",
+    "ok": true
+   },
+   {
+    "check": "a 1.2 wire seated at the bottom of all 108 gaps touches nothing",
+    "detail": "108 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "5 wires of 1.4 stack under the pinch in every gap (one colour of a ribbon and a spare)",
+    "detail": "540 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "a 15 cm jumper, housings included, lies across in every gap touching nothing",
+    "detail": "81 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "4 combs found on the solid; the housings lie 6.0 beyond the outer combs",
+    "detail": "combs at x 14.75, 59.42, 104.08, 148.75; housings from 8.75 and 158.75",
+    "ok": true
+   },
+   {
+    "check": "a full gap's 5 housings, fanned 3.2 over 6.0 (28 degrees), clear the plate and the combs",
+    "detail": "270 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes, each magnet grips all 8 ribs, >= 2 mm over them",
+    "detail": "rib overlap 0.207-0.207 mm3, probe 0.0000 mm3, roof 3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "no overhang over 45 degrees (flat bridges only at z 0, 0.5, 2.4, 4.75)",
+    "detail": "steepest 45.00 over z 5.75, 46.10 below (mesh of 45 degree cones)",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "bare_wire_mm": 150.0,
+   "combs_x_mm": [
+    14.75,
+    59.42,
+    104.08,
+    148.75
+   ],
+   "design": {
+    "crest_z_mm": 7.55,
+    "estimates": {
+     "1.0": [
+      0.05,
+      0.0015,
+      0.5568,
+      0.4826,
+      1.1137
+     ],
+     "1.2": [
+      0.15,
+      0.0045,
+      1.6705,
+      1.4478,
+      3.341
+     ],
+     "1.4": [
+      0.25,
+      0.0075,
+      2.7842,
+      2.413,
+      5.5684
+     ]
+    },
+    "fan_mm": 3.2,
+    "fin_h_mm": 9.45,
+    "housing_mm": [
+     2.6,
+     2.6,
+     12.7
+    ],
+    "margin_mm": 6.0,
+    "seat_z_mm": 10.25,
+    "wire_d_mm": [
+     1.0,
+     1.2,
+     1.4
+    ]
+   },
+   "gap_mm": 1.8,
+   "gap_y_mm": [
+    2.75,
+    5.75,
+    8.75,
+    11.75,
+    14.75,
+    17.75,
+    20.75,
+    23.75,
+    26.75,
+    29.75,
+    32.75,
+    35.75,
+    38.75,
+    41.75,
+    44.75,
+    47.75,
+    50.75,
+    53.75,
+    56.75,
+    59.75,
+    62.75,
+    65.75,
+    68.75,
+    71.75,
+    74.75,
+    77.75,
+    80.75
+   ],
+   "gaps": 27,
+   "length_mm": 175.4,
+   "middle_combs": 2,
+   "outside_mm": [
+    167.5,
+    83.5,
+    19.7
+   ],
+   "pinch_mm": 0.9,
+   "pitch_mm": 3.0,
+   "plug_past_end_mm": 3.95,
+   "seat_z_mm": 10.25,
+   "solid_cm3": 80.0,
+   "wires_per_gap": 5
+  },
+  "source": "electronics/out/wires.json"
+ },
+ "gridfinity-wires-20cm-5x2": {
+  "checks": [
+   {
+    "check": "valid, one solid, 209.5 x 83.5 x 19.7",
+    "detail": "209.50 x 83.50 x 19.70",
+    "ok": true
+   },
+   {
+    "check": "standard feet under all 10 cells, the profile probed at 3 heights",
+    "detail": "worst 0.000 mm off kennetek's insets",
+    "ok": true
+   },
+   {
+    "check": "5 cells across hold the 200 mm wire; its plugs (225.4 tip to tip) reach at most 8.5 past the ends",
+    "detail": "plug tips +7.95 past each end; combs 10.75 in (188.0 outside to outside)",
+    "ok": true
+   },
+   {
+    "check": "27 gaps in each of 5 combs, 1.8 wide at a 3.0 pitch (>= a housing, 2.6)",
+    "detail": "counts [27, 27, 27, 27, 27], widths 1.800-1.800, pitch 3.000-3.000",
+    "ok": true
+   },
+   {
+    "check": "fins at least 1.2 thick where they meet the gaps' bottom",
+    "detail": "1.200-1.200 at the root, 0.8 at the top",
+    "ok": true
+   },
+   {
+    "check": "the outer combs' pinch, 0.9 on the solid, holds the thinnest wire (1.0) and lets the thickest (1.4) past (>= 60% of it); middle combs plain",
+    "detail": "54 pinches 0.900-0.900; 81 plain gaps",
+    "ok": true
+   },
+   {
+    "check": "model estimate, fin root strain <= 1 % pushing a 1.4 wire past the pinch",
+    "detail": "0.75% at 0.25 a fin (bending across the layers: the coupon's cycles settle it); 2.8 N a fin, push in ~2.4 N, pull out ~5.6 N a comb, before friction",
+    "ok": true
+   },
+   {
+    "check": "a 1.2 wire seated at the bottom of all 135 gaps touches nothing",
+    "detail": "135 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "5 wires of 1.4 stack under the pinch in every gap (one colour of a ribbon and a spare)",
+    "detail": "675 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "a 20 cm jumper, housings included, lies across in every gap touching nothing",
+    "detail": "81 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "5 combs found on the solid; the housings lie 6.0 beyond the outer combs",
+    "detail": "combs at x 10.75, 56.75, 102.75, 148.75, 194.75; housings from 4.75 and 204.75",
+    "ok": true
+   },
+   {
+    "check": "a full gap's 5 housings, fanned 3.2 over 6.0 (28 degrees), clear the plate and the combs",
+    "detail": "270 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "4 magnet holes, each magnet grips all 8 ribs, >= 2 mm over them",
+    "detail": "rib overlap 0.207-0.207 mm3, probe 0.0000 mm3, roof 3.35 mm",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "no overhang over 45 degrees (flat bridges only at z 0, 0.5, 2.4, 4.75)",
+    "detail": "steepest 45.00 over z 5.75, 46.10 below (mesh of 45 degree cones)",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "bare_wire_mm": 200.0,
+   "combs_x_mm": [
+    10.75,
+    56.75,
+    102.75,
+    148.75,
+    194.75
+   ],
+   "design": {
+    "crest_z_mm": 7.55,
+    "estimates": {
+     "1.0": [
+      0.05,
+      0.0015,
+      0.5568,
+      0.4826,
+      1.1137
+     ],
+     "1.2": [
+      0.15,
+      0.0045,
+      1.6705,
+      1.4478,
+      3.341
+     ],
+     "1.4": [
+      0.25,
+      0.0075,
+      2.7842,
+      2.413,
+      5.5684
+     ]
+    },
+    "fan_mm": 3.2,
+    "fin_h_mm": 9.45,
+    "housing_mm": [
+     2.6,
+     2.6,
+     12.7
+    ],
+    "margin_mm": 6.0,
+    "seat_z_mm": 10.25,
+    "wire_d_mm": [
+     1.0,
+     1.2,
+     1.4
+    ]
+   },
+   "gap_mm": 1.8,
+   "gap_y_mm": [
+    2.75,
+    5.75,
+    8.75,
+    11.75,
+    14.75,
+    17.75,
+    20.75,
+    23.75,
+    26.75,
+    29.75,
+    32.75,
+    35.75,
+    38.75,
+    41.75,
+    44.75,
+    47.75,
+    50.75,
+    53.75,
+    56.75,
+    59.75,
+    62.75,
+    65.75,
+    68.75,
+    71.75,
+    74.75,
+    77.75,
+    80.75
+   ],
+   "gaps": 27,
+   "length_mm": 225.4,
+   "middle_combs": 3,
+   "outside_mm": [
+    209.5,
+    83.5,
+    19.7
+   ],
+   "pinch_mm": 0.9,
+   "pitch_mm": 3.0,
+   "plug_past_end_mm": 7.95,
+   "seat_z_mm": 10.25,
+   "solid_cm3": 100.03,
+   "wires_per_gap": 5
+  },
+  "source": "electronics/out/wires.json"
+ },
+ "gridfinity-wires-coupon": {
+  "checks": [
+   {
+    "check": "valid, one solid, 22.0 x 20.0 x 11.65, on z = 0",
+    "detail": "22.00 x 20.00 x 11.65",
+    "ok": true
+   },
+   {
+    "check": "6 gaps in each of 1 combs, 1.8 wide at a 3.0 pitch (>= a housing, 2.6)",
+    "detail": "counts [6], widths 1.800-1.800, pitch 3.000-3.000",
+    "ok": true
+   },
+   {
+    "check": "fins at least 1.2 thick where they meet the gaps' bottom",
+    "detail": "1.200-1.200 at the root, 0.8 at the top",
+    "ok": true
+   },
+   {
+    "check": "pinches 0.7, 0.8, 0.9, 1.0 on the solid (plain ends), each narrower than the 1.2 wire; the fins from the root up are the holders'",
+    "detail": "1.800, 0.700, 0.800, 0.900, 1.000, 1.800",
+    "ok": true
+   },
+   {
+    "check": "a 1.2 wire seated in every gap, across the plate, touches nothing",
+    "detail": "6 stand-ins, overlap 0.00000 mm3",
+    "ok": true
+   },
+   {
+    "check": "dots in line with each gap mark its pinch, 1 to 4",
+    "detail": "dots [0, 1, 2, 3, 4, 0]",
+    "ok": true
+   },
+   {
+    "check": "a few grams (solid, before infill: at most 5 g of PLA)",
+    "detail": "0.98 cm3, 1.2 g solid",
+    "ok": true
+   },
+   {
+    "check": "STL one watertight body",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "no overhang over 45 degrees (flat bridges only at z 0)",
+    "detail": "steepest 45.00 over z 0, 0.00 below (mesh of 45 degree cones)",
+    "ok": true
+   }
+  ],
+  "dims": {
+   "design": {
+    "crest_z_mm": 7.55,
+    "estimates": {
+     "1.0": [
+      0.05,
+      0.0015,
+      0.5568,
+      0.4826,
+      1.1137
+     ],
+     "1.2": [
+      0.15,
+      0.0045,
+      1.6705,
+      1.4478,
+      3.341
+     ],
+     "1.4": [
+      0.25,
+      0.0075,
+      2.7842,
+      2.413,
+      5.5684
+     ]
+    },
+    "fan_mm": 3.2,
+    "fin_h_mm": 9.45,
+    "housing_mm": [
+     2.6,
+     2.6,
+     12.7
+    ],
+    "margin_mm": 6.0,
+    "seat_z_mm": 10.25,
+    "wire_d_mm": [
+     1.0,
+     1.2,
+     1.4
+    ]
+   },
+   "marks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4
+   },
+   "outside_mm": [
+    22.0,
+    20.0,
+    11.65
+   ],
+   "pinches_mm": [
+    null,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    null
+   ],
+   "solid_cm3": 0.98
+  },
+  "source": "electronics/out/wires.json"
+ },
+ "x2d-hotend-bin-2x1x3u": {
+  "checks": [
+   {
+    "check": "envelope valid",
+    "detail": "1 solid(s)",
+    "ok": true
+   },
+   {
+    "check": "stacking lip profile 0.7/1.8/1.9 (insets at 4 heights)",
+    "detail": "z21.35:0.000, z22.50:0.000, z23.40:0.000, z24.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "envelope bbox 83.5 x 41.5 x 25.4",
+    "detail": "83.50 x 41.50 x 25.40",
+    "ok": true
+   },
+   {
+    "check": "hotend bin valid, one solid",
+    "detail": "vol 44165 mm3",
+    "ok": true
+   },
+   {
+    "check": "hotend A seats, zero interference (tab up)",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "hotend B seats, zero interference (tab up)",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "hotends lift straight out (tab up)",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "hotend A seats, zero interference (tab down)",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "hotend B seats, zero interference (tab down)",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "hotends lift straight out (tab down)",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "hotends clear each other",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "hotend top stays under the lip top",
+    "detail": "top 23.00 vs lip 25.40 (rim 21.0)",
+    "ok": true
+   },
+   {
+    "check": "hotends inside the lip opening",
+    "detail": "A xmin 4.00, A ymin 5.50, B ymax 36.00",
+    "ok": true
+   },
+   {
+    "check": "hotend bin min wall to outside >= 1.2",
+    "detail": "1.20 mm",
+    "ok": true
+   },
+   {
+    "check": "wall between the two hotend pockets >= 1.6",
+    "detail": "2.00 mm",
+    "ok": true
+   },
+   {
+    "check": "x2d-hotend-bin-2x1x3u.stl watertight",
+    "detail": "8484 facets, 1 body(ies)",
+    "ok": true
+   }
+  ],
+  "dims": {},
+  "source": "x2d/out/report.json"
+ },
+ "x2d-sock-bin-2x1x3u": {
+  "checks": [
+   {
+    "check": "envelope valid",
+    "detail": "1 solid(s)",
+    "ok": true
+   },
+   {
+    "check": "stacking lip profile 0.7/1.8/1.9 (insets at 4 heights)",
+    "detail": "z21.35:0.000, z22.50:0.000, z23.40:0.000, z24.50:0.000",
+    "ok": true
+   },
+   {
+    "check": "envelope bbox 83.5 x 41.5 x 25.4",
+    "detail": "83.50 x 41.50 x 25.40",
+    "ok": true
+   },
+   {
+    "check": "sock bin valid, one solid",
+    "detail": "vol 41994 mm3",
+    "ok": true
+   },
+   {
+    "check": "socks seat, zero interference",
+    "detail": "0.0000 mm3",
+    "ok": true
+   },
+   {
+    "check": "socks lift straight out",
+    "detail": "",
+    "ok": true
+   },
+   {
+    "check": "sock top stays under the lip top",
+    "detail": "top 22.50 (est. thickness 16.5)",
+    "ok": true
+   },
+   {
+    "check": "socks inside the lip opening",
+    "detail": "x 8.10..75.40, y 3.70..37.79",
+    "ok": true
+   },
+   {
+    "check": "sock bin min wall to outside >= 1.2",
+    "detail": "1.25 mm",
+    "ok": true
+   },
+   {
+    "check": "divider between sock pockets >= 1.6",
+    "detail": "2.40 mm",
+    "ok": true
+   },
+   {
+    "check": "x2d-sock-bin-2x1x3u.stl watertight",
+    "detail": "6630 facets, 1 body(ies)",
+    "ok": true
+   }
+  ],
+  "dims": {},
+  "source": "x2d/out/report.json"
+ }
+}
